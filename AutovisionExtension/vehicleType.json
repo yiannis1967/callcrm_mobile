@@ -1,0 +1,17 @@
+[
+
+  {
+    "type": "C",
+    "description": "Επιβατικό"
+  },
+  {
+    "type": "B",
+    "description": "Δίκυκλο"
+  },
+  {
+    "type": "T",
+    "description": "Βαρύ όχημα"
+  }
+]
+
+ 

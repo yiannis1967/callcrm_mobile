@@ -1,0 +1,394 @@
+Microsoft (R) COFF/PE Dumper Version 14.44.35225.0
+Copyright (C) Microsoft Corporation.  All rights reserved.
+
+
+Dump of file D:\CallerIDApp\pjproject-2.13.1\pjmedia\lib\pjmedia-audiodev-x86_64-x64-vc14-Release.lib
+
+File Type: LIBRARY
+
+COFF SYMBOL TABLE
+000 01048999 ABS    notype       Static       | @comp.id
+001 80010190 ABS    notype       Static       | @feat.00
+002 00000003 ABS    notype       Static       | @vol.md
+003 00000000 SECT1  notype       Static       | .drectve
+    Section length   2F, #relocs    0, #linenums    0, checksum        0
+005 00000000 SECT2  notype       Static       | .debug$S
+    Section length 524C, #relocs    0, #linenums    0, checksum        0
+007 00000000 SECT3  notype       Static       | .debug$T
+    Section length   78, #relocs    0, #linenums    0, checksum        0
+009 00000000 SECT4  notype       Static       | .chks64
+    Section length   20, #relocs    0, #linenums    0, checksum        0
+
+String Table Size = 0x0 bytes
+
+COFF SYMBOL TABLE
+000 01048999 ABS    notype       Static       | @comp.id
+001 80010190 ABS    notype       Static       | @feat.00
+002 00000003 ABS    notype       Static       | @vol.md
+003 00000000 SECT1  notype       Static       | .drectve
+    Section length   2F, #relocs    0, #linenums    0, checksum        0
+005 00000000 SECT2  notype       Static       | .debug$S
+    Section length 4B74, #relocs    0, #linenums    0, checksum        0
+007 00000000 SECT3  notype       Static       | .debug$T
+    Section length   78, #relocs    0, #linenums    0, checksum        0
+009 00000000 SECT4  notype       Static       | .chks64
+    Section length   20, #relocs    0, #linenums    0, checksum        0
+
+String Table Size = 0x0 bytes
+
+COFF SYMBOL TABLE
+000 01048999 ABS    notype       Static       | @comp.id
+001 80010190 ABS    notype       Static       | @feat.00
+002 00000003 ABS    notype       Static       | @vol.md
+003 00000000 SECT1  notype       Static       | .drectve
+    Section length   2F, #relocs    0, #linenums    0, checksum        0
+005 00000000 SECT2  notype       Static       | .debug$S
+    Section length 4B78, #relocs    0, #linenums    0, checksum        0
+007 00000000 SECT3  notype       Static       | .debug$T
+    Section length   78, #relocs    0, #linenums    0, checksum        0
+009 00000000 SECT4  notype       Static       | .chks64
+    Section length   20, #relocs    0, #linenums    0, checksum        0
+
+String Table Size = 0x0 bytes
+
+COFF SYMBOL TABLE
+000 01048999 ABS    notype       Static       | @comp.id
+001 80010190 ABS    notype       Static       | @feat.00
+002 00000003 ABS    notype       Static       | @vol.md
+003 00000000 SECT1  notype       Static       | .drectve
+    Section length   2F, #relocs    0, #linenums    0, checksum        0
+005 00000000 SECT2  notype       Static       | .debug$S
+    Section length 4B28, #relocs    0, #linenums    0, checksum        0
+007 00000000 SECT3  notype       Static       | .debug$T
+    Section length   78, #relocs    0, #linenums    0, checksum        0
+009 00000000 SECT4  notype       Static       | .chks64
+    Section length   20, #relocs    0, #linenums    0, checksum        0
+
+String Table Size = 0x0 bytes
+
+COFF SYMBOL TABLE
+000 01048999 ABS    notype       Static       | @comp.id
+001 80010190 ABS    notype       Static       | @feat.00
+002 00000003 ABS    notype       Static       | @vol.md
+003 00000000 SECT1  notype       Static       | .drectve
+    Section length   2F, #relocs    0, #linenums    0, checksum        0
+005 00000000 SECT2  notype       Static       | .debug$S
+    Section length 4690, #relocs    2, #linenums    0, checksum        0
+007 00000000 SECT3  notype       Static       | .rdata
+    Section length   C0, #relocs    C, #linenums    0, checksum BCB99DF2
+009 00000000 SECT3  notype       Static       | err_str
+00A 00000000 SECT4  notype       Static       | .rdata
+    Section length   32, #relocs    0, #linenums    0, checksum 2769A08D, selection    2 (pick any)
+00C 00000000 SECT4  notype       External     | ??_C@_0DC@MHBBCDGM@Unspecified?5audio?5device?5error?5@ (`string')
+00D 00000000 SECT5  notype       Static       | .rdata
+    Section length   36, #relocs    0, #linenums    0, checksum 9E662C53, selection    2 (pick any)
+00F 00000000 SECT5  notype       External     | ??_C@_0DG@FEDKLOFB@Unknown?5error?5from?5audio?5driver@ (`string')
+010 00000000 SECT6  notype       Static       | .rdata
+    Section length   34, #relocs    0, #linenums    0, checksum  DA6EA15, selection    2 (pick any)
+012 00000000 SECT6  notype       External     | ??_C@_0DE@DOHCBKFK@Audio?5subsystem?5not?5initialized@ (`string')
+013 00000000 SECT7  notype       Static       | .rdata
+    Section length   2B, #relocs    0, #linenums    0, checksum D56FA61B, selection    2 (pick any)
+015 00000000 SECT7  notype       External     | ??_C@_0CL@NCBJPCNF@Invalid?5audio?5device?5?$CIPJMEDIA_E@ (`string')
+016 00000000 SECT8  notype       Static       | .rdata
+    Section length   2C, #relocs    0, #linenums    0, checksum C220259D, selection    2 (pick any)
+018 00000000 SECT8  notype       External     | ??_C@_0CM@LOPLLMHO@Found?5no?5audio?5devices?5?$CIPJMEDIA@ (`string')
+019 00000000 SECT9  notype       Static       | .rdata
+    Section length   3C, #relocs    0, #linenums    0, checksum C4D71A73, selection    2 (pick any)
+01B 00000000 SECT9  notype       External     | ??_C@_0DM@DPDKGMIE@Unable?5to?5find?5default?5audio?5de@ (`string')
+01C 00000000 SECTA  notype       Static       | .rdata
+    Section length   2F, #relocs    0, #linenums    0, checksum 82DFBC4B, selection    2 (pick any)
+01E 00000000 SECTA  notype       External     | ??_C@_0CP@JIPJOIMB@Audio?5device?5not?5ready?5?$CIPJMEDIA@ (`string')
+01F 00000000 SECTB  notype       Static       | .rdata
+    Section length   3E, #relocs    0, #linenums    0, checksum 3E1DEDCE, selection    2 (pick any)
+021 00000000 SECTB  notype       External     | ??_C@_0DO@NMIGLFFA@Invalid?5or?5unsupported?5audio?5ca@ (`string')
+022 00000000 SECTC  notype       Static       | .rdata
+    Section length   43, #relocs    0, #linenums    0, checksum  611C7A3, selection    2 (pick any)
+024 00000000 SECTC  notype       External     | ??_C@_0ED@PLJALPOA@Invalid?5or?5unsupported?5audio?5de@ (`string')
+025 00000000 SECTD  notype       Static       | .rdata
+    Section length   3C, #relocs    0, #linenums    0, checksum 61D41721, selection    2 (pick any)
+027 00000000 SECTD  notype       External     | ??_C@_0DM@JKDJGBNG@Bad?5or?5invalid?5audio?5device?5for@ (`string')
+028 00000000 SECTE  notype       Static       | .rdata
+    Section length   3D, #relocs    0, #linenums    0, checksum 382B0189, selection    2 (pick any)
+02A 00000000 SECTE  notype       External     | ??_C@_0DN@BLAJILEA@Invalid?5audio?5device?5sample?5for@ (`string')
+02B 00000000 SECTF  notype       Static       | .rdata
+    Section length   34, #relocs    0, #linenums    0, checksum 8A42680A, selection    2 (pick any)
+02D 00000000 SECTF  notype       External     | ??_C@_0DE@LJJGJIEF@Bad?5audio?5latency?5setting?5?$CIPJME@ (`string')
+02E 00000000 SECT10 notype       Static       | .text$mn
+    Section length    8, #relocs    1, #linenums    0, checksum 411950D3, selection    2 (pick any)
+030 00000000 SECT11 notype       Static       | .debug$S
+    Section length   C8, #relocs    6, #linenums    0, checksum        0, selection    5 (pick associative Section 0x10)
+032 00000000 SECT12 notype       Static       | .text$mn
+    Section length   F5, #relocs    5, #linenums    0, checksum 2FB94DC2, selection    1 (pick no duplicates)
+034 00000000 SECT13 notype       Static       | .debug$S
+    Section length  31C, #relocs   20, #linenums    0, checksum        0, selection    5 (pick associative Section 0x12)
+036 00000000 SECT14 notype       Static       | .text$mn
+    Section length   5C, #relocs    2, #linenums    0, checksum 74721EC5, selection    2 (pick any)
+038 00000000 SECT15 notype       Static       | .debug$S
+    Section length  218, #relocs   16, #linenums    0, checksum        0, selection    5 (pick associative Section 0x14)
+03A 00000000 SECT12 notype ()    External     | pjmedia_audiodev_strerror
+03B 00000000 SECT10 notype ()    External     | __local_stdio_printf_options
+03C 00000000 UNDEF  notype       External     | __imp___stdio_common_vsprintf
+03D 00000000 SECT14 notype ()    External     | snprintf
+03E 00000000 UNDEF  notype ()    External     | pj_strncpy_with_null
+03F 00000000 UNDEF  notype ()    External     | strlen
+040 00000000 SECT12 notype       Label        | $LN23
+041 00000000 SECT14 notype       Label        | $LN6
+042 00000000 SECT16 notype       Static       | .xdata
+    Section length   14, #relocs    0, #linenums    0, checksum 79191DC9, selection    5 (pick associative Section 0x12)
+044 00000000 SECT16 notype       Static       | $unwind$pjmedia_audiodev_strerror
+045 00000000 SECT17 notype       Static       | .pdata
+    Section length    C, #relocs    3, #linenums    0, checksum B78B1A2E, selection    5 (pick associative Section 0x12)
+047 00000000 SECT17 notype       Static       | $pdata$pjmedia_audiodev_strerror
+048 00000000 SECT18 notype       Static       | .xdata
+    Section length   10, #relocs    0, #linenums    0, checksum 6CD64ACB, selection    5 (pick associative Section 0x14)
+04A 00000000 SECT18 notype       Static       | $unwind$snprintf
+04B 00000000 SECT19 notype       Static       | .pdata
+    Section length    C, #relocs    3, #linenums    0, checksum  289E689, selection    5 (pick associative Section 0x14)
+04D 00000000 SECT19 notype       Static       | $pdata$snprintf
+04E 00000008 UNDEF  notype       External     | ?_OptionsStorage@?1??__local_stdio_printf_options@@9@9 (`__local_stdio_printf_options'::`2'::_OptionsStorage)
+04F 00000000 SECT1A notype       Static       | .rdata
+    Section length   22, #relocs    0, #linenums    0, checksum 7B674BD8, selection    2 (pick any)
+051 00000000 SECT1A notype       External     | ??_C@_0CC@MFOJNIAN@Unknown?5pjmedia?9audiodev?5error?5@ (`string')
+052 00000000 SECT1B notype       Static       | .debug$T
+    Section length   78, #relocs    0, #linenums    0, checksum        0
+054 00000000 SECT1C notype       Static       | .chks64
+    Section length   E0, #relocs    0, #linenums    0, checksum        0
+
+String Table Size = 0x3ED bytes
+
+COFF SYMBOL TABLE
+000 01048999 ABS    notype       Static       | @comp.id
+001 80010190 ABS    notype       Static       | @feat.00
+002 00000003 ABS    notype       Static       | @vol.md
+003 00000000 SECT1  notype       Static       | .drectve
+    Section length   2F, #relocs    0, #linenums    0, checksum        0
+005 00000000 SECT2  notype       Static       | .debug$S
+    Section length 4C48, #relocs    0, #linenums    0, checksum        0
+007 00000000 SECT3  notype       Static       | .debug$T
+    Section length   78, #relocs    0, #linenums    0, checksum        0
+009 00000000 SECT4  notype       Static       | .chks64
+    Section length   20, #relocs    0, #linenums    0, checksum        0
+
+String Table Size = 0x0 bytes
+
+COFF SYMBOL TABLE
+000 01048999 ABS    notype       Static       | @comp.id
+001 80010190 ABS    notype       Static       | @feat.00
+002 00000003 ABS    notype       Static       | @vol.md
+003 00000000 SECT1  notype       Static       | .drectve
+    Section length   2F, #relocs    0, #linenums    0, checksum        0
+005 00000000 SECT2  notype       Static       | .debug$S
+    Section length 6700, #relocs    0, #linenums    0, checksum        0
+007 00000000 SECT3  notype       Static       | .text$mn
+    Section length    8, #relocs    1, #linenums    0, checksum 411950D3, selection    2 (pick any)
+009 00000000 SECT4  notype       Static       | .debug$S
+    Section length   C8, #relocs    6, #linenums    0, checksum        0, selection    5 (pick associative Section 0x3)
+00B 00000000 SECT5  notype       Static       | .text$mn
+    Section length   7D, #relocs    1, #linenums    0, checksum F52B789B, selection    2 (pick any)
+00D 00000000 SECT6  notype       Static       | .debug$S
+    Section length  16C, #relocs    A, #linenums    0, checksum        0, selection    5 (pick associative Section 0x5)
+00F 00000000 SECT7  notype       Static       | .text$mn
+    Section length  415, #relocs   1F, #linenums    0, checksum F331441C, selection    1 (pick no duplicates)
+011 00000000 SECT8  notype       Static       | .debug$S
+    Section length  7EC, #relocs   50, #linenums    0, checksum        0, selection    5 (pick associative Section 0x7)
+013 00000000 SECT9  notype       Static       | .text$mn
+    Section length   D2, #relocs    9, #linenums    0, checksum A64C095B, selection    1 (pick no duplicates)
+015 00000000 SECTA  notype       Static       | .debug$S
+    Section length  298, #relocs   10, #linenums    0, checksum        0, selection    5 (pick associative Section 0x9)
+017 00000000 SECTB  notype       Static       | .text$mn
+    Section length   55, #relocs    3, #linenums    0, checksum 44282507, selection    2 (pick any)
+019 00000000 SECTC  notype       Static       | .debug$S
+    Section length  1A8, #relocs   12, #linenums    0, checksum        0, selection    5 (pick associative Section 0xB)
+01B 00000000 SECTD  notype       Static       | .text$mn
+    Section length   B4, #relocs    7, #linenums    0, checksum BED7A3F3, selection    1 (pick no duplicates)
+01D 00000000 SECTE  notype       Static       | .debug$S
+    Section length  254, #relocs   10, #linenums    0, checksum        0, selection    5 (pick associative Section 0xD)
+01F 00000000 UNDEF  notype ()    External     | pj_pool_create
+020 00000000 UNDEF  notype ()    External     | pj_pool_release
+021 00000000 UNDEF  notype ()    External     | pj_strerror
+022 00000000 SECT3  notype ()    External     | __local_stdio_printf_options
+023 00000000 UNDEF  notype       External     | __imp___acrt_iob_func
+024 00000000 UNDEF  notype       External     | __imp___stdio_common_vfprintf
+025 00000000 SECTB  notype ()    External     | printf
+026 00000000 UNDEF  notype ()    External     | pjmedia_aud_stream_create
+027 00000000 UNDEF  notype ()    External     | pjmedia_aud_stream_start
+028 00000000 UNDEF  notype ()    External     | pjmedia_aud_stream_destroy
+029 00000000 UNDEF  notype ()    External     | pjmedia_aud_subsys_get_pool_factory
+02A 00000000 SECT7  notype ()    External     | pjmedia_aud_test
+02B 00000000 UNDEF  notype ()    External     | pj_log_get_level
+02C 00000000 UNDEF  notype ()    External     | pj_log_3
+02D 00000000 SECT5  notype ()    Static       | pj_math_stat_update
+02E 00000000 UNDEF  notype ()    External     | pj_thread_sleep
+02F 00000000 UNDEF  notype ()    External     | pj_mutex_create_simple
+030 00000000 UNDEF  notype ()    External     | pj_mutex_lock
+031 00000000 UNDEF  notype ()    External     | pj_mutex_unlock
+032 00000000 UNDEF  notype ()    External     | pj_get_timestamp
+033 00000000 UNDEF  notype ()    External     | pj_elapsed_usec
+034 00000000 SECT9  notype ()    Static       | play_cb
+035 00000000 SECTD  notype ()    Static       | rec_cb
+036 00000000 UNDEF  notype ()    External     | __GSHandlerCheck
+037 00000000 UNDEF  notype ()    External     | __security_check_cookie
+038 00000000 UNDEF  notype ()    External     | memset
+039 00000000 SECTB  notype       Label        | $LN6
+03A 00000000 SECT7  notype       Label        | $LN94
+03B 00000000 SECTF  notype       Static       | .xdata
+    Section length    C, #relocs    0, #linenums    0, checksum 41CABD4E, selection    5 (pick associative Section 0xB)
+03D 00000000 SECTF  notype       Static       | $unwind$printf
+03E 00000000 SECT10 notype       Static       | .pdata
+    Section length    C, #relocs    3, #linenums    0, checksum 1DC6FDA2, selection    5 (pick associative Section 0xB)
+040 00000000 SECT10 notype       Static       | $pdata$printf
+041 00000000 SECT11 notype       Static       | .xdata
+    Section length   1C, #relocs    1, #linenums    0, checksum B339F27A, selection    5 (pick associative Section 0x7)
+043 00000000 SECT11 notype       Static       | $unwind$pjmedia_aud_test
+044 00000000 SECT12 notype       Static       | .pdata
+    Section length    C, #relocs    3, #linenums    0, checksum C0141B5C, selection    5 (pick associative Section 0x7)
+046 00000000 SECT12 notype       Static       | $pdata$pjmedia_aud_test
+047 00000000 SECT13 notype       Static       | .xdata
+    Section length   14, #relocs    0, #linenums    0, checksum F8F8BE90, selection    5 (pick associative Section 0x9)
+049 00000000 SECT13 notype       Static       | $unwind$play_cb
+04A 00000000 SECT14 notype       Static       | .pdata
+    Section length    C, #relocs    3, #linenums    0, checksum 44387161, selection    5 (pick associative Section 0x9)
+04C 00000000 SECT14 notype       Static       | $pdata$play_cb
+04D 00000000 SECT15 notype       Static       | .xdata
+    Section length   14, #relocs    0, #linenums    0, checksum 58F7615A, selection    5 (pick associative Section 0xD)
+04F 00000000 SECT15 notype       Static       | $unwind$rec_cb
+050 00000000 SECT16 notype       Static       | .pdata
+    Section length    C, #relocs    3, #linenums    0, checksum 52BCD85D, selection    5 (pick associative Section 0xD)
+052 00000000 SECT16 notype       Static       | $pdata$rec_cb
+053 00000008 UNDEF  notype       External     | ?_OptionsStorage@?1??__local_stdio_printf_options@@9@9 (`__local_stdio_printf_options'::`2'::_OptionsStorage)
+054 00000000 SECT17 notype       Static       | .rdata
+    Section length   11, #relocs    0, #linenums    0, checksum 2678C821, selection    2 (pick any)
+056 00000000 SECT17 notype       External     | ??_C@_0BB@BAGIMGGD@?$CFs?3?5?$CFs?5?$CIerr?$DN?$CFd?$CJ?6@ (`string')
+057 00000000 SECT18 notype       Static       | .rdata
+    Section length    8, #relocs    0, #linenums    0, checksum 2C3A3920, selection    2 (pick any)
+059 00000000 SECT18 notype       External     | ??_C@_07LGOHBJLG@audtest@ (`string')
+05A 00000000 SECT19 notype       Static       | .rdata
+    Section length    8, #relocs    0, #linenums    0, checksum 777DC742, selection    2 (pick any)
+05C 00000000 SECT19 notype       External     | ??_C@_07ONKAOHNE@sndtest@ (`string')
+05D 00000000 SECT1A notype       Static       | .rdata
+    Section length   16, #relocs    0, #linenums    0, checksum F846F4B5, selection    2 (pick any)
+05F 00000000 SECT1A notype       External     | ??_C@_0BG@KPJALKKK@Unable?5to?5open?5device@ (`string')
+060 00000000 SECT1B notype       Static       | .rdata
+    Section length   1F, #relocs    0, #linenums    0, checksum  F68A128, selection    2 (pick any)
+062 00000000 SECT1B notype       External     | ??_C@_0BP@JJJOPCGH@Unable?5to?5start?5capture?5stream@ (`string')
+063 00000000 SECT1C notype       Static       | .rdata
+    Section length   34, #relocs    0, #linenums    0, checksum 629E3E98, selection    2 (pick any)
+065 00000000 SECT1C notype       External     | ??_C@_0DE@FBEKMONH@?5Please?5wait?5while?5test?5is?5in?5p@ (`string')
+066 00000000 SECT1D notype       Static       | .rdata
+    Section length    C, #relocs    0, #linenums    0, checksum 7BB76BBF, selection    2 (pick any)
+068 00000000 SECT1D notype       External     | ??_C@_0M@PPJNFCCP@audiotest?4c@ (`string')
+069 00000000 SECT1E notype       Static       | .rdata
+    Section length    8, #relocs    0, #linenums    0, checksum E818DED1, selection    2 (pick any)
+06B 00000000 SECT1E notype       External     | __real@3fe0000000000000
+06C 00000000 UNDEF  notype       External     | __security_cookie
+06D 00000000 UNDEF  notype       External     | _fltused
+06E 00000000 SECT1F notype       Static       | .debug$T
+    Section length   78, #relocs    0, #linenums    0, checksum        0
+070 00000000 SECT20 notype       Static       | .chks64
+    Section length  100, #relocs    0, #linenums    0, checksum        0
+
+String Table Size = 0x3D0 bytes
+
+COFF SYMBOL TABLE
+000 01048999 ABS    notype       Static       | @comp.id
+001 80010190 ABS    notype       Static       | @feat.00
+002 00000003 ABS    notype       Static       | @vol.md
+003 00000000 SECT1  notype       Static       | .drectve
+    Section length   2F, #relocs    0, #linenums    0, checksum        0
+005 00000000 SECT2  notype       Static       | .debug$S
+    Section length 4E00, #relocs    0, #linenums    0, checksum        0
+007 00000000 SECT3  notype       Static       | .text$mn
+    Section length   6B, #relocs    3, #linenums    0, checksum 57881CC5, selection    1 (pick no duplicates)
+009 00000000 SECT4  notype       Static       | .debug$S
+    Section length  19C, #relocs    C, #linenums    0, checksum        0, selection    5 (pick associative Section 0x3)
+00B 00000000 SECT5  notype       Static       | .text$mn
+    Section length   12, #relocs    1, #linenums    0, checksum 6055B7B9, selection    1 (pick no duplicates)
+00D 00000000 SECT6  notype       Static       | .debug$S
+    Section length   EC, #relocs    6, #linenums    0, checksum        0, selection    5 (pick associative Section 0x5)
+00F 00000000 SECT7  notype       Static       | .text$mn
+    Section length   AD, #relocs    6, #linenums    0, checksum 37A7CD25, selection    1 (pick no duplicates)
+011 00000000 SECT8  notype       Static       | .debug$S
+    Section length  1E8, #relocs   12, #linenums    0, checksum        0, selection    5 (pick associative Section 0x7)
+013 00000000 SECT9  notype       Static       | .text$mn
+    Section length   4A, #relocs    2, #linenums    0, checksum 1A2D035B, selection    1 (pick no duplicates)
+015 00000000 SECTA  notype       Static       | .debug$S
+    Section length  12C, #relocs    8, #linenums    0, checksum        0, selection    5 (pick associative Section 0x9)
+017 00000000 SECTB  notype       Static       | .text$mn
+    Section length   91, #relocs    2, #linenums    0, checksum 79FA6890, selection    1 (pick no duplicates)
+019 00000000 SECTC  notype       Static       | .debug$S
+    Section length  200, #relocs   12, #linenums    0, checksum        0, selection    5 (pick associative Section 0xB)
+01B 00000000 UNDEF  notype ()    External     | pj_register_strerror
+01C 00000000 UNDEF  notype ()    External     | pjmedia_audiodev_strerror
+01D 00000000 UNDEF  notype ()    External     | pjmedia_get_aud_subsys
+01E 00000000 UNDEF  notype ()    External     | pjmedia_aud_driver_init
+01F 00000000 UNDEF  notype ()    External     | pjmedia_aud_driver_deinit
+020 00000000 SECT7  notype ()    External     | pjmedia_aud_subsys_init
+021 00000000 SECT5  notype ()    External     | pjmedia_aud_subsys_get_pool_factory
+022 00000000 SECT9  notype ()    External     | pjmedia_aud_subsys_shutdown
+023 00000000 SECT3  notype ()    External     | pjmedia_aud_register_factory
+024 00000000 SECTB  notype ()    External     | pjmedia_aud_unregister_factory
+025 00000000 UNDEF  notype ()    External     | pjmedia_wasapi_factory
+026 00000000 SECT7  notype       Label        | $LN17
+027 00000000 SECT5  notype       Label        | $LN4
+028 00000000 SECT9  notype       Label        | $LN20
+029 00000000 SECT3  notype       Label        | $LN9
+02A 00000000 SECTB  notype       Label        | $LN27
+02B 00000000 SECTD  notype       Static       | .xdata
+    Section length   14, #relocs    0, #linenums    0, checksum C90B874D, selection    5 (pick associative Section 0x7)
+02D 00000000 SECTD  notype       Static       | $unwind$pjmedia_aud_subsys_init
+02E 00000000 SECTE  notype       Static       | .pdata
+    Section length    C, #relocs    3, #linenums    0, checksum 3148F25D, selection    5 (pick associative Section 0x7)
+030 00000000 SECTE  notype       Static       | $pdata$pjmedia_aud_subsys_init
+031 00000000 SECTF  notype       Static       | .xdata
+    Section length    8, #relocs    0, #linenums    0, checksum  FC539D1, selection    5 (pick associative Section 0x5)
+033 00000000 SECTF  notype       Static       | $unwind$pjmedia_aud_subsys_get_pool_factory
+034 00000000 SECT10 notype       Static       | .pdata
+    Section length    C, #relocs    3, #linenums    0, checksum 3E9E3656, selection    5 (pick associative Section 0x5)
+036 00000000 SECT10 notype       Static       | $pdata$pjmedia_aud_subsys_get_pool_factory
+037 00000000 SECT11 notype       Static       | .xdata
+    Section length    8, #relocs    0, #linenums    0, checksum 8205E933, selection    5 (pick associative Section 0x9)
+039 00000000 SECT11 notype       Static       | $unwind$pjmedia_aud_subsys_shutdown
+03A 00000000 SECT12 notype       Static       | .pdata
+    Section length    C, #relocs    3, #linenums    0, checksum 21D12D7D, selection    5 (pick associative Section 0x9)
+03C 00000000 SECT12 notype       Static       | $pdata$pjmedia_aud_subsys_shutdown
+03D 00000000 SECT13 notype       Static       | .xdata
+    Section length   14, #relocs    3, #linenums    0, checksum A154F21B, selection    5 (pick associative Section 0x9)
+03F 00000000 SECT13 notype       Static       | $chain$0$pjmedia_aud_subsys_shutdown
+040 00000000 SECT14 notype       Static       | .pdata
+    Section length    C, #relocs    3, #linenums    0, checksum 16328C62, selection    5 (pick associative Section 0x9)
+042 00000000 SECT14 notype       Static       | $pdata$0$pjmedia_aud_subsys_shutdown
+043 00000000 SECT15 notype       Static       | .xdata
+    Section length   10, #relocs    3, #linenums    0, checksum 9886C791, selection    5 (pick associative Section 0x9)
+045 00000000 SECT15 notype       Static       | $chain$1$pjmedia_aud_subsys_shutdown
+046 00000000 SECT16 notype       Static       | .pdata
+    Section length    C, #relocs    3, #linenums    0, checksum 6405F74A, selection    5 (pick associative Section 0x9)
+048 00000000 SECT16 notype       Static       | $pdata$1$pjmedia_aud_subsys_shutdown
+049 00000000 SECT17 notype       Static       | .xdata
+    Section length    C, #relocs    0, #linenums    0, checksum 2559CD25, selection    5 (pick associative Section 0x3)
+04B 00000000 SECT17 notype       Static       | $unwind$pjmedia_aud_register_factory
+04C 00000000 SECT18 notype       Static       | .pdata
+    Section length    C, #relocs    3, #linenums    0, checksum 8D81BCED, selection    5 (pick associative Section 0x3)
+04E 00000000 SECT18 notype       Static       | $pdata$pjmedia_aud_register_factory
+04F 00000000 SECT19 notype       Static       | .xdata
+    Section length    8, #relocs    0, #linenums    0, checksum F4D9A8A3, selection    5 (pick associative Section 0xB)
+051 00000000 SECT19 notype       Static       | $unwind$pjmedia_aud_unregister_factory
+052 00000000 SECT1A notype       Static       | .pdata
+    Section length    C, #relocs    3, #linenums    0, checksum E32AB46F, selection    5 (pick associative Section 0xB)
+054 00000000 SECT1A notype       Static       | $pdata$pjmedia_aud_unregister_factory
+055 00000000 SECT1B notype       Static       | .debug$T
+    Section length   78, #relocs    0, #linenums    0, checksum        0
+057 00000000 SECT1C notype       Static       | .chks64
+    Section length   E0, #relocs    0, #linenums    0, checksum        0
+
+String Table Size = 0x32E bytes
+
+  Summary
+
+         360 .chks64
+       29A84 .debug$S
+         3C0 .debug$T
+         178 .drectve
+          9C .pdata
+         40C .rdata
+         9D3 .text$mn
+          D0 .xdata

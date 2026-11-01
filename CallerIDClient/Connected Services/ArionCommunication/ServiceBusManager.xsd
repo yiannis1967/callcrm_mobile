@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/ArionAppStore" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/ArionAppStore" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:complexType name="ArrayOfServiceBusEntry">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="ServiceBusEntry" nillable="true" type="tns:ServiceBusEntry" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfServiceBusEntry" nillable="true" type="tns:ArrayOfServiceBusEntry" />
+  <xs:complexType name="ServiceBusEntry">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AppID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="BillingAmount" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="BillingPlanExpirationDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="BillingProgram" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ExpirationDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="ID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ManualRenew" type="xs:boolean" />
+      <xs:element minOccurs="0" name="OwnerAddress" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="OwnerEmail" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="OwnerOrganization" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="OwnerVatNumber" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Password" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PayPalAggrementID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ProductID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="SerialNumber" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ServiceBusFriendlyName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ServiceBusID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ServiceName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UserName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="VersionID" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ServiceBusEntry" nillable="true" type="tns:ServiceBusEntry" />
+</xs:schema>

@@ -1,0 +1,178 @@
+﻿<Window x:Class="CallerIDClient.DateSelectorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:resources="clr-namespace:CallerIDClient.Properties"
+        Title="{x:Static resources:Resource.SelectDateTitle}"
+        Width="850"
+        Height="650"
+        WindowStartupLocation="CenterOwner"
+        Background="#F5F7FA">
+
+    <Grid Margin="15">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Calendar Card -->
+
+            <Border Grid.Column="0"
+                    Margin="0,0,10,0"
+                    Background="White"
+                    CornerRadius="12"
+                    Padding="15">
+
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="12"
+                                      ShadowDepth="0"
+                                      Opacity="0.08"/>
+                </Border.Effect>
+
+                <Calendar x:Name="calendar" SelectedDate="{Binding SelectedDate, Mode=TwoWay}" DisplayDateStart="{Binding MilestoneDate, Mode=OneWay}" FontSize="14"/>
+            </Border>
+
+            <!-- Time Slots -->
+
+            <Border Grid.Column="1"
+                    Background="White"
+                    CornerRadius="12"
+                    Padding="15">
+
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="12"
+                                      ShadowDepth="0"
+                                      Opacity="0.08"/>
+                </Border.Effect>
+
+                <Grid>
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="{Binding DateDescription}"
+                               FontSize="16"
+                               FontWeight="SemiBold"
+                               Foreground="#111827"
+                               Margin="0,0,0,10"/>
+
+                    <ListBox Grid.Row="1"
+                             x:Name="TimeSlotListBox"
+                             ItemsSource="{Binding TimeSlots}"
+                             MouseDoubleClick="ListBox_MouseDoubleClick"
+                             BorderThickness="0">
+
+                        <ListBox.ItemContainerStyle>
+                            <Style TargetType="ListBoxItem">
+
+                                <Setter Property="Margin" Value="2"/>
+                                <Setter Property="Padding" Value="4"/>
+
+                            </Style>
+                        </ListBox.ItemContainerStyle>
+
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+
+                                <Border Background="{Binding Color}"
+                                        Padding="8"
+                                        CornerRadius="6">
+
+                                    <TextBlock Text="{Binding Description}"
+                                               Foreground="{Binding TextColor}"
+                                               FontWeight="SemiBold"/>
+
+                                </Border>
+
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+
+                    </ListBox>
+
+                </Grid>
+
+            </Border>
+
+        </Grid>
+
+        <!-- Buttons -->
+
+        <StackPanel Grid.Row="1"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Margin="0,15,0,0">
+
+            <Button Width="120"
+                    Height="40"
+                    Margin="0,0,10,0"
+                    Content="{x:Static resources:Resource.CancelText}"
+                    Click="Cancel_Click"/>
+
+            <Button Width="120"
+                    Height="40"
+                    Content="{x:Static resources:Resource.SaveText}"
+                    Click="Ok_Click"
+                    Background="#2563EB"
+                    Foreground="White"
+                    BorderThickness="0"
+                    FontWeight="SemiBold"/>
+
+        </StackPanel>
+
+    </Grid>
+
+</Window>
+    <!--<Window x:Class="CallerIDClient.DateSelectorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+               
+        xmlns:resources="clr-namespace:CallerIDClient.Properties"
+        Title="{x:Static resources:Resource.SelectDateTitle}" Height="950" SizeToContent="Height" Width="600" WindowStartupLocation="CenterOwner" Topmost="True">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Viewbox>
+            <Calendar x:Name="calendar"  VerticalAlignment="Center" SelectedDate="{Binding SelectedDate, Mode=TwoWay}"  FontSize="14" FontFamily="Arial" DisplayDateStart="{Binding MilestoneDate,  Mode=OneWay}" />
+        </Viewbox>
+        <Grid Grid.Column="1" VerticalAlignment="Stretch" HorizontalAlignment="Stretch">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Label Content="{Binding DateDescription}" HorizontalAlignment="Center"/>
+            <ListBox Grid.Row="1" x:Name="TimeSlotListBox" MouseDoubleClick="ListBox_MouseDoubleClick" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" ItemsSource="{Binding TimeSlots}" Margin="5">
+                <ListBox.ItemContainerStyle>
+                    <Style TargetType="ListBoxItem" >
+                        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                    </Style>
+                </ListBox.ItemContainerStyle>
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Background="{Binding Color}" HorizontalAlignment="Stretch">
+                            <TextBlock Foreground="{Binding TextColor}" Text="{Binding Description}" />
+                        </Grid>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </Grid>
+        --><!--<StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="5">--><!--
+        <Button Grid.Row="1" Grid.Column="0" HorizontalAlignment="Stretch" Content="{x:Static resources:Resource.CancelText}" Click="Cancel_Click" />
+        <Button Grid.Row="1" Grid.Column="1" Content="{x:Static resources:Resource.SaveText}" Click="Ok_Click" />
+        --><!--</StackPanel>--><!--
+    </Grid>
+</Window>-->

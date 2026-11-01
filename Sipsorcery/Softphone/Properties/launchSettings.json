@@ -1,0 +1,14 @@
+{
+  "profiles": {
+    "SIPSorcery.SoftPhone": {
+      "commandName": "Project",
+      "commandLineArgs": "minimized tcpport=5006",
+      "launchBrowser": true,
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "nativeDebugging": true,
+      "applicationUrl": "https://localhost:63381;http://localhost:63382"
+    }
+  }
+}

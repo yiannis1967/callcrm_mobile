@@ -1,0 +1,76 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<GlobalSemantic>
+  <Weekdays>
+    <Day name="δευτέρα" index="1" />
+    <Day name="δευτερα" index="1" />
+    <Day name="δευτερη" index="1" />
+    <Day name="τρίτη" index="2" />
+    <Day name="τριτη" index="2" />
+    <Day name="τετάρτη" index="3" />
+    <Day name="τεταρτη" index="3" />
+    <Day name="πέμπτη" index="4" />
+    <Day name="πεμπτη" index="4" />
+    <Day name="παρασκευή" index="5" />
+    <Day name="παρασκευη" index="5" />
+    <Day name="σάββατο" index="6" />
+    <Day name="σαββατο" index="6" />
+    <Day name="κυριακή" index="7" />
+    <Day name="κυριακη" index="7" />
+  </Weekdays>
+  <RelativeDates>
+    <Expression phrase="σήμερα" days="0" />
+    <Expression phrase="σημερα" days="0" />
+    <Expression phrase="αύριο" days="1" />
+    <Expression phrase="αυριο" days="1" />
+    <Expression phrase="μεθαύριο" days="2" />
+    <Expression phrase="μεθαυριο" days="2" />
+    <Expression phrase="την άλλη εβδομάδα" offset="next_week" />
+    <Expression phrase="την επομενη εβδομαδα" offset="next_week" />
+  </RelativeDates>
+  <TimeExpressions>
+    <Expression phrase="το πρωι" default="morning" />
+    <Expression phrase="πρωι" default="morning" />
+    <Expression phrase="το μεσημερι" default="noon" />
+    <Expression phrase="το απογευμα" default="afternoon" />
+    <Expression phrase="το βραδυ" default="evening" />
+    <Expression phrase="βραδυ" default="evening" />
+    <HourAlias>1</HourAlias>
+    <HourAlias>2</HourAlias>
+    <HourAlias>3</HourAlias>
+    <HourAlias>4</HourAlias>
+    <HourAlias>5</HourAlias>
+    <HourAlias>6</HourAlias>
+    <HourAlias>7</HourAlias>
+    <HourAlias>8</HourAlias>
+    <HourAlias>9</HourAlias>
+    <HourAlias>10</HourAlias>
+    <HourAlias>11</HourAlias>
+    <HourAlias>12</HourAlias>
+  </TimeExpressions>
+  <Normalize>
+    <Rule Input="εεε" Output="" />
+    <Rule Input="εμμ" Output="" />
+    <Rule Input="μμμ" Output="" />
+    <Rule Input="κιο" Output="και" />
+    <Rule Input="κε" Output="και" />
+    <Rule Input="ναιι" Output="ναι" />
+    <Rule Input="οκ" Output="εντάξει" />
+  </Normalize>
+  <StopWords>
+    <Word>εε</Word>
+    <Word>εμμ</Word>
+    <Word>λοιπον</Word>
+    <Word>δηλαδη</Word>
+    <Word>ξερεις</Word>
+    <Word>καταλαβες</Word>
+    <Word>ρε</Word>
+    <Word>ετσι</Word>
+    <Word>μμ</Word>
+    <Word>οκ</Word>
+  </StopWords>
+  <Profanity>
+    <Word>μαλάκας</Word>
+    <Word>μαλακας</Word>
+    <Word>ηλίθιος</Word>
+  </Profanity>
+</GlobalSemantic>

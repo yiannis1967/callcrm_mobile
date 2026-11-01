@@ -1,0 +1,475 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{849f5868-cd76-4346-b283-ebcf9f267957}</ProjectGuid>
+    <RootNamespace>pjsua2full</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;_DEBUG;PJSUA2FULL_EXPORTS;_WINDOWS;_USRDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableUAC>false</EnableUAC>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;NDEBUG;PJSUA2FULL_EXPORTS;_WINDOWS;_USRDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableUAC>false</EnableUAC>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>_DEBUG;PJSUA2FULL_EXPORTS;_WINDOWS;_USRDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableUAC>false</EnableUAC>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;PJSUA2FULL_EXPORTS;PJ_DLL;PJ_EXPORTING;PJMEDIA_HAS_VIDEO=0;_CRT_SECURE_NO_WARNINGS;WIN32;_WINDOWS;_USRDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <PrecompiledHeaderFile>
+      </PrecompiledHeaderFile>
+      <AdditionalIncludeDirectories>D:\CallerIDApp\pjproject-2.13.1\pjproject-2.13.1\pjlib\include;D:\CallerIDApp\pjproject-2.13.1\pjproject-2.13.1\pjlib-util\include;D:\CallerIDApp\pjproject-2.13.1\pjproject-2.13.1\pjmedia\include;D:\CallerIDApp\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src;D:\CallerIDApp\pjproject-2.13.1\pjproject-2.13.1\pjnath\include;D:\CallerIDApp\pjproject-2.13.1\pjproject-2.13.1\pjsip\include;D:\CallerIDApp\pjproject-2.13.1\pjproject-2.13.1\pjsip\src;D:\CallerIDApp\pjproject-2.13.1\pjproject-2.13.1\pjsip-apps\src\pjsua2\include;</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableUAC>false</EnableUAC>
+      <AdditionalDependencies>Ws2_32.lib;Winmm.lib;Iphlpapi.lib;Mswsock.lib;Advapi32.lib;User32.lib;Ole32.lib;Gdi32.lib;Dsound.lib;Dxguid.lib;Netapi32.lib;Uuid.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsua2\util.hpp" />
+    <ClInclude Include="framework.h" />
+    <ClInclude Include="pch.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib-util\src\pjlib-util\base64.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib-util\src\pjlib-util\cli.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib-util\src\pjlib-util\cli_console.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib-util\src\pjlib-util\cli_telnet.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib-util\src\pjlib-util\crc32.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib-util\src\pjlib-util\dns.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib-util\src\pjlib-util\dns_dump.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib-util\src\pjlib-util\dns_server.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib-util\src\pjlib-util\errno.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib-util\src\pjlib-util\getopt.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib-util\src\pjlib-util\hmac_md5.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib-util\src\pjlib-util\hmac_sha1.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib-util\src\pjlib-util\http_client.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib-util\src\pjlib-util\json.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib-util\src\pjlib-util\md5.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib-util\src\pjlib-util\pcap.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib-util\src\pjlib-util\resolver.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib-util\src\pjlib-util\resolver_wrap.cpp" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib-util\src\pjlib-util\scanner.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib-util\src\pjlib-util\scanner_cis_bitwise.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib-util\src\pjlib-util\scanner_cis_uint.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib-util\src\pjlib-util\sha1.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib-util\src\pjlib-util\srv_resolver.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib-util\src\pjlib-util\string.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib-util\src\pjlib-util\stun_simple.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib-util\src\pjlib-util\stun_simple_client.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib-util\src\pjlib-util\symbols.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib-util\src\pjlib-util\xml.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib-util\src\pjlib-util\xml_wrap.cpp" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\activesock.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\addr_resolv_sock.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\addr_resolv_symbian.cpp" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\array.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\config.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\ctype.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\errno.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\except.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\exception_symbian.cpp" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\extra-exports.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\fifobuf.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\file_access_unistd.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\file_access_win32.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\file_io_ansi.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\file_io_win32.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\guid.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\guid_android.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\guid_bsd.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\guid_darwin.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\guid_simple.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\guid_uuid.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\guid_win32.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\hash.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\ioqueue_common_abs.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\ioqueue_dummy.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\ioqueue_epoll.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\ioqueue_kqueue.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\ioqueue_select.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\ioqueue_symbian.cpp" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\ioqueue_uwp.cpp" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\ioqueue_winnt.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\ip_helper_generic.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\ip_helper_symbian.cpp" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\ip_helper_win32.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\ip_helper_winphone8.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\list.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\lock.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\log.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\log_writer_printk.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\log_writer_stdout.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\log_writer_symbian_console.cpp" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\os_core_symbian.cpp" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\os_core_unix.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\os_core_win32.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\os_error_symbian.cpp" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\os_error_unix.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\os_error_win32.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\os_info.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\os_info_symbian.cpp" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\os_rwmutex.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\os_timestamp_common.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\os_timestamp_posix.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\os_timestamp_win32.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\os_time_bsd.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\os_time_common.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\os_time_unix.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\os_time_win32.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\pool.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\pool_buf.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\pool_caching.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\pool_dbg.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\pool_policy_kmalloc.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\pool_policy_malloc.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\pool_policy_new.cpp" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\rand.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\rbtree.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\sock_bsd.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\sock_common.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\sock_qos_bsd.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\sock_qos_common.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\sock_qos_darwin.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\sock_qos_dummy.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\sock_qos_symbian.cpp" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\sock_qos_wm.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\sock_select.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\sock_select_symbian.cpp" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\sock_symbian.cpp" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\sock_uwp.cpp" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\ssl_sock_common.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\ssl_sock_darwin.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\ssl_sock_dump.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\ssl_sock_gtls.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\ssl_sock_imp_common.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\ssl_sock_ossl.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\ssl_sock_symbian.cpp" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\string.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\symbols.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\timer.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\timer_symbian.cpp" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\types.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\unicode_symbian.cpp" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\unicode_win32.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-audiodev\alsa_dev.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-audiodev\android_jni_dev.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-audiodev\audiodev.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-audiodev\audiotest.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-audiodev\bb10_dev.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-audiodev\bdimad_dev.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-audiodev\errno.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-audiodev\legacy_dev.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-audiodev\null_dev.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-audiodev\oboe_dev.cpp" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-audiodev\opensl_dev.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-audiodev\pa_dev.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-audiodev\symb_aps_dev.cpp" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-audiodev\symb_mda_dev.cpp" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-audiodev\symb_vas_dev.cpp" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-audiodev\wasapi_dev.cpp" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-audiodev\wmme_dev.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-codec\amr_sdp_match.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-codec\and_aud_mediacodec.cpp" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-codec\and_vid_mediacodec.cpp" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-codec\audio_codecs.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-codec\bcg729.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-codec\ffmpeg_vid_codecs.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-codec\g722.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-codec\g7221.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-codec\g7221_sdp_match.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-codec\gsm.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-codec\h263_packetizer.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-codec\h264_packetizer.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-codec\ilbc.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-codec\ipp_codecs.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-codec\l16.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-codec\opencore_amr.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-codec\openh264.cpp" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-codec\opus.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-codec\passthrough.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-codec\silk.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-codec\speex_codec.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-codec\vpx.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-codec\vpx_packetizer.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\alaw_ulaw.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\alaw_ulaw_table.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\audiodev.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\avi_player.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\bidirectional.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\clock_thread.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\codec.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\conference.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\conf_switch.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\converter.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\converter_libswscale.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\converter_libyuv.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\delaybuf.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\dummy.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\echo_common.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\echo_port.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\echo_speex.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\echo_suppress.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\echo_webrtc.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\echo_webrtc_aec3.cpp" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\endpoint.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\errno.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\event.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\ffmpeg_util.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\format.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\g711.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\jbuf.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\master_port.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\mem_capture.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\mem_player.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\null_port.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\plc_common.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\port.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\resample_libsamplerate.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\resample_port.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\resample_resample.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\resample_speex.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\rtcp.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\rtcp_fb.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\rtcp_xr.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\rtp.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\sdp.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\sdp_cmp.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\sdp_neg.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\sdp_wrap.cpp" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\session.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\silencedet.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\sound_legacy.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\sound_port.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\splitcomb.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\stereo_port.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\stream.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\stream_common.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\stream_info.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\tonegen.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\transport_adapter_sample.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\transport_ice.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\transport_loop.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\transport_srtp.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\transport_srtp_dtls.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\transport_srtp_sdes.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\transport_udp.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\types.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\videodev.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\vid_codec.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\vid_codec_util.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\vid_conf.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\vid_port.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\vid_stream.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\vid_stream_info.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\vid_tee.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\wave.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\wav_player.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\wav_playlist.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\wav_writer.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\wsola.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjnath\src\pjnath\errno.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjnath\src\pjnath\ice_session.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjnath\src\pjnath\ice_strans.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjnath\src\pjnath\nat_detect.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjnath\src\pjnath\stun_auth.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjnath\src\pjnath\stun_msg.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjnath\src\pjnath\stun_msg_dump.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjnath\src\pjnath\stun_session.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjnath\src\pjnath\stun_sock.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjnath\src\pjnath\stun_transaction.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjnath\src\pjnath\turn_session.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjnath\src\pjnath\turn_sock.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjnath\src\pjnath\upnp.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip-simple\errno.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip-simple\evsub.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip-simple\evsub_msg.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip-simple\iscomposing.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip-simple\mwi.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip-simple\pidf.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip-simple\presence.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip-simple\presence_body.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip-simple\publishc.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip-simple\rpid.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip-simple\xpidf.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip-ua\sip_100rel.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip-ua\sip_inv.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip-ua\sip_reg.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip-ua\sip_replaces.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip-ua\sip_timer.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip-ua\sip_xfer.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip\sip_auth_aka.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip\sip_auth_client.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip\sip_auth_msg.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip\sip_auth_parser.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip\sip_auth_parser_wrap.cpp" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip\sip_auth_server.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip\sip_config.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip\sip_dialog.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip\sip_dialog_wrap.cpp" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip\sip_endpoint.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip\sip_endpoint_wrap.cpp" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip\sip_errno.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip\sip_msg.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip\sip_multipart.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip\sip_parser.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip\sip_parser_wrap.cpp" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip\sip_resolve.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip\sip_tel_uri.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip\sip_tel_uri_wrap.cpp" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip\sip_transaction.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip\sip_transport.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip\sip_transport_loop.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip\sip_transport_tcp.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip\sip_transport_tls.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip\sip_transport_udp.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip\sip_transport_wrap.cpp" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip\sip_ua_layer.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip\sip_uri.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip\sip_util.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip\sip_util_proxy.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip\sip_util_proxy_wrap.cpp" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip\sip_util_statefull.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip\sip_util_wrap.cpp" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsua-lib\pjsua_acc.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsua-lib\pjsua_aud.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsua-lib\pjsua_call.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsua-lib\pjsua_core.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsua-lib\pjsua_dump.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsua-lib\pjsua_im.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsua-lib\pjsua_media.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsua-lib\pjsua_pres.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsua-lib\pjsua_vid.c" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsua2\account.cpp" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsua2\call.cpp" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsua2\endpoint.cpp" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsua2\json.cpp" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsua2\media.cpp" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsua2\persistent.cpp" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsua2\presence.cpp" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsua2\siptypes.cpp" />
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsua2\types.cpp" />
+    <ClCompile Include="dllmain.cpp" />
+    <ClCompile Include="pch.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Create</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Create</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
+    </ClCompile>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

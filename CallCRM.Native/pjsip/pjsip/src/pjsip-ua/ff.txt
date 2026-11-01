@@ -1,0 +1,8 @@
+D:\CallerIDApp\CallCRM.Native\pjsip\pjsip\src\pjsip-ua\ff.txt
+D:\CallerIDApp\CallCRM.Native\pjsip\pjsip\src\pjsip-ua\sip_100rel.c
+D:\CallerIDApp\CallCRM.Native\pjsip\pjsip\src\pjsip-ua\sip_inv.c
+D:\CallerIDApp\CallCRM.Native\pjsip\pjsip\src\pjsip-ua\sip_reg.c
+D:\CallerIDApp\CallCRM.Native\pjsip\pjsip\src\pjsip-ua\sip_replaces.c
+D:\CallerIDApp\CallCRM.Native\pjsip\pjsip\src\pjsip-ua\sip_siprec.c
+D:\CallerIDApp\CallCRM.Native\pjsip\pjsip\src\pjsip-ua\sip_timer.c
+D:\CallerIDApp\CallCRM.Native\pjsip\pjsip\src\pjsip-ua\sip_xfer.c

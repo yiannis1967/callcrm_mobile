@@ -1,0 +1,830 @@
+﻿<Window x:Class="CallerIDClient.SipSettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:resx="clr-namespace:CallerIDClient.Properties"
+        mc:Ignorable="d"
+        
+        Title="{x:Static resx:Resource.SipSettingsWindow}" 
+        MinHeight="700"
+        Width="640"  
+        MinWidth="450"
+        Icon="/ic_callerid_logo.ico" 
+        WindowStartupLocation="Manual" 
+        Background="#F5F7FA">
+    <Window.Resources>
+
+        <Style x:Key="NormalTextBoxStyle" TargetType="TextBox">
+            <Setter Property="Height" Value="28"/>
+            <Setter Property="Padding" Value="6,2"/>
+            <Setter Property="BorderBrush" Value="#D1D5DB"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Margin" Value="4"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
+        <Style TargetType="ComboBox">
+            <Setter Property="Height" Value="34"/>
+            <Setter Property="Margin" Value="4"/>
+        </Style>
+
+        <Style TargetType="CheckBox">
+            <Setter Property="Margin" Value="4"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
+        <Style TargetType="Label">
+            <Setter Property="Margin" Value="4"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="HorizontalContentAlignment" Value="Right"/>
+
+
+        </Style>
+        <Style x:Key="CardStyle" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#E5E7EB"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="14"/>
+            <Setter Property="Padding" Value="16"/>
+            <Setter Property="Margin" Value="0,0,0,12"/>
+        </Style>
+        <Style x:Key="SectionTitleStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#111827"/>
+            <Setter Property="Margin" Value="0,0,0,15"/>
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="MinWidth" Value="140"/>
+            <Setter Property="Padding" Value="16,6"/>
+            <Setter Property="Margin" Value="4"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+
+            <Setter Property="Background" Value="#2563EB"/>
+            <Setter Property="Foreground" Value="White"/>
+
+            <Setter Property="BorderThickness" Value="0"/>
+
+            <Setter Property="Template">
+                <Setter.Value>
+
+                    <ControlTemplate TargetType="Button">
+
+                        <Border x:Name="border" CornerRadius="10" Background="{TemplateBinding Background}">
+
+                            <ContentPresenter Margin="{TemplateBinding Padding}" TextElement.Foreground="{TemplateBinding Foreground}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+
+                        </Border>
+
+                        <ControlTemplate.Triggers>
+
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Opacity" Value="0.9"/>
+                            </Trigger>
+
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Opacity" Value="0.8"/>
+                            </Trigger>
+
+                        </ControlTemplate.Triggers>
+
+                    </ControlTemplate>
+
+                </Setter.Value>
+            </Setter>
+
+        </Style>
+    </Window.Resources>
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" >
+
+        <Grid VerticalAlignment="Top" Margin="15">
+
+            <Grid >
+                <Grid.ColumnDefinitions>
+
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+
+
+
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+
+                </Grid.RowDefinitions>
+
+                <!--<Border Grid.Row="0" Grid.Column="4" Grid.RowSpan="12" Style="{StaticResource CardStyle}">
+
+                    <StackPanel>
+
+                        <TextBlock Text="{x:Static resx:Resource.Codecs}" Style="{StaticResource SectionTitleStyle}" />
+
+                        <ListView ItemsSource="{Binding Codecs}">
+                            <ListView.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal" >
+                                        -->
+                <!-- Enable/Disable Codec -->
+                <!--
+                                        <CheckBox IsChecked="{Binding IsEnabled}" Content="{Binding Name}" Width="150" />
+
+                                        -->
+                <!-- Priority Input -->
+                <!--
+                                        <TextBlock Text="{x:Static resx:Resource.PriorityText}" />
+                                        <TextBox Text="{Binding Priority}" Style="{StaticResource NormalTextBoxStyle}"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+
+                        </ListView>
+
+                    </StackPanel>
+
+                </Border>-->
+
+
+
+
+                <Border Grid.Row="1" Grid.ColumnSpan="5"  Style="{StaticResource CardStyle}">
+                    <Border.Effect>
+                        <DropShadowEffect BlurRadius="10" ShadowDepth="0" Opacity="0.05"/>
+                    </Border.Effect>
+
+
+
+                    <Grid Grid.Row="1">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="auto"/>
+
+
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="auto"/>
+                            <ColumnDefinition Width="auto"/>
+                            <ColumnDefinition Width="auto"/>
+                            <ColumnDefinition Width="auto"/>
+                            <ColumnDefinition Width="auto"/>
+                            <ColumnDefinition Width="auto"/>
+
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock  Grid.Row="0" Grid.ColumnSpan="5" Text="{x:Static resx:Resource.SipAccount}" Style="{StaticResource SectionTitleStyle}"/>
+
+
+                        <Label   Grid.Row="1" Content="{x:Static resx:Resource.SipAccount}"  />
+                        <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding sipClientSettings.SipUsername, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Style="{StaticResource NormalTextBoxStyle}"/>
+
+                        <Label  Grid.Row="1" Grid.Column="2"  x:Uid="Password" Content="{x:Static resx:Resource.SipPassword}"  />
+                        <TextBox Grid.Row="1" Grid.Column="3" Text="{Binding sipClientSettings.Password, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Style="{StaticResource NormalTextBoxStyle}"/>
+
+                        <Label Grid.Row="1" Grid.Column="4" x:Uid="AuthUsername" Content="{x:Static resx:Resource.AuthUsername}"  />
+                        <TextBox Grid.Row="1" Grid.Column="5"  Text="{Binding sipClientSettings.AuthneticationID, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Style="{StaticResource NormalTextBoxStyle}"/>
+
+
+
+                        <Label Grid.Row="2"   x:Uid="Sip Server" Content="{x:Static resx:Resource.SipServer}"  />
+                        <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding sipClientSettings.SipServer, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Style="{StaticResource NormalTextBoxStyle}"/>
+
+
+                        <Label  Grid.Column="2"  Grid.Row="2"   Content="{x:Static resx:Resource.ListeningPortText}"   />
+                        <TextBox Grid.Column="3" Grid.Row="2"  Text="{Binding sipClientSettings.pbxListeningPort, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Style="{StaticResource NormalTextBoxStyle}"/>
+                        <CheckBox Grid.Column="4" Grid.Row="2"  Content="{x:Static resx:Resource.CreateLogsText}" IsChecked="{Binding sipClientSettings.CreateLogs}" x:Name="CreateLogs" FlowDirection="RightToLeft"  Checked="CreateLogs_Checked"   />
+
+
+                        <!--<Rectangle Height="1" Grid.Row="3" Fill="#E5E7EB" VerticalAlignment="Bottom"  Grid.ColumnSpan="6" />-->
+
+
+
+                    </Grid>
+                </Border>
+
+
+
+
+
+                <Border Grid.Row="4" Grid.ColumnSpan="5" Style="{StaticResource CardStyle}">
+
+                    <Grid>
+
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.ColumnSpan="4" Text="Audio &amp; Network" Style="{StaticResource SectionTitleStyle}"/>
+
+                        <!-- Audio Out -->
+
+                        <Label Grid.Row="1" Grid.Column="0" Content="{x:Static resx:Resource.AudioOut}" />
+
+                        <ComboBox Grid.Row="1" Grid.Column="1" ItemsSource="{Binding AudioOutDevices}" DisplayMemberPath="FriendlyName" SelectedValue="{Binding AudioOutDevice}" />
+
+                        <!-- Audio In -->
+
+                        <Label Grid.Row="1" Grid.Column="2" Content="{x:Static resx:Resource.AudioIn}" />
+
+                        <ComboBox Grid.Row="1" Grid.Column="3" ItemsSource="{Binding AudioInDevices}" DisplayMemberPath="FriendlyName" SelectedValue="{Binding AudioInDevice}" />
+
+                        <!-- STUN -->
+
+                        <CheckBox Grid.Row="2" Grid.Column="0" Content="{x:Static resx:Resource.UseSTUN}" IsChecked="{Binding sipClientSettings.UseSTUN}" x:Name="STUN" Checked="STUN_Checked" Unchecked="STUN_Checked" />
+
+                        <TextBox Grid.Row="2" Grid.Column="1" x:Name="STUNServerDetail" Text="{Binding sipClientSettings.STUNServerDetail, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource NormalTextBoxStyle}" />
+
+                        <!-- ICE -->
+
+                        <CheckBox Grid.Row="3" Grid.Column="0" Content="{x:Static resx:Resource.UseICE}" IsChecked="{Binding sipClientSettings.UseICE}" x:Name="ICE"  />
+
+                        <Label Grid.Row="2" Grid.Column="2" Content="{x:Static resx:Resource.SipServerTransportText}" />
+                        <ComboBox Grid.Row="2" Grid.Column="3" ItemsSource="{Binding sipClientSettings.Transports}" SelectedValue="{Binding sipClientSettings.Transport}" />
+
+
+
+                        <Border Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="4" Style="{StaticResource CardStyle}">
+
+                            <StackPanel>
+
+                                <TextBlock Text="{x:Static resx:Resource.Codecs}" Style="{StaticResource SectionTitleStyle}" />
+
+                                <ListView ItemsSource="{Binding Codecs}">
+                                    <ListView.ItemTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Orientation="Horizontal" >
+                                                <!-- Enable/Disable Codec -->
+                                                <CheckBox IsChecked="{Binding IsEnabled}" Content="{Binding Name}" Width="150" />
+
+                                                <!-- Priority Input -->
+                                                <TextBlock Text="{x:Static resx:Resource.PriorityText}" />
+                                                <TextBox Text="{Binding Priority}" Style="{StaticResource NormalTextBoxStyle}"/>
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </ListView.ItemTemplate>
+
+                                </ListView>
+
+                            </StackPanel>
+
+                        </Border>
+
+                    </Grid>
+
+                </Border>
+
+                <!--<Label Grid.Row="4" x:Uid="Audio Out" Content="{x:Static resx:Resource.AudioOut}"  />
+                <ComboBox Grid.Column="1"  Grid.Row="4"  ItemsSource="{Binding AudioOutDevices}" DisplayMemberPath="FriendlyName" SelectedValue="{Binding AudioOutDevice}"   />
+
+                <CheckBox Grid.Row="4" Grid.Column="2" Content="{x:Static resx:Resource.UseSTUN}" IsChecked="{Binding sipClientSettings.UseSTUN}" x:Name="STUN" FlowDirection="RightToLeft"  Checked="STUN_Checked" VerticalContentAlignment="Center"  Unchecked="STUN_Checked"    />
+                <TextBox Grid.Row="4" Grid.Column="3"  x:Name="STUNServerDetail" Text="{Binding sipClientSettings.STUNServerDetail, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+                <CheckBox Grid.Row="5" Grid.Column="2" Content="{x:Static resx:Resource.UseICE}" IsChecked="{Binding sipClientSettings.UseICE}" x:Name="ICE" FlowDirection="RightToLeft"   VerticalContentAlignment="Center"      />
+                
+                <Label Grid.Row="5" Grid.Column="0" x:Uid="Audio In" Content="{x:Static resx:Resource.AudioIn}"  />
+                <ComboBox Grid.Column="1"  Grid.Row="5"  ItemsSource="{Binding AudioInDevices}" DisplayMemberPath="FriendlyName" SelectedValue="{Binding AudioInDevice}"   />
+                -->
+                <!--<TextBox Grid.Row="5" Grid.Column="2" Background="Red" x:Uid="BluetoothMic" Text="{x:Static resx:Resource.BluettothMicText}" Visibility="{Binding BluetoothMicVisibility}" />-->
+                <!--
+                <Image Grid.Row="5" Grid.Column="2" Source="Resources/alert.png" Width="24" Height="24" Visibility="Collapsed" HorizontalAlignment="Left" />
+                -->
+                <!--"{Binding BluetoothMicVisibility}"-->
+
+
+
+
+                <!--<Rectangle Grid.Row="6" Height="1"  Fill="Silver" VerticalAlignment="Bottom"  Grid.ColumnSpan="4" />-->
+
+
+
+
+                <Border Grid.Row="7" Grid.ColumnSpan="5" Style="{StaticResource CardStyle}">
+
+                    <StackPanel>
+
+                        <TextBlock Text="Business Settings"  Style="{StaticResource SectionTitleStyle}" />
+
+                        <Grid>
+
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="140"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="140"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <!-- Concurrent bookings -->
+
+                            <Label Grid.Row="0" Grid.Column="0" Content="{x:Static resx:Resource.ConcurrentBookingLimitText}" />
+
+                            <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding sipClientSettings.ConcurrentBookingLimit}" Style="{StaticResource NormalTextBoxStyle}"/>
+
+                            <!-- Working hours -->
+
+                            <!--<Label Grid.Row="0" Grid.Column="2" Content="{x:Static resx:Resource.WorkingHoursText}" />
+
+                            <TextBox Grid.Row="0" Grid.Column="3" Text="{Binding sipClientSettings.WorkingHours}" IsReadOnly="True" Style="{StaticResource NormalTextBoxStyle}"/>-->
+
+                            <!-- Appointment every -->
+
+                            <Label Grid.Row="0" Grid.Column="2" Content="{x:Static resx:Resource.ApointmentEveryText}" />
+
+                            <TextBox Grid.Row="0" Grid.Column="3" Text="{Binding sipClientSettings.TimeSlot}" Style="{StaticResource NormalTextBoxStyle}"/>
+
+                            <!-- Business address -->
+
+                            <Label Grid.Row="1" Grid.Column="0" Content="{x:Static resx:Resource.BusinessAddress}" />
+
+                            <TextBox Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3" Text="{Binding sipClientSettings.BusinessAddress}" Style="{StaticResource NormalTextBoxStyle}"/>
+
+                        </Grid>
+
+                    </StackPanel>
+
+                </Border>
+
+                <!--<Grid Grid.Row="7" Grid.ColumnSpan="4">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="auto"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Label  x:Uid="BookingCap" Content="{x:Static resx:Resource.ConcurrentBookingLimitText}"  />
+                    <TextBox Grid.Column="1"  Text="{Binding sipClientSettings.ConcurrentBookingLimit, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" />
+
+
+                    <Label  Grid.Column="2" x:Uid="WorkingHours" Content="{x:Static resx:Resource.WorkingHoursText}"   />
+                    <TextBox Grid.Column="3" Grid.Row="0" Text="{Binding sipClientSettings.WorkingHours, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" IsReadOnly="True" />
+
+                    <Label  Grid.Column="4" x:Uid="AppointmentEvery" Content="{x:Static resx:Resource.ApointmentEveryText}"   />
+                    <TextBox Grid.Column="5" Grid.Row="0" Text="{Binding sipClientSettings.TimeSlot, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"  />
+
+                    <Label  Grid.Column="0" Grid.Row="1" x:Uid="BusinessAddress" Content="{x:Static resx:Resource.BusinessAddress}"   />
+                    <TextBox Grid.Column="1" Grid.ColumnSpan="5" Grid.Row="1"  Text="{Binding sipClientSettings.BusinessAddress, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"  />
+
+
+                </Grid>-->
+
+                <!--<Rectangle Grid.Row="8" Height="1"  Fill="Silver" VerticalAlignment="Bottom"  Grid.ColumnSpan="4" />-->
+
+                <Border Grid.Row="9" Grid.ColumnSpan="5" Style="{StaticResource CardStyle}">
+
+                    <StackPanel>
+
+                        <TextBlock Text="Database" Style="{StaticResource SectionTitleStyle}" />
+
+                        <Grid>
+
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="140"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="140"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <!-- Server -->
+
+                            <Label Grid.Row="0" Grid.Column="0" Content="{x:Static resx:Resource.DataServer}" />
+
+                            <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding sipClientSettings.DataServer, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Style="{StaticResource NormalTextBoxStyle}"/>
+
+                            <!-- Instance -->
+
+                            <Label Grid.Row="0" Grid.Column="2" Content="{x:Static resx:Resource.DatabaseInstance}" />
+
+                            <TextBox Grid.Row="0" Grid.Column="3" Text="{Binding sipClientSettings.DatabaseInstance,Mode=TwoWay,UpdateSourceTrigger=LostFocus}" Style="{StaticResource NormalTextBoxStyle}"/>
+
+                            <!-- User -->
+
+                            <Label Grid.Row="1" Grid.Column="0" Content="{x:Static resx:Resource.User}" />
+
+                            <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding sipClientSettings.user, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Style="{StaticResource NormalTextBoxStyle}"/>
+
+                            <!-- Password -->
+
+                            <Label Grid.Row="1" Grid.Column="2" Content="{x:Static resx:Resource.password}" />
+
+                            <TextBox Grid.Row="1" Grid.Column="3" Name="DatabasePassword" Text="{Binding sipClientSettings.DatabasePassword, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Style="{StaticResource NormalTextBoxStyle}"/>
+
+                        </Grid>
+
+                    </StackPanel>
+
+                </Border>
+                <!--<Label Grid.Row="9"  x:Uid="Data Server" Content="{x:Static resx:Resource.DataServer}"  />
+                <TextBox Grid.Row="9" Grid.Column="1"  Text="{Binding sipClientSettings.DataServer, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" />
+
+                <Label Grid.Row="9" Grid.Column="2" x:Uid="Instance" Content="{x:Static resx:Resource.DatabaseInstance}"  />
+                <TextBox Grid.Row="9" Grid.Column="3"  Text="{Binding sipClientSettings.DatabaseInstance, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" />
+
+
+                <Label Grid.Row="10"  x:Uid="DatabaseUser" Content="{x:Static resx:Resource.User}"  />
+                <TextBox Grid.Row="10" Grid.Column="1" Text="{Binding sipClientSettings.user, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" />
+
+                <Label Grid.Row="10" Grid.Column="2"  x:Uid="DatabasePassword" Content="{x:Static resx:Resource.password}"  />
+                <TextBox Grid.Row="10" Grid.Column="3" Name="DatabasePassword" Text="{Binding sipClientSettings.DatabasePassword, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"   />-->
+
+
+
+                <!--<Rectangle Grid.Row="11" Height="1"  Fill="Silver" VerticalAlignment="Bottom"  Grid.ColumnSpan="4" />-->
+
+                <Border Grid.Row="12" Grid.ColumnSpan="5" Style="{StaticResource CardStyle}">
+
+                    <StackPanel>
+
+                        <TextBlock Text="Call Handling" Style="{StaticResource SectionTitleStyle}" />
+
+                        <Grid>
+
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="auto"/>
+
+                            </Grid.ColumnDefinitions>
+
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+
+                            </Grid.RowDefinitions>
+
+                            <Label Grid.Column="0" Content="{x:Static resx:Resource.Prefix}" />
+                            <TextBox Grid.Column="1" Text="{Binding sipClientSettings.DigitToOmmit}" Style="{StaticResource NormalTextBoxStyle}"/>
+                            <CheckBox Grid.Row="0" Grid.Column="2" Grid.ColumnSpan="2" Content="{x:Static resx:Resource.NotesOnNonAnsweredCall}" IsChecked="{Binding sipClientSettings.NotesOnNonAnsweredCall}" x:Name="NotesOnNonAnsweredCall" Checked="NotesOnNonAnsweredCall_Checked" />
+
+                        </Grid>
+
+                    </StackPanel>
+
+                </Border>
+                <!--<Label Grid.Row="12"  Content="{x:Static resx:Resource.Prefix}"  />
+                <TextBox Grid.Row="12" Grid.Column="1"  Text="{Binding sipClientSettings.DigitToOmmit}"    />
+
+                <CheckBox Grid.Row="12"  Grid.Column="2" Grid.ColumnSpan="2" Content="{x:Static resx:Resource.NotesOnNonAnsweredCall}" IsChecked="{Binding sipClientSettings.NotesOnNonAnsweredCall}" x:Name="NotesOnNonAnsweredCall" FlowDirection="RightToLeft" Checked="NotesOnNonAnsweredCall_Checked"     VerticalContentAlignment="Center"    />
+                -->
+                <!--<TextBox Grid.Row="12" Grid.Column="3"  Text="{Binding sipClientSettings.DigitToOmmit}"    />-->
+
+
+                <!--<Rectangle Grid.Row="13" Height="1"  Fill="Silver" VerticalAlignment="Bottom"  Grid.ColumnSpan="5" />-->
+
+
+                <Border Grid.Row="14" Grid.ColumnSpan="5" Style="{StaticResource CardStyle}">
+
+                    <StackPanel>
+
+                        <TextBlock Text="Cloud &amp; Integration Settings" Style="{StaticResource SectionTitleStyle}" />
+
+                        <Grid>
+
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <!-- Tenant ID -->
+                            <!--<Label Grid.Row="0" Grid.Column="0" Content="{x:Static resx:Resource.TenantIdLabel}" />
+                            <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding TenantId}" Style="{StaticResource NormalTextBoxStyle}"/>-->
+
+                            <!-- SIP Transport -->
+
+                            <!--<Label Grid.Row="0" Grid.Column="2" Content="{x:Static resx:Resource.SipServerTransportText}" />
+                            <ComboBox Grid.Row="0" Grid.Column="3" ItemsSource="{Binding sipClientSettings.Transports}" SelectedValue="{Binding sipClientSettings.Transport}" />-->
+
+                            <!-- Client ID -->
+                            <!--<Label Grid.Row="0" Grid.Column="2" Content="{x:Static resx:Resource.ClientIdLabel}" />
+                            <TextBox Grid.Row="0" Grid.Column="3" Text="{Binding ClientId}" Style="{StaticResource NormalTextBoxStyle}"/>-->
+
+                            <!-- UI Language -->
+
+                            <Label Grid.Row="1" Grid.Column="2" Content="{x:Static resx:Resource.UIText}" />
+
+                            <ComboBox Grid.Row="1" Grid.Column="3" ItemsSource="{Binding Cultures}" SelectedValue="{Binding Culture}" />
+
+                            <!-- Calendar -->
+
+                            <Label Grid.Row="1" Grid.Column="0" Content="{x:Static resx:Resource.CalendarsLabel}" />
+
+                            <ComboBox Grid.Row="1" Grid.Column="1" SelectedItem="{Binding sipClientSettings.Calendar}" ItemsSource="{Binding sipClientSettings.Calendars}" DisplayMemberPath="Name" />
+
+                            <!-- Speech -->
+
+                            <!--<Label Grid.Row="2" Grid.Column="2" Content="{x:Static resx:Resource.LabelBuySpeechToText}" />
+
+                            <TextBlock Grid.Row="2" Grid.Column="3" Foreground="#2563EB" FontWeight="SemiBold" Text="{Binding SpeechTime}" />-->
+                            <Label Grid.Row="2" Grid.Column="2" Content="{x:Static resx:Resource.LabelBuySpeechToText}" />
+
+                            <StackPanel Grid.Row="2" Grid.Column="3" Orientation="Vertical" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding HumanSpeechTime}" Foreground="#2563EB" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,10,0"/>
+
+                                <Button Width="120" Height="32" Name="BuyBtn" Click="BuyBtn_Click"  >
+                                    <TextBlock Foreground="White" Text="{x:Static resx:Resource.TopUpText}"/>
+                                </Button>
+                            </StackPanel>
+                            <StackPanel Orientation="Vertical" Margin="0,0,0,0" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2">
+                                <!--<Button Name="BuyBtn" Click="BuyBtn_Click" Margin="0,0,10,0" Content="{x:Static resx:Resource.TopUpText}" Foreground="White"/>-->
+
+                                <Button Name="BuyCloudDataBaseBtn" Click="BuyCloudDataBaseBtn_Click" >
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Foreground="White" Text="{x:Static resx:Resource.EnableCloudDataBaseText}" TextWrapping="Wrap" />
+                                        <TextBlock Foreground="White" Text="{Binding CloudExpiryDate}" TextWrapping="Wrap"/>
+                                    </StackPanel>
+
+                                </Button>
+
+                                <Button x:Name="PluginSettingsBtn" Click="PluginSettingsBtn_Click" Visibility="{Binding pluginVisible}"  >
+                                    <TextBlock Foreground="White"  Text="{x:Static resx:Resource.PluginSettingLabel}" TextWrapping="Wrap" />
+                                </Button>
+
+
+                            </StackPanel>
+
+                        </Grid>
+
+                        <!--<StackPanel Orientation="Horizontal" Margin="0,15,0,0" >
+                            --><!--<Button Name="BuyBtn" Click="BuyBtn_Click" Margin="0,0,10,0" Content="{x:Static resx:Resource.TopUpText}" Foreground="White"/>--><!--
+
+                            <Button Name="BuyCloudDataBaseBtn" Click="BuyCloudDataBaseBtn_Click" >
+                                <StackPanel Orientation="Horizontal">
+
+                                    <TextBlock Foreground="White" Text="{x:Static resx:Resource.EnableCloudDataBaseText}" />
+
+                                    <TextBlock Foreground="White" Margin="10,0,0,0" Text="{Binding CloudExpiryDate}" />
+
+                                </StackPanel>
+
+                            </Button>
+
+                            <Button x:Name="PluginSettingsBtn" Width="180" HorizontalAlignment="Right" Click="PluginSettingsBtn_Click" Visibility="{Binding pluginVisible}"  >
+
+                                <TextBlock Foreground="White" Margin="10,0,0,0" Text="{x:Static resx:Resource.PluginSettingLabel}" />
+
+                            </Button>
+
+
+                        </StackPanel>-->
+
+                    </StackPanel>
+
+                </Border>
+
+
+                <!--<Label Grid.Row="14" Grid.Column="0" Content="{x:Static resx:Resource.TenantIdLabel}"      />
+                <TextBox Grid.Row="14" Grid.Column="1" Grid.ColumnSpan="2"     Text="{Binding TenantId, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" />
+
+                <Label Grid.Row="14" Grid.Column="3"  Content="{x:Static resx:Resource.SipServerTransportText}"  />
+                <ComboBox Grid.Column="4"  Grid.Row="14"  ItemsSource="{Binding sipClientSettings.Transports}" SelectedValue="{Binding sipClientSettings.Transport, Mode=TwoWay}"   />
+
+
+                <Label Grid.Row="15" Grid.Column="3"  Content="{x:Static resx:Resource.UIText}"  />
+                <ComboBox Grid.Column="4"  Grid.Row="15"  ItemsSource="{Binding Cultures}" SelectedValue="{Binding Culture}"   />
+
+                <Label Grid.Row="15" Grid.Column="0" Content="{x:Static resx:Resource.ClientIdLabel}"     />
+                <TextBox Grid.Row="15" Grid.Column="1" Grid.ColumnSpan="2"    Text="{Binding ClientId, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" />
+
+                <Label Grid.Row="16" Grid.Column="0" Content="{x:Static resx:Resource.CalendarsLabel}"     />
+                <ComboBox Grid.Row="16" Grid.Column="1"     SelectedItem="{Binding sipClientSettings.Calendar, Mode=TwoWay}" ItemsSource="{Binding sipClientSettings.Calendars}" DisplayMemberPath="Name" />
+
+                <StackPanel Orientation="Horizontal" Grid.Row="16" Grid.Column="3" Grid.ColumnSpan="2"  >
+                    <Label  Content="{x:Static resx:Resource.LabelBuySpeechToText}"  />
+                    <TextBlock Foreground="Blue" Text="{Binding SpeechTime}"  />
+                    <Button Name="BuyBtn" Click="BuyBtn_Click"   Content="{x:Static resx:Resource.TopUpText}" />
+                    <Button Name="BuyCloudDataBaseBtn" Click="BuyCloudDataBaseBtn_Click"    >
+                        <StackPanel Orientation="Horizontal">
+                            <Label Content="{x:Static resx:Resource.EnableCloudDataBaseText}"/>
+                            <Label  Content="{Binding CloudExpiryDate}"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>-->
+
+                <!--<Rectangle Grid.Row="17" Height="1"  Fill="Silver" VerticalAlignment="Bottom"  Grid.ColumnSpan="5" />-->
+
+                <Border Grid.Row="18" Grid.ColumnSpan="5" Style="{StaticResource CardStyle}">
+
+                    <StackPanel>
+
+                        <TextBlock Text="System - Behavior Settings" Style="{StaticResource SectionTitleStyle}" />
+
+                        <Grid>
+
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+
+                            </Grid.RowDefinitions>
+
+                            <!-- TCP Port -->
+
+                            <Label Grid.Row="0" Grid.Column="0" Content="{x:Static resx:Resource.TCPPortText}" />
+
+                            <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding sipClientSettings.TCPPort, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Style="{StaticResource NormalTextBoxStyle}"/>
+
+                            <!-- Server Mode -->
+
+                            <CheckBox Grid.Row="0" Grid.Column="2" Content="{x:Static resx:Resource.DeclareAsServer}" IsChecked="{Binding sipClientSettings.ItIsServer}" x:Name="DeclareAsServer" Checked="DeclareAsServer_Checked" />
+
+                            <TextBox Grid.Row="0" Grid.Column="3" Text="{Binding sipClientSettings.IPLocalServerForCalls, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" IsReadOnly="{Binding sipClientSettings.ItIsServer}" Style="{StaticResource NormalTextBoxStyle}"/>
+
+                            <!-- Options -->
+                            <CheckBox Grid.Row="1" Grid.Column="0" Content="{x:Static resx:Resource.SipSettingsShowPopup}" IsChecked="{Binding sipClientSettings.KeepPopupOpen}" />
+                            <CheckBox Grid.Row="1" Grid.Column="1" Content="{x:Static resx:Resource.SipSettingsSaveAllCalls}" IsChecked="{Binding sipClientSettings.SaveAllCalls}" x:Name="SaveCalls" Checked="SaveCalls_Checked" />
+                            <CheckBox Grid.Row="1" Grid.Column="2" Content="{x:Static resx:Resource.DebugAIInfo}" IsChecked="{Binding sipClientSettings.DebugAIInfo}" x:Name="DebugAIInfo" Checked="DebugAIInfo_Checked" />
+                            <Button Grid.Row="1" Grid.Column="3" Name="ImportContacts" Click="ImportContacts_Click" Foreground="White">
+                                <TextBlock Foreground="White" Margin="10,0,0,0" Text="{x:Static resx:Resource.SipSettingsImportFile}" />
+                            </Button>
+
+                        </Grid>
+
+                    </StackPanel>
+
+                </Border>
+
+                <!--<Label Grid.Row="18" Grid.Column="0" x:Uid="TCPPort" Content="{x:Static resx:Resource.TCPPortText}"  />
+                <TextBox Grid.Row="18" Grid.Column="1"  Text="{Binding sipClientSettings.TCPPort, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" />
+                <CheckBox Grid.Row="18"  Grid.Column="3"  Content="{x:Static resx:Resource.DeclareAsServer}" IsChecked="{Binding sipClientSettings.ItIsServer}" x:Name="DeclareAsServer" FlowDirection="RightToLeft" Checked="DeclareAsServer_Checked" HorizontalAlignment="Right" VerticalContentAlignment="Center"/>
+                <TextBox Grid.Row="18" Grid.Column="4"  Text="{Binding sipClientSettings.IPLocalServerForCalls, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" IsReadOnly="{Binding sipClientSettings.ItIsServer}" />
+
+                <Label Grid.Row="18"  x:Uid="Database" Content="{x:Static resx:Resource.Database}"   Visibility="Collapsed"/>
+                <TextBox Grid.Row="18" Grid.Column="1" Text="{Binding sipClientSettings.Database, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"  Visibility="Collapsed"/>
+
+                <CheckBox Grid.Row="19"  Grid.Column="1" Content="{x:Static resx:Resource.SipSettingsShowPopup}" IsChecked="{Binding sipClientSettings.KeepPopupOpen}"  Checked="CheckBox_Checked" VerticalContentAlignment="Center"/>
+                <Button  Grid.Row="19" Grid.Column="2"   Content="{x:Static resx:Resource.SipSettingsImportFile}"  Name="ImportContacts"  Click="ImportContacts_Click"   />
+                <CheckBox Grid.Row="19"  Grid.Column="3" Content="{x:Static resx:Resource.SipSettingsSaveAllCalls}" IsChecked="{Binding sipClientSettings.SaveAllCalls}" x:Name="SaveCalls" FlowDirection="RightToLeft"  Checked="SaveCalls_Checked" VerticalContentAlignment="Center"/>
+                <CheckBox Grid.Row="19"  Grid.Column="4" Content="{x:Static resx:Resource.DebugAIInfo}" IsChecked="{Binding sipClientSettings.DebugAIInfo}" x:Name="DebugAIInfo" FlowDirection="RightToLeft" Checked="DebugAIInfo_Checked" VerticalContentAlignment="Center"/>-->
+                <!--<Label Grid.Row="19"   Grid.Column="4" Content="{x:Static resx:Resource.DatabaseCreationText}" Background="OrangeRed"   Visibility="{Binding DatabaseVisibleText}"    x:Uid="DatabaseCreateMessage" />-->
+
+                <!--<Rectangle Grid.Row="20" Height="1"  Fill="Silver" VerticalAlignment="Bottom"  Grid.ColumnSpan="5" />-->
+
+
+                <Border Grid.Row="21" Grid.ColumnSpan="5" Style="{StaticResource CardStyle}">
+
+                    <StackPanel>
+
+                        <!--<DockPanel Margin="0,0,0,15">
+
+                            <TextBlock Text="AI Settings" Style="{StaticResource SectionTitleStyle}" DockPanel.Dock="Left"/>
+
+                            <Button x:Name="PluginSettingsBtn" Width="180" HorizontalAlignment="Right" Click="PluginSettingsBtn_Click" Visibility="{Binding pluginVisible}" >
+
+                                <TextBlock Foreground="White" Text="{x:Static resx:Resource.PluginSettingLabel}" />
+
+                            </Button>
+
+                        </DockPanel>-->
+
+                        <CheckBox Content="{x:Static resx:Resource.SummaryOfCallsText}" IsChecked="{Binding sipClientSettings.SummaryOfCalls}" x:Name="SummaryOfCall" Checked="SaveCalls_Checked" Margin="0,0,0,15" Visibility="Collapsed"/>
+
+                        <Grid>
+
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <!-- Initial Prompt -->
+
+                            <!--<Label Grid.Row="0" Grid.Column="0" Content="{x:Static resx:Resource.InitialTextText}" />
+
+                            <TextBox Grid.Row="0" Grid.Column="1"  AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Text="{Binding sipClientSettings.InitiateAI}" />-->
+
+                            <!-- Summary Prompt -->
+                            <Label Grid.Row="1" Grid.Column="0" Content="{x:Static resx:Resource.SummaryTextText}" />
+                            <!--<TextBox Grid.Row="1" Grid.Column="1" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Text="{Binding sipClientSettings.SummaryAI}" />-->
+
+                            <ComboBox Grid.Row="1" Grid.Column="1" ItemsSource="{Binding Prompts}" SelectedValue="{Binding sipClientSettings.Prompt}"/>
+
+
+                            <!-- Products URL -->
+                            <!--<Label Grid.Row="2" Grid.Column="0" Content="{x:Static resx:Resource.ProductsSasUrl}" />
+                            <TextBox Grid.Row="2" Grid.Column="1" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Text="{Binding sipClientSettings.ProductsXmlSasUrl}" />-->
+
+
+                            <!-- Domain URL -->
+                            <!--<Label Grid.Row="3" Grid.Column="0" Content="{x:Static resx:Resource.DomainSasUrl}" />
+                            <TextBox Grid.Row="3" Grid.Column="1" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Text="{Binding sipClientSettings.DomainSasUrl}" />-->
+
+                            <!-- DateNorm URL -->
+                            <!--<Label Grid.Row="4" Grid.Column="0" Content="{x:Static resx:Resource.DateNormText}" />
+                            <TextBox Grid.Row="4" Grid.Column="1" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Text="{Binding sipClientSettings.DateNormUrl}" />-->
+
+                        </Grid>
+
+                    </StackPanel>
+
+                </Border>
+
+
+                <!--<CheckBox Grid.Row="21"  Grid.Column="0" Grid.ColumnSpan="2" Content="{x:Static resx:Resource.SummaryOfCallsText}" IsChecked="{Binding sipClientSettings.SummaryOfCalls}" x:Name="SummaryOfCall" FlowDirection="RightToLeft"  Checked="SaveCalls_Checked"   />
+
+                <Label Grid.Row="22"    x:Uid="InitialText" Content="{x:Static resx:Resource.InitialTextText}"  />
+                <TextBox Grid.Row="22"  Grid.Column="1" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"  Text="{Binding sipClientSettings.InitiateAI, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"  Visibility="Visible"/>
+
+                <Label Grid.Row="22"    x:Uid="ProductSasUrl" Content="{x:Static resx:Resource.ProductsSasUrl}" Grid.Column="2" />
+                <TextBox Grid.Row="22"  Grid.Column="3" Grid.ColumnSpan="2" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Text="{Binding sipClientSettings.ProductsXmlSasUrl , Mode=TwoWay, UpdateSourceTrigger=LostFocus}"  Visibility="Visible"/>
+
+
+                <Label Grid.Row="23"  x:Uid="SummaryText" Content="{x:Static resx:Resource.SummaryTextText}"    />
+                <TextBox Grid.Row="23" Grid.Column="1" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"  Text="{Binding sipClientSettings.SummaryAI, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"  Visibility="Visible"/>
+
+                <Label Grid.Row="23"  x:Uid="IndustryText" Grid.Column="2" Content="{x:Static resx:Resource.DomainSasUrl}"    />
+                <TextBox Grid.Row="23" Grid.Column="3" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Grid.ColumnSpan="2" Text="{Binding sipClientSettings.DomainSasUrl, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"  Visibility="Visible"/>
+
+                <Label Grid.Row="24"  x:Uid="DateNormText" Content="{x:Static resx:Resource.DateNormText}"    />
+                <TextBox Grid.Row="24" Grid.Column="1" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"  Text="{Binding sipClientSettings.DateNormUrl, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"  Visibility="Visible"/>
+
+
+
+                <Button x:Name="PluginSettingsBtn"  Grid.Row="21"    Grid.Column="4"   Click="PluginSettingsBtn_Click"  Visibility="{Binding pluginVisible}">
+                    <TextBlock Text="{x:Static resx:Resource.PluginSettingLabel}"   />
+                </Button>-->
+
+
+            </Grid>
+
+        </Grid>
+    </ScrollViewer>
+</Window>

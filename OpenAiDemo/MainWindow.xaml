@@ -1,0 +1,29 @@
+﻿<Window x:Class="OpenAiDemo.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:OpenAiDemo"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="20*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="5*"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Label Grid.Column="1" VerticalAlignment="Top" HorizontalContentAlignment="Left" FontWeight="SemiBold"  FontSize="20" Grid.Row="0" Margin="5">System Chat Message:</Label>
+        <TextBox Grid.Row="1" Grid.Column="1" AcceptsReturn="True"     TextWrapping="Wrap"     VerticalScrollBarVisibility="Auto"  Text="{Binding SystemChatMessage, Mode=TwoWay,UpdateSourceTrigger=Default}" Margin="5"  />
+
+        <TextBox Grid.Row="2" Grid.Column="1" IsReadOnly="True" IsEnabled="True" AcceptsReturn="True"    TextWrapping="Wrap"   Text="{Binding Response}" Margin="5" Name="myTextBox" TextChanged="TextBox_TextChanged" VerticalScrollBarVisibility="Auto" />
+
+        <Button x:Name="ListenBtn"  Height="50" Width="178" Grid.Column="1" Grid.Row="3" FontWeight="SemiBold" FontSize="20" Content="{Binding ButtonLabel}" Click="ListenBtn_Click" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="5" />
+    </Grid>
+</Window>

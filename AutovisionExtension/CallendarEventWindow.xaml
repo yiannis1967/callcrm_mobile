@@ -1,0 +1,110 @@
+﻿<Window x:Class="AutovisionExtension.CalendarEventWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+        xmlns:local="clr-namespace:AutovisionExtension"
+        
+        xmlns:resx="clr-namespace:AutovisionExtension.Properties"
+        mc:Ignorable="d" 
+        Title="{x:Static resx:Resource.CallendarEventLabel}"  Width="350" SizeToContent="Height"  >
+    <Grid>
+        <Grid >
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <!-- 0 Check Kind -->
+                <RowDefinition Height="Auto" />
+                <!-- 1 Vehicle Type -->
+                <RowDefinition Height="Auto" />
+                <!-- 2 Date Selected -->
+                <RowDefinition Height="Auto" />
+                <!-- 3 Plate No -->
+                <RowDefinition Height="Auto" />
+                <!-- 4 Brand Name -->
+                <RowDefinition Height="Auto" />
+                <!-- 5 Model Name -->
+                <RowDefinition Height="Auto" />
+                <!-- 6 Cell Phone -->
+                <RowDefinition Height="Auto" />
+                <!-- 7 First Name -->
+                <RowDefinition Height="Auto" />
+                <!-- 8 Last Name -->
+                <RowDefinition Height="*" />
+                <!-- 9 Comments -->
+                <RowDefinition Height="auto" />
+
+
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Check Kind -->
+            <TextBlock Grid.Row="0" Grid.Column="0" Text="{x:Static resx:Resource.CheckTypeLabel}"/>
+            <ComboBox Grid.Row="0" Grid.Column="1" ItemsSource="{Binding CheckKinds}" DisplayMemberPath="description"   SelectedItem="{Binding SelectedCheckKind, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"  />
+
+            <!-- Vehicle Type -->
+            <TextBlock Grid.Row="1" Grid.Column="0"  Text="{x:Static resx:Resource.VehicleTypeLabel}"  />
+            <ComboBox Grid.Row="1" Grid.Column="1" ItemsSource="{Binding VehicleTypes}" DisplayMemberPath="description" SelectedItem="{Binding SelectedVehicleType, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"   />
+
+            <!-- Date Selected -->
+            <TextBlock Grid.Row="2" Grid.Column="0"  Text="{x:Static resx:Resource.DateSelectedLabel}"  />
+            <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding DateSelected, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"  />
+
+            <!-- Plate No -->
+            <TextBlock Grid.Row="3" Text="{x:Static resx:Resource.PlateNumberLabel}"  />
+
+            <Grid Grid.Row="3" Grid.Column="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="auto"/>
+                    
+                </Grid.ColumnDefinitions>
+                <ComboBox x:Name="Vehicle" Grid.Column="0"  ItemsSource="{Binding Vehicles}" DisplayMemberPath="plate" SelectedItem="{Binding SelectedVehicle, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"   />
+                <Button x:Name="Edit" Width="20"  Grid.Column="1" Click="Edit_Click" Content="E"/>
+                <Button x:Name="newBtn" Width="20" Grid.Column="2" Click="newBtn_Click" Visibility="Collapsed"/>
+            </Grid>
+
+            <!--<TextBox IsReadOnly="True" Grid.Row="3" Grid.Column="1"   Text="{Binding PlateNo, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"         />-->
+
+            <!-- Brand Name -->
+            <TextBlock Grid.Row="4" Grid.Column="0"   Text="{x:Static resx:Resource.BrandNameLabel}"     />
+            <TextBox Grid.Row="4" Grid.Column="1"   Text="{Binding BrandName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"          />
+
+            <!-- Model Name -->
+            <TextBlock Grid.Row="5" Grid.Column="0"   Text="{x:Static resx:Resource.ModelNameLabel}"     />
+            <TextBox Grid.Row="5" Grid.Column="1"   Text="{Binding ModelName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"           />
+
+            <!-- Cell Phone -->
+            <TextBlock Grid.Row="6" Grid.Column="0"        Text="{x:Static resx:Resource.CellPhoneLabel}"     />
+            <TextBox Grid.Row="6" Grid.Column="1"   Text="{Binding CellPhone, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"          />
+
+            <!-- First Name -->
+            <TextBlock Grid.Row="7" Grid.Column="0"   Text="{x:Static resx:Resource.FirstNameLabel}"     />
+            <TextBox Grid.Row="7" Grid.Column="1"   Text="{Binding FirstName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"          />
+
+            <!-- Last Name -->
+            <TextBlock Grid.Row="8" Grid.Column="0"   Text="{x:Static resx:Resource.LastNameLabel}"     />
+            <TextBox Grid.Row="8" Grid.Column="1"   Text="{Binding LastName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"          />
+
+            <!-- Comments -->
+            <TextBlock Grid.Row="9" Grid.Column="0"     Text="{x:Static resx:Resource.CommentsLabel}"   VerticalAlignment="Top"  />
+            <TextBox Grid.Row="9" Grid.Column="1"   Text="{Binding Comments, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"    AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" MaxLength="300" VerticalAlignment="Stretch" Height="200"/>
+            <!-- OK / Cancel Buttons -->
+            <UniformGrid Grid.Row="10" Grid.Column="0" Grid.ColumnSpan="2" Columns="2"       >
+                <Button Content="{x:Static resx:Resource.CancelText}" IsCancel="True"    Margin="5" Padding="5"/>
+                <Button Content="{x:Static resx:Resource.SaveText}" IsDefault="True" Click="OkButton_Click"   Margin="5" Padding="5"/>
+            </UniformGrid>
+
+            <Popup x:Name="EditPlatePopup" PlacementTarget="{Binding ElementName=Vehicle}" Placement="Bottom" StaysOpen="False">
+                <Border Background="White" BorderBrush="Gray" BorderThickness="1" Padding="10">
+                    <StackPanel>
+                        <TextBlock Text="{x:Static resx:Resource.EditPlateTitle}" FontWeight="Bold" />
+                        <TextBox x:Name="PopupPlateTextBox" Text="{Binding SelectedVehicle.plate}" Width="200" FontSize="14"/>
+                    </StackPanel>
+                </Border>
+            </Popup>
+        </Grid>
+    </Grid>
+</Window>

@@ -1,0 +1,747 @@
+ Volume in drive D is Data
+ Volume Serial Number is 0628-8A78
+
+ Directory of D:\CallerIDApp\pjproject-2.13.1\pjmedia
+
+08/04/2026  06:19 ££    <DIR>          .
+03/04/2026  03:36 ££    <DIR>          ..
+08/04/2026  06:19 ££                 0 aa.txt
+02/04/2026  03:40 ££    <DIR>          bin
+02/04/2026  06:51 ££    <DIR>          build
+05/07/2023  06:59 §£    <DIR>          docs
+05/07/2023  06:59 §£    <DIR>          include
+08/04/2026  05:25 ££    <DIR>          lib
+05/07/2023  06:59 §£               372 README.txt
+05/07/2023  06:59 §£    <DIR>          src
+               2 File(s)            372 bytes
+
+ Directory of D:\CallerIDApp\pjproject-2.13.1\pjmedia\bin
+
+02/04/2026  03:40 ££    <DIR>          .
+08/04/2026  06:19 ££    <DIR>          ..
+               0 File(s)              0 bytes
+
+ Directory of D:\CallerIDApp\pjproject-2.13.1\pjmedia\build
+
+02/04/2026  06:51 ££    <DIR>          .
+08/04/2026  06:19 ££    <DIR>          ..
+05/07/2023  06:59 §£            25.812 Jbtest.dat
+05/07/2023  06:59 §£               127 m-i386.mak
+05/07/2023  06:59 §£               129 m-x86_64.mak
+05/07/2023  06:59 §£            12.171 Makefile
+05/07/2023  06:59 §£             7.914 os-auto.mak.in
+05/07/2023  06:59 §£             3.098 os-darwinos.mak
+05/07/2023  06:59 §£             2.956 os-linux.mak
+05/07/2023  06:59 §£               278 os-rtems.mak
+05/07/2023  06:59 §£             3.024 os-win32.mak
+02/04/2026  06:46 ££    <DIR>          output
+05/07/2023  06:59 §£           188.627 pjmedia.vcproj
+02/04/2026  07:19 ££            51.584 pjmedia.vcxproj
+05/07/2023  06:59 §£            15.183 pjmedia.vcxproj.filters
+02/04/2026  06:46 ££               168 pjmedia.vcxproj.user
+05/07/2023  06:59 §£           184.917 pjmedia_audiodev.vcproj
+02/04/2026  08:15 ££            53.156 pjmedia_audiodev.vcxproj
+05/07/2023  06:59 §£             2.468 pjmedia_audiodev.vcxproj.filters
+02/04/2026  06:51 ££               168 pjmedia_audiodev.vcxproj.user
+05/07/2023  06:59 §£            86.071 pjmedia_codec.vcproj
+02/04/2026  07:13 ££            41.618 pjmedia_codec.vcxproj
+05/07/2023  06:59 §£             6.374 pjmedia_codec.vcxproj.filters
+02/04/2026  06:46 ££               168 pjmedia_codec.vcxproj.user
+05/07/2023  06:59 §£           121.634 pjmedia_test.vcproj
+02/04/2026  03:38 ££            43.129 pjmedia_test.vcxproj
+05/07/2023  06:59 §£             2.330 pjmedia_test.vcxproj.filters
+05/07/2023  06:59 §£            78.877 pjmedia_videodev.vcproj
+02/04/2026  03:38 ££            45.534 pjmedia_videodev.vcxproj
+05/07/2023  06:59 §£             2.114 pjmedia_videodev.vcxproj.filters
+05/07/2023  06:59 §£    <DIR>          wince-evc4
+              27 File(s)        979.629 bytes
+
+ Directory of D:\CallerIDApp\pjproject-2.13.1\pjmedia\build\output
+
+02/04/2026  06:46 ££    <DIR>          .
+02/04/2026  06:51 ££    <DIR>          ..
+08/04/2026  05:25 ££    <DIR>          pjmedia-x86_64-x64-vc14-Release
+08/04/2026  05:25 ££    <DIR>          pjmedia_audiodev-x86_64-x64-vc14-Release
+08/04/2026  05:25 ££    <DIR>          pjmedia_codec-x86_64-x64-vc14-Release
+02/04/2026  06:46 ££    <DIR>          pjmedia_test-x86_64-x64-vc14-Release
+02/04/2026  06:46 ££    <DIR>          pjmedia_videodev-x86_64-x64-vc14-Release
+               0 File(s)              0 bytes
+
+ Directory of D:\CallerIDApp\pjproject-2.13.1\pjmedia\build\output\pjmedia-x86_64-x64-vc14-Release
+
+08/04/2026  05:25 ££    <DIR>          .
+02/04/2026  06:46 ££    <DIR>          ..
+08/04/2026  05:25 ££            16.693 alaw_ulaw.obj
+08/04/2026  05:25 ££                 0 alaw_ulaw.sbr
+08/04/2026  05:25 ££            50.981 alaw_ulaw_table.obj
+08/04/2026  05:25 ££                 0 alaw_ulaw_table.sbr
+08/04/2026  05:25 ££            61.213 audiodev.obj
+08/04/2026  05:25 ££                 0 audiodev.sbr
+08/04/2026  05:25 ££            22.249 avi_player.obj
+08/04/2026  05:25 ££                 0 avi_player.sbr
+08/04/2026  05:25 ££            25.175 bidirectional.obj
+08/04/2026  05:25 ££                 0 bidirectional.sbr
+08/04/2026  05:25 ££            41.199 clock_thread.obj
+08/04/2026  05:25 ££                 0 clock_thread.sbr
+08/04/2026  05:25 ££            69.494 codec.obj
+08/04/2026  05:25 ££                 0 codec.sbr
+08/04/2026  05:25 ££           100.543 conference.obj
+08/04/2026  05:25 ££                 0 conference.sbr
+08/04/2026  05:25 ££            22.381 conf_switch.obj
+08/04/2026  05:25 ££                 0 conf_switch.sbr
+08/04/2026  05:25 ££            32.221 converter.obj
+08/04/2026  05:25 ££                 0 converter.sbr
+08/04/2026  05:25 ££            18.857 converter_libswscale.obj
+08/04/2026  05:25 ££                 0 converter_libswscale.sbr
+08/04/2026  05:25 ££            18.849 converter_libyuv.obj
+08/04/2026  05:25 ££                 0 converter_libyuv.sbr
+08/04/2026  05:25 ££            41.583 delaybuf.obj
+08/04/2026  05:25 ££                 0 delaybuf.sbr
+08/04/2026  05:25 ££            36.503 echo_common.obj
+08/04/2026  05:25 ££                 0 echo_common.sbr
+08/04/2026  05:25 ££            30.573 echo_port.obj
+08/04/2026  05:25 ££                 0 echo_port.sbr
+08/04/2026  05:25 ££            41.194 echo_suppress.obj
+08/04/2026  05:25 ££                 0 echo_suppress.sbr
+08/04/2026  05:25 ££            75.544 endpoint.obj
+08/04/2026  05:25 ££                 0 endpoint.sbr
+08/04/2026  05:25 ££            44.168 errno.obj
+08/04/2026  05:25 ££                 0 errno.sbr
+08/04/2026  05:25 ££            46.116 event.obj
+08/04/2026  05:25 ££                 0 event.sbr
+08/04/2026  05:25 ££            20.281 format.obj
+08/04/2026  05:25 ££                 0 format.sbr
+08/04/2026  05:25 ££            49.401 g711.obj
+08/04/2026  05:25 ££                 0 g711.sbr
+08/04/2026  05:25 ££            64.762 jbuf.obj
+08/04/2026  05:25 ££                 0 jbuf.sbr
+08/04/2026  05:25 ££            37.975 master_port.obj
+08/04/2026  05:25 ££                 0 master_port.sbr
+08/04/2026  05:25 ££            36.258 mem_capture.obj
+08/04/2026  05:25 ££                 0 mem_capture.sbr
+08/04/2026  05:25 ££            37.138 mem_player.obj
+08/04/2026  05:25 ££                 0 mem_player.sbr
+08/04/2026  05:25 ££            27.149 null_port.obj
+08/04/2026  05:25 ££                 0 null_port.sbr
+08/04/2026  05:25 ££                 0 pjmedia-x86_64-x64-vc14-Release.Build.CppClean.log
+08/04/2026  05:25 ££               152 pjmedia-x86_64-x64-vc14-Release.lib.recipe
+08/04/2026  05:25 ££             2.648 pjmedia.log
+08/04/2026  05:25 ££    <DIR>          pjmedia.tlog
+02/04/2026  06:33 ££                 0 pjmedia.vcxproj.FileListAbsolute.txt
+08/04/2026  05:25 ££            27.222 plc_common.obj
+08/04/2026  05:25 ££                 0 plc_common.sbr
+08/04/2026  05:25 ££            33.384 port.obj
+08/04/2026  05:25 ££                 0 port.sbr
+08/04/2026  05:25 ££            21.874 resample_libsamplerate.obj
+08/04/2026  05:25 ££                 0 resample_libsamplerate.sbr
+08/04/2026  05:25 ££            33.100 resample_port.obj
+08/04/2026  05:25 ££                 0 resample_port.sbr
+08/04/2026  05:25 ££            24.730 resample_resample.obj
+08/04/2026  05:25 ££                 0 resample_resample.sbr
+08/04/2026  05:25 ££            59.196 rtcp.obj
+08/04/2026  05:25 ££                 0 rtcp.sbr
+08/04/2026  05:25 ££            80.435 rtcp_fb.obj
+08/04/2026  05:25 ££                 0 rtcp_fb.sbr
+08/04/2026  05:25 ££            19.273 rtcp_xr.obj
+08/04/2026  05:25 ££                 0 rtcp_xr.sbr
+08/04/2026  05:25 ££            35.451 rtp.obj
+08/04/2026  05:25 ££                 0 rtp.sbr
+08/04/2026  05:25 ££           127.455 sdp.obj
+08/04/2026  05:25 ££                 0 sdp.sbr
+08/04/2026  05:25 ££            35.472 sdp_cmp.obj
+08/04/2026  05:25 ££                 0 sdp_cmp.sbr
+08/04/2026  05:25 ££            93.500 sdp_neg.obj
+08/04/2026  05:25 ££                 0 sdp_neg.sbr
+08/04/2026  05:25 ££            34.337 silencedet.obj
+08/04/2026  05:25 ££                 0 silencedet.sbr
+08/04/2026  05:25 ££            36.974 sound_legacy.obj
+08/04/2026  05:25 ££                 0 sound_legacy.sbr
+08/04/2026  05:25 ££            53.803 sound_port.obj
+08/04/2026  05:25 ££                 0 sound_port.sbr
+08/04/2026  05:25 ££            46.502 splitcomb.obj
+08/04/2026  05:25 ££                 0 splitcomb.sbr
+08/04/2026  05:25 ££            38.010 stereo_port.obj
+08/04/2026  05:25 ££                 0 stereo_port.sbr
+08/04/2026  05:25 ££           122.665 stream.obj
+08/04/2026  05:25 ££                 0 stream.sbr
+08/04/2026  05:25 ££            27.850 stream_common.obj
+08/04/2026  05:25 ££                 0 stream_common.sbr
+08/04/2026  05:25 ££            46.386 stream_info.obj
+08/04/2026  05:25 ££                 0 stream_info.sbr
+08/04/2026  05:25 ££            54.284 tonegen.obj
+08/04/2026  05:25 ££                 0 tonegen.sbr
+08/04/2026  05:25 ££            39.686 transport_adapter_sample.obj
+08/04/2026  05:25 ££                 0 transport_adapter_sample.sbr
+08/04/2026  05:25 ££           153.434 transport_ice.obj
+08/04/2026  05:25 ££                 0 transport_ice.sbr
+08/04/2026  05:25 ££            49.230 transport_loop.obj
+08/04/2026  05:25 ££                 0 transport_loop.sbr
+08/04/2026  05:25 ££            77.431 transport_udp.obj
+08/04/2026  05:25 ££                 0 transport_udp.sbr
+08/04/2026  05:25 ££            20.947 types.obj
+08/04/2026  05:25 ££                 0 types.sbr
+08/04/2026  05:25 ££            17.723 wave.obj
+08/04/2026  05:25 ££                 0 wave.sbr
+08/04/2026  05:25 ££            50.630 wav_player.obj
+08/04/2026  05:25 ££                 0 wav_player.sbr
+08/04/2026  05:25 ££            45.206 wav_playlist.obj
+08/04/2026  05:25 ££                 0 wav_playlist.sbr
+08/04/2026  05:25 ££            40.595 wav_writer.obj
+08/04/2026  05:25 ££                 0 wav_writer.sbr
+08/04/2026  05:25 ££            61.225 wsola.obj
+08/04/2026  05:25 ££                 0 wsola.sbr
+             118 File(s)      2.679.310 bytes
+
+ Directory of D:\CallerIDApp\pjproject-2.13.1\pjmedia\build\output\pjmedia-x86_64-x64-vc14-Release\pjmedia.tlog
+
+08/04/2026  05:25 ££    <DIR>          .
+08/04/2026  05:25 ££    <DIR>          ..
+08/04/2026  05:25 ££            18.070 bscmake.command.1.tlog
+08/04/2026  05:25 ££            22.922 bscmake.read.1.tlog
+08/04/2026  05:25 ££            11.538 bscmake.write.1.tlog
+08/04/2026  05:25 ££            73.814 CL.command.1.tlog
+08/04/2026  05:25 ££             9.432 Cl.items.tlog
+08/04/2026  05:25 ££         1.329.484 CL.read.1.tlog
+08/04/2026  05:25 ££            47.358 CL.write.1.tlog
+08/04/2026  05:25 ££            23.022 Lib-link.read.1.tlog
+08/04/2026  05:25 ££            11.538 Lib-link.write.1.tlog
+08/04/2026  05:25 ££            18.240 Lib.command.1.tlog
+08/04/2026  05:25 ££               163 pjmedia.lastbuildstate
+              11 File(s)      1.565.581 bytes
+
+ Directory of D:\CallerIDApp\pjproject-2.13.1\pjmedia\build\output\pjmedia_audiodev-x86_64-x64-vc14-Release
+
+08/04/2026  05:25 ££    <DIR>          .
+02/04/2026  06:46 ££    <DIR>          ..
+08/04/2026  05:25 ££            27.586 audiodev.obj
+08/04/2026  05:25 ££                 0 audiodev.sbr
+08/04/2026  05:25 ££            39.444 audiotest.obj
+08/04/2026  05:25 ££                 0 audiotest.sbr
+08/04/2026  05:25 ££            20.109 bdimad_dev.obj
+08/04/2026  05:25 ££                 0 bdimad_dev.sbr
+08/04/2026  05:25 ££            25.843 errno.obj
+08/04/2026  05:25 ££                 0 errno.sbr
+08/04/2026  05:25 ££            19.821 legacy_dev.obj
+08/04/2026  05:25 ££                 0 legacy_dev.sbr
+08/04/2026  05:25 ££            19.901 null_dev.obj
+08/04/2026  05:25 ££                 0 null_dev.sbr
+08/04/2026  05:25 ££            19.897 pa_dev.obj
+08/04/2026  05:25 ££                 0 pa_dev.sbr
+08/04/2026  05:25 ££                 0 pjmedia-audiodev-x86_64-x64-vc14-Release.Build.CppClean.log
+08/04/2026  05:25 ££               152 pjmedia-audiodev-x86_64-x64-vc14-Release.lib.recipe
+08/04/2026  05:25 ££               257 pjmedia_audiodev.log
+08/04/2026  05:25 ££    <DIR>          pjmedia_audiodev.tlog
+02/04/2026  06:46 ££                 0 pjmedia_audiodev.vcxproj.FileListAbsolute.txt
+08/04/2026  05:25 ££            21.649 wmme_dev.obj
+08/04/2026  05:25 ££                 0 wmme_dev.sbr
+              20 File(s)        194.659 bytes
+
+ Directory of D:\CallerIDApp\pjproject-2.13.1\pjmedia\build\output\pjmedia_audiodev-x86_64-x64-vc14-Release\pjmedia_audiodev.tlog
+
+08/04/2026  05:25 ££    <DIR>          .
+08/04/2026  05:25 ££    <DIR>          ..
+08/04/2026  05:25 ££             2.888 bscmake.command.1.tlog
+08/04/2026  05:25 ££             3.508 bscmake.read.1.tlog
+08/04/2026  05:25 ££             1.898 bscmake.write.1.tlog
+08/04/2026  05:25 ££            10.834 CL.command.1.tlog
+08/04/2026  05:25 ££             1.440 Cl.items.tlog
+08/04/2026  05:25 ££           184.312 CL.read.1.tlog
+08/04/2026  05:25 ££             7.418 CL.write.1.tlog
+08/04/2026  05:25 ££             3.608 Lib-link.read.1.tlog
+08/04/2026  05:25 ££             1.898 Lib-link.write.1.tlog
+08/04/2026  05:25 ££             2.960 Lib.command.1.tlog
+08/04/2026  05:25 ££               163 pjmedia_audiodev.lastbuildstate
+              11 File(s)        220.927 bytes
+
+ Directory of D:\CallerIDApp\pjproject-2.13.1\pjmedia\build\output\pjmedia_codec-x86_64-x64-vc14-Release
+
+08/04/2026  05:25 ££    <DIR>          .
+02/04/2026  06:46 ££    <DIR>          ..
+08/04/2026  05:25 ££            27.326 audio_codecs.obj
+08/04/2026  05:25 ££                 0 audio_codecs.sbr
+08/04/2026  05:25 ££            22.501 bcg729.obj
+08/04/2026  05:25 ££                 0 bcg729.sbr
+08/04/2026  05:25 ££            50.775 g722.obj
+08/04/2026  05:25 ££                 0 g722.sbr
+08/04/2026  05:25 ££            40.829 g722_dec.obj
+08/04/2026  05:25 ££                 0 g722_dec.sbr
+08/04/2026  05:25 ££            42.922 g722_enc.obj
+08/04/2026  05:25 ££                 0 g722_enc.sbr
+08/04/2026  05:25 ££            23.013 ilbc.obj
+08/04/2026  05:25 ££                 0 ilbc.sbr
+08/04/2026  05:25 ££            45.247 l16.obj
+08/04/2026  05:25 ££                 0 l16.sbr
+08/04/2026  05:25 ££            22.741 passthrough.obj
+08/04/2026  05:25 ££                 0 passthrough.sbr
+08/04/2026  05:25 ££                 0 pjmedia-codec-x86_64-x64-vc14-Release.Build.CppClean.log
+08/04/2026  05:25 ££               152 pjmedia-codec-x86_64-x64-vc14-Release.lib.recipe
+08/04/2026  05:25 ££               243 pjmedia_codec.log
+08/04/2026  05:25 ££    <DIR>          pjmedia_codec.tlog
+02/04/2026  06:33 ££                 0 pjmedia_codec.vcxproj.FileListAbsolute.txt
+              20 File(s)        275.749 bytes
+
+ Directory of D:\CallerIDApp\pjproject-2.13.1\pjmedia\build\output\pjmedia_codec-x86_64-x64-vc14-Release\pjmedia_codec.tlog
+
+08/04/2026  05:25 ££    <DIR>          .
+08/04/2026  05:25 ££    <DIR>          ..
+08/04/2026  05:25 ££             2.754 bscmake.command.1.tlog
+08/04/2026  05:25 ££             3.380 bscmake.read.1.tlog
+08/04/2026  05:25 ££             1.828 bscmake.write.1.tlog
+08/04/2026  05:25 ££             9.946 CL.command.1.tlog
+08/04/2026  05:25 ££             1.386 Cl.items.tlog
+08/04/2026  05:25 ££           205.416 CL.read.1.tlog
+08/04/2026  05:25 ££             7.148 CL.write.1.tlog
+08/04/2026  05:25 ££             3.480 Lib-link.read.1.tlog
+08/04/2026  05:25 ££             1.828 Lib-link.write.1.tlog
+08/04/2026  05:25 ££             2.826 Lib.command.1.tlog
+08/04/2026  05:25 ££               163 pjmedia_codec.lastbuildstate
+              11 File(s)        240.155 bytes
+
+ Directory of D:\CallerIDApp\pjproject-2.13.1\pjmedia\build\output\pjmedia_test-x86_64-x64-vc14-Release
+
+02/04/2026  06:46 ££    <DIR>          .
+02/04/2026  06:46 ££    <DIR>          ..
+02/04/2026  07:24 ££                 0 pjmedia-test-x86_64-x64-vc14-Release.Build.CppClean.log
+02/04/2026  07:24 ££                 3 pjmedia_test.log
+02/04/2026  06:46 ££                 0 pjmedia_test.vcxproj.FileListAbsolute.txt
+               3 File(s)              3 bytes
+
+ Directory of D:\CallerIDApp\pjproject-2.13.1\pjmedia\build\output\pjmedia_videodev-x86_64-x64-vc14-Release
+
+02/04/2026  06:46 ££    <DIR>          .
+02/04/2026  06:46 ££    <DIR>          ..
+02/04/2026  07:24 ££                 0 pjmedia-videodev-x86_64-x64-vc14-Release.Build.CppClean.log
+02/04/2026  07:24 ££                 3 pjmedia_videodev.log
+02/04/2026  06:46 ££                 0 pjmedia_videodev.vcxproj.FileListAbsolute.txt
+               3 File(s)              3 bytes
+
+ Directory of D:\CallerIDApp\pjproject-2.13.1\pjmedia\build\wince-evc4
+
+05/07/2023  06:59 §£    <DIR>          .
+02/04/2026  06:51 ££    <DIR>          ..
+05/07/2023  06:59 §£           262.946 pjmedia_auddev_wince.vcp
+05/07/2023  06:59 §£           208.077 pjmedia_codec_wince.vcp
+05/07/2023  06:59 §£           852.206 pjmedia_test.vcp
+05/07/2023  06:59 §£         1.194.073 pjmedia_wince.vcp
+05/07/2023  06:59 §£             4.297 pjmedia_wince.vcw
+               5 File(s)      2.521.599 bytes
+
+ Directory of D:\CallerIDApp\pjproject-2.13.1\pjmedia\docs
+
+05/07/2023  06:59 §£    <DIR>          .
+08/04/2026  06:19 ££    <DIR>          ..
+05/07/2023  06:59 §£            41.286 doxygen.cfg
+05/07/2023  06:59 §£               180 footer.html
+05/07/2023  06:59 §£               407 header.html
+05/07/2023  06:59 §£            23.535 master-port.jpg
+05/07/2023  06:59 §£            40.643 media-flow.jpg
+05/07/2023  06:59 §£            30.720 media-flow.vsd
+05/07/2023  06:59 §£            11.990 media-srtp-transport.PNG
+05/07/2023  06:59 §£            12.959 media-transport.PNG
+05/07/2023  06:59 §£            23.399 sample-manual-resampling.jpg
+05/07/2023  06:59 §£            69.854 siprtp.jpg
+05/07/2023  06:59 §£           105.316 sndtest.jpg
+              11 File(s)        360.289 bytes
+
+ Directory of D:\CallerIDApp\pjproject-2.13.1\pjmedia\include
+
+05/07/2023  06:59 §£    <DIR>          .
+08/04/2026  06:19 ££    <DIR>          ..
+05/07/2023  06:59 §£    <DIR>          pjmedia
+05/07/2023  06:59 §£    <DIR>          pjmedia-audiodev
+05/07/2023  06:59 §£    <DIR>          pjmedia-codec
+05/07/2023  06:59 §£             1.755 pjmedia-codec.h
+05/07/2023  06:59 §£    <DIR>          pjmedia-videodev
+05/07/2023  06:59 §£             2.579 pjmedia.h
+05/07/2023  06:59 §£             1.153 pjmedia_audiodev.h
+05/07/2023  06:59 §£             1.089 pjmedia_videodev.h
+               4 File(s)          6.576 bytes
+
+ Directory of D:\CallerIDApp\pjproject-2.13.1\pjmedia\include\pjmedia
+
+05/07/2023  06:59 §£    <DIR>          .
+05/07/2023  06:59 §£    <DIR>          ..
+05/07/2023  06:59 §£             5.951 alaw_ulaw.h
+05/07/2023  06:59 §£            25.048 audiodev.h
+05/07/2023  06:59 §£             5.637 avi.h
+05/07/2023  06:59 §£             6.001 avi_stream.h
+05/07/2023  06:59 §£             1.981 bidirectional.h
+05/07/2023  06:59 §£            14.592 circbuf.h
+05/07/2023  06:59 §£            11.705 clock.h
+05/07/2023  06:59 §£            42.499 codec.h
+05/07/2023  06:59 §£            25.542 conference.h
+05/07/2023  06:59 §£            47.979 config.h
+05/07/2023  06:59 §£             1.278 config_auto.h.in
+05/07/2023  06:59 §£            13.630 converter.h
+05/07/2023  06:59 §£             6.955 delaybuf.h
+05/07/2023  06:59 §£            10.758 doxygen.h
+05/07/2023  06:59 §£            13.621 echo.h
+05/07/2023  06:59 §£             2.232 echo_port.h
+05/07/2023  06:59 §£            13.474 endpoint.h
+05/07/2023  06:59 §£            19.600 errno.h
+05/07/2023  06:59 §£            15.407 event.h
+05/07/2023  06:59 §£            28.724 format.h
+05/07/2023  06:59 §£            10.252 frame.h
+05/07/2023  06:59 §£             2.524 g711.h
+05/07/2023  06:59 §£            19.175 jbuf.h
+05/07/2023  06:59 §£             6.531 master_port.h
+05/07/2023  06:59 §£             9.465 mem_port.h
+05/07/2023  06:59 §£             2.102 null_port.h
+05/07/2023  06:59 §£             3.444 plc.h
+05/07/2023  06:59 §£            19.567 port.h
+05/07/2023  06:59 §£             6.721 resample.h
+05/07/2023  06:59 §£            18.388 rtcp.h
+05/07/2023  06:59 §£            16.960 rtcp_fb.h
+05/07/2023  06:59 §£            19.843 rtcp_xr.h
+05/07/2023  06:59 §£            17.196 rtp.h
+05/07/2023  06:59 §£            27.375 sdp.h
+05/07/2023  06:59 §£            34.043 sdp_neg.h
+05/07/2023  06:59 §£            15.366 session.h
+05/07/2023  06:59 §£             9.179 signatures.h
+05/07/2023  06:59 §£             6.927 silencedet.h
+05/07/2023  06:59 §£            14.038 sound.h
+05/07/2023  06:59 §£            15.519 sound_port.h
+05/07/2023  06:59 §£             6.128 splitcomb.h
+05/07/2023  06:59 §£             7.386 stereo.h
+05/07/2023  06:59 §£            21.266 stream.h
+05/07/2023  06:59 §£             3.641 stream_common.h
+05/07/2023  06:59 §£             1.594 symbian_sound_aps.h
+05/07/2023  06:59 §£            11.751 tonegen.h
+05/07/2023  06:59 §£            39.141 transport.h
+05/07/2023  06:59 §£             2.523 transport_adapter_sample.h
+05/07/2023  06:59 §£            17.562 transport_ice.h
+05/07/2023  06:59 §£             4.856 transport_loop.h
+05/07/2023  06:59 §£            18.514 transport_srtp.h
+05/07/2023  06:59 §£             6.254 transport_udp.h
+05/07/2023  06:59 §£             8.999 types.h
+05/07/2023  06:59 §£            27.631 videodev.h
+05/07/2023  06:59 §£            30.738 vid_codec.h
+05/07/2023  06:59 §£             6.857 vid_codec_util.h
+05/07/2023  06:59 §£            10.433 vid_conf.h
+05/07/2023  06:59 §£             8.990 vid_port.h
+05/07/2023  06:59 §£            18.397 vid_stream.h
+05/07/2023  06:59 §£             5.160 vid_tee.h
+05/07/2023  06:59 §£             5.243 wave.h
+05/07/2023  06:59 §£             5.195 wav_playlist.h
+05/07/2023  06:59 §£            11.967 wav_port.h
+05/07/2023  06:59 §£             7.748 wsola.h
+              64 File(s)        875.203 bytes
+
+ Directory of D:\CallerIDApp\pjproject-2.13.1\pjmedia\include\pjmedia-audiodev
+
+05/07/2023  06:59 §£    <DIR>          .
+05/07/2023  06:59 §£    <DIR>          ..
+05/07/2023  06:59 §£             3.375 audiodev.h
+05/07/2023  06:59 §£             5.123 audiodev_imp.h
+05/07/2023  06:59 §£             2.573 audiotest.h
+05/07/2023  06:59 §£            16.546 config.h
+05/07/2023  06:59 §£             6.643 errno.h
+               5 File(s)         34.260 bytes
+
+ Directory of D:\CallerIDApp\pjproject-2.13.1\pjmedia\include\pjmedia-codec
+
+05/07/2023  06:59 §£    <DIR>          .
+05/07/2023  06:59 §£    <DIR>          ..
+05/07/2023  06:59 §£            45.939 amr_helper.h
+05/07/2023  06:59 §£             2.423 amr_sdp_match.h
+05/07/2023  06:59 §£             4.611 and_aud_mediacodec.h
+05/07/2023  06:59 §£             2.438 and_vid_mediacodec.h
+05/07/2023  06:59 §£             2.935 audio_codecs.h
+05/07/2023  06:59 §£             3.734 bcg729.h
+05/07/2023  06:59 §£            17.602 config.h
+05/07/2023  06:59 §£             2.489 config_auto.h.in
+05/07/2023  06:59 §£             2.013 ffmpeg_vid_codecs.h
+05/07/2023  06:59 §£             3.063 g722.h
+05/07/2023  06:59 §£             5.748 g7221.h
+05/07/2023  06:59 §£             2.225 g7221_sdp_match.h
+05/07/2023  06:59 §£             2.422 gsm.h
+05/07/2023  06:59 §£             4.652 h263_packetizer.h
+05/07/2023  06:59 §£             5.551 h264_packetizer.h
+05/07/2023  06:59 §£             3.800 ilbc.h
+05/07/2023  06:59 §£            12.092 ipp_codecs.h
+05/07/2023  06:59 §£             2.484 l16.h
+05/07/2023  06:59 §£             4.048 opencore_amr.h
+05/07/2023  06:59 §£             2.013 openh264.h
+05/07/2023  06:59 §£             5.341 opus.h
+05/07/2023  06:59 §£            10.056 passthrough.h
+05/07/2023  06:59 §£             4.450 silk.h
+05/07/2023  06:59 §£             5.264 speex.h
+05/07/2023  06:59 §£             6.337 types.h
+05/07/2023  06:59 §£             2.104 vid_toolbox.h
+05/07/2023  06:59 §£             1.944 vpx.h
+05/07/2023  06:59 §£             4.095 vpx_packetizer.h
+              28 File(s)        171.873 bytes
+
+ Directory of D:\CallerIDApp\pjproject-2.13.1\pjmedia\include\pjmedia-videodev
+
+05/07/2023  06:59 §£    <DIR>          .
+05/07/2023  06:59 §£    <DIR>          ..
+05/07/2023  06:59 §£             4.530 avi_dev.h
+05/07/2023  06:59 §£             8.350 config.h
+05/07/2023  06:59 §£             4.219 errno.h
+05/07/2023  06:59 §£             2.254 opengl_dev.h
+05/07/2023  06:59 §£             3.919 videodev.h
+05/07/2023  06:59 §£             6.554 videodev_imp.h
+               6 File(s)         29.826 bytes
+
+ Directory of D:\CallerIDApp\pjproject-2.13.1\pjmedia\lib
+
+08/04/2026  05:25 ££    <DIR>          .
+08/04/2026  06:19 ££    <DIR>          ..
+08/04/2026  05:25 ££         3.910.656 pjmedia-audiodev-x86_64-x64-vc14-Release.bsc
+08/04/2026  05:25 ££           198.380 pjmedia-audiodev-x86_64-x64-vc14-Release.lib
+08/04/2026  05:25 ££           110.592 pjmedia-audiodev-x86_64-x64-vc14-Release.pdb
+08/04/2026  05:25 ££         3.427.328 pjmedia-codec-x86_64-x64-vc14-Release.bsc
+08/04/2026  05:25 ££           277.448 pjmedia-codec-x86_64-x64-vc14-Release.lib
+08/04/2026  05:25 ££           126.976 pjmedia-codec-x86_64-x64-vc14-Release.pdb
+08/04/2026  05:25 ££         4.115.456 pjmedia-x86_64-x64-vc14-Release.bsc
+08/04/2026  05:25 ££         2.738.268 pjmedia-x86_64-x64-vc14-Release.lib
+08/04/2026  05:25 ££           282.624 pjmedia-x86_64-x64-vc14-Release.pdb
+               9 File(s)     15.187.728 bytes
+
+ Directory of D:\CallerIDApp\pjproject-2.13.1\pjmedia\src
+
+05/07/2023  06:59 §£    <DIR>          .
+08/04/2026  06:19 ££    <DIR>          ..
+05/07/2023  06:59 §£    <DIR>          pjmedia
+02/04/2026  08:11 ££    <DIR>          pjmedia-audiodev
+05/07/2023  06:59 §£    <DIR>          pjmedia-codec
+05/07/2023  06:59 §£    <DIR>          pjmedia-videodev
+05/07/2023  06:59 §£    <DIR>          test
+               0 File(s)              0 bytes
+
+ Directory of D:\CallerIDApp\pjproject-2.13.1\pjmedia\src\pjmedia
+
+05/07/2023  06:59 §£    <DIR>          .
+05/07/2023  06:59 §£    <DIR>          ..
+05/07/2023  06:59 §£            10.949 alaw_ulaw.c
+05/07/2023  06:59 §£           191.582 alaw_ulaw_table.c
+05/07/2023  06:59 §£            18.710 audiodev.c
+05/07/2023  06:59 §£            31.265 avi_player.c
+05/07/2023  06:59 §£             2.536 bidirectional.c
+05/07/2023  06:59 §£            12.281 clock_thread.c
+05/07/2023  06:59 §£            18.125 codec.c
+05/07/2023  06:59 §£            76.212 conference.c
+05/07/2023  06:59 §£            50.414 conf_switch.c
+05/07/2023  06:59 §£             6.553 converter.c
+05/07/2023  06:59 §£            10.804 converter_libswscale.c
+05/07/2023  06:59 §£            35.364 converter_libyuv.c
+05/07/2023  06:59 §£            12.944 delaybuf.c
+05/07/2023  06:59 §£               927 dummy.c
+05/07/2023  06:59 §£            15.336 echo_common.c
+05/07/2023  06:59 §£             5.824 echo_internal.h
+05/07/2023  06:59 §£             4.537 echo_port.c
+05/07/2023  06:59 §£             9.728 echo_speex.c
+05/07/2023  06:59 §£            28.777 echo_suppress.c
+05/07/2023  06:59 §£            11.709 echo_webrtc.c
+05/07/2023  06:59 §£             7.955 echo_webrtc_aec3.cpp
+05/07/2023  06:59 §£            35.870 endpoint.c
+05/07/2023  06:59 §£            13.362 errno.c
+05/07/2023  06:59 §£            13.180 event.c
+05/07/2023  06:59 §£             6.213 ffmpeg_util.c
+05/07/2023  06:59 §£             2.354 ffmpeg_util.h
+05/07/2023  06:59 §£            15.375 format.c
+05/07/2023  06:59 §£            19.024 g711.c
+05/07/2023  06:59 §£            44.834 jbuf.c
+05/07/2023  06:59 §£             8.542 master_port.c
+05/07/2023  06:59 §£             8.725 mem_capture.c
+05/07/2023  06:59 §£             9.980 mem_player.c
+05/07/2023  06:59 §£             3.109 null_port.c
+05/07/2023  06:59 §£             4.198 plc_common.c
+05/07/2023  06:59 §£             6.721 port.c
+05/07/2023  06:59 §£             7.671 resample_libsamplerate.c
+05/07/2023  06:59 §£             8.061 resample_port.c
+05/07/2023  06:59 §£            12.927 resample_resample.c
+05/07/2023  06:59 §£             4.132 resample_speex.c
+05/07/2023  06:59 §£            36.953 rtcp.c
+05/07/2023  06:59 §£            25.427 rtcp_fb.c
+05/07/2023  06:59 §£            32.586 rtcp_xr.c
+05/07/2023  06:59 §£            12.361 rtp.c
+05/07/2023  06:59 §£            53.003 sdp.c
+05/07/2023  06:59 §£            10.045 sdp_cmp.c
+05/07/2023  06:59 §£            63.434 sdp_neg.c
+05/07/2023  06:59 §£               872 sdp_wrap.cpp
+05/07/2023  06:59 §£            12.325 session.c
+05/07/2023  06:59 §£            10.320 silencedet.c
+05/07/2023  06:59 §£             9.708 sound_legacy.c
+05/07/2023  06:59 §£            25.689 sound_port.c
+05/07/2023  06:59 §£            27.130 splitcomb.c
+05/07/2023  06:59 §£             8.118 stereo_port.c
+05/07/2023  06:59 §£           120.533 stream.c
+05/07/2023  06:59 §£             3.762 stream_common.c
+05/07/2023  06:59 §£            22.182 stream_info.c
+05/07/2023  06:59 §£            28.395 tonegen.c
+05/07/2023  06:59 §£            15.710 transport_adapter_sample.c
+05/07/2023  06:59 §£           100.832 transport_ice.c
+05/07/2023  06:59 §£            17.360 transport_loop.c
+05/07/2023  06:59 §£            68.687 transport_srtp.c
+05/07/2023  06:59 §£            57.543 transport_srtp_dtls.c
+05/07/2023  06:59 §£            27.939 transport_srtp_sdes.c
+05/07/2023  06:59 §£            52.866 transport_udp.c
+05/07/2023  06:59 §£             2.085 types.c
+05/07/2023  06:59 §£            20.704 videodev.c
+05/07/2023  06:59 §£            20.499 vid_codec.c
+05/07/2023  06:59 §£            31.080 vid_codec_util.c
+05/07/2023  06:59 §£            55.484 vid_conf.c
+05/07/2023  06:59 §£            48.758 vid_port.c
+05/07/2023  06:59 §£            88.561 vid_stream.c
+05/07/2023  06:59 §£            14.453 vid_stream_info.c
+05/07/2023  06:59 §£            13.024 vid_tee.c
+05/07/2023  06:59 §£             2.226 wave.c
+05/07/2023  06:59 §£            25.642 wav_player.c
+05/07/2023  06:59 §£            26.096 wav_playlist.c
+05/07/2023  06:59 §£            16.975 wav_writer.c
+05/07/2023  06:59 §£            37.240 wsola.c
+              78 File(s)      2.033.417 bytes
+
+ Directory of D:\CallerIDApp\pjproject-2.13.1\pjmedia\src\pjmedia-audiodev
+
+02/04/2026  08:11 ££    <DIR>          .
+05/07/2023  06:59 §£    <DIR>          ..
+05/07/2023  06:59 §£            38.490 alsa_dev.c
+05/07/2023  06:59 §£    <DIR>          android
+05/07/2023  06:59 §£            35.808 android_jni_dev.c
+05/07/2023  06:59 §£             7.552 audiodev.c
+05/07/2023  06:59 §£             8.551 audiotest.c
+05/07/2023  06:59 §£            38.239 bb10_dev.c
+05/07/2023  06:59 §£            43.639 bdimad_dev.c
+05/07/2023  06:59 §£            85.777 coreaudio_dev.m
+05/07/2023  06:59 §£             7.205 errno.c
+05/07/2023  06:59 §£            14.803 legacy_dev.c
+05/07/2023  06:59 §£            12.358 null_dev.c
+05/07/2023  06:59 §£            39.696 oboe_dev.cpp
+05/07/2023  06:59 §£            34.773 opensl_dev.c
+05/07/2023  06:59 §£            43.257 pa_dev.c
+05/07/2023  06:59 §£             5.064 s60_g729_bitstream.h
+05/07/2023  06:59 §£            65.817 symb_aps_dev.cpp
+05/07/2023  06:59 §£            35.859 symb_mda_dev.cpp
+05/07/2023  06:59 §£            65.315 symb_vas_dev.cpp
+02/04/2026  08:11 ££            42.709 wasapi_dev.cpp
+05/07/2023  06:59 §£            52.359 wmme_dev.c
+              19 File(s)        677.271 bytes
+
+ Directory of D:\CallerIDApp\pjproject-2.13.1\pjmedia\src\pjmedia-audiodev\android
+
+05/07/2023  06:59 §£    <DIR>          .
+02/04/2026  08:11 ££    <DIR>          ..
+05/07/2023  06:59 §£             5.876 PjAudioDevInfo.java
+               1 File(s)          5.876 bytes
+
+ Directory of D:\CallerIDApp\pjproject-2.13.1\pjmedia\src\pjmedia-codec
+
+05/07/2023  06:59 §£    <DIR>          .
+05/07/2023  06:59 §£    <DIR>          ..
+05/07/2023  06:59 §£             6.566 amr_sdp_match.c
+05/07/2023  06:59 §£            50.094 and_aud_mediacodec.cpp
+05/07/2023  06:59 §£            70.913 and_vid_mediacodec.cpp
+05/07/2023  06:59 §£             4.362 audio_codecs.c
+05/07/2023  06:59 §£            18.652 bcg729.c
+05/07/2023  06:59 §£            66.141 ffmpeg_vid_codecs.c
+05/07/2023  06:59 §£    <DIR>          g722
+05/07/2023  06:59 §£            22.408 g722.c
+05/07/2023  06:59 §£            32.389 g7221.c
+05/07/2023  06:59 §£             3.114 g7221_sdp_match.c
+05/07/2023  06:59 §£            18.925 gsm.c
+05/07/2023  06:59 §£             8.384 h263_packetizer.c
+05/07/2023  06:59 §£            17.050 h264_packetizer.c
+05/07/2023  06:59 §£            29.490 ilbc.c
+05/07/2023  06:59 §£            56.982 ipp_codecs.c
+05/07/2023  06:59 §£            21.822 l16.c
+05/07/2023  06:59 §£            32.716 opencore_amr.c
+05/07/2023  06:59 §£            40.967 openh264.cpp
+05/07/2023  06:59 §£            41.723 opus.c
+05/07/2023  06:59 §£            36.139 passthrough.c
+05/07/2023  06:59 §£            30.726 silk.c
+05/07/2023  06:59 §£            31.917 speex_codec.c
+05/07/2023  06:59 §£            50.107 vid_toolbox.m
+05/07/2023  06:59 §£            27.495 vpx.c
+05/07/2023  06:59 §£             7.072 vpx_packetizer.c
+              24 File(s)        726.154 bytes
+
+ Directory of D:\CallerIDApp\pjproject-2.13.1\pjmedia\src\pjmedia-codec\g722
+
+05/07/2023  06:59 §£    <DIR>          .
+05/07/2023  06:59 §£    <DIR>          ..
+05/07/2023  06:59 §£            13.417 g722_dec.c
+05/07/2023  06:59 §£             2.187 g722_dec.h
+05/07/2023  06:59 §£            13.669 g722_enc.c
+05/07/2023  06:59 §£             2.171 g722_enc.h
+               4 File(s)         31.444 bytes
+
+ Directory of D:\CallerIDApp\pjproject-2.13.1\pjmedia\src\pjmedia-videodev
+
+05/07/2023  06:59 §£    <DIR>          .
+05/07/2023  06:59 §£    <DIR>          ..
+05/07/2023  06:59 §£    <DIR>          android
+05/07/2023  06:59 §£            52.178 android_dev.c
+05/07/2023  06:59 §£            19.542 android_opengl.c
+05/07/2023  06:59 §£            21.067 avi_dev.c
+05/07/2023  06:59 §£            22.929 colorbar_dev.c
+05/07/2023  06:59 §£            53.085 darwin_dev.m
+05/07/2023  06:59 §£             6.115 dshowclasses.cpp
+05/07/2023  06:59 §£            38.074 dshow_dev.c
+05/07/2023  06:59 §£             3.863 errno.c
+05/07/2023  06:59 §£            22.193 ffmpeg_dev.c
+05/07/2023  06:59 §£            18.756 ios_opengl_dev.m
+05/07/2023  06:59 §£            15.525 opengl_dev.c
+05/07/2023  06:59 §£            21.725 qt_dev.m
+05/07/2023  06:59 §£            50.226 sdl_dev.c
+05/07/2023  06:59 §£               806 sdl_dev_m.m
+05/07/2023  06:59 §£            13.077 util.c
+05/07/2023  06:59 §£             3.997 util.h
+05/07/2023  06:59 §£            27.607 v4l2_dev.c
+05/07/2023  06:59 §£             7.152 videodev.c
+              18 File(s)        397.917 bytes
+
+ Directory of D:\CallerIDApp\pjproject-2.13.1\pjmedia\src\pjmedia-videodev\android
+
+05/07/2023  06:59 §£    <DIR>          .
+05/07/2023  06:59 §£    <DIR>          ..
+05/07/2023  06:59 §£             5.714 PjCamera.java
+05/07/2023  06:59 §£            10.731 PjCamera2.java
+05/07/2023  06:59 §£             3.429 PjCameraInfo.java
+05/07/2023  06:59 §£             7.242 PjCameraInfo2.java
+               4 File(s)         27.116 bytes
+
+ Directory of D:\CallerIDApp\pjproject-2.13.1\pjmedia\src\test
+
+05/07/2023  06:59 §£    <DIR>          .
+05/07/2023  06:59 §£    <DIR>          ..
+05/07/2023  06:59 §£            10.592 audio_tool.c
+05/07/2023  06:59 §£            18.150 codec_vectors.c
+05/07/2023  06:59 §£            10.572 jbuf_test.c
+05/07/2023  06:59 §£             2.445 main.c
+05/07/2023  06:59 §£           110.625 mips_test.c
+05/07/2023  06:59 §£             1.304 rtp_test.c
+05/07/2023  06:59 §£             3.490 sdptest.c
+05/07/2023  06:59 §£            59.642 sdp_neg_test.c
+05/07/2023  06:59 §£             4.034 session_test.c
+05/07/2023  06:59 §£             3.666 test.c
+05/07/2023  06:59 §£             1.819 test.h
+05/07/2023  06:59 §£    <DIR>          vectors
+05/07/2023  06:59 §£            16.550 vid_codec_test.c
+05/07/2023  06:59 §£             8.699 vid_dev_test.c
+05/07/2023  06:59 §£             7.459 vid_port_test.c
+05/07/2023  06:59 §£             2.232 wince_main.c
+05/07/2023  06:59 §£            10.235 wsola_test.c
+              16 File(s)        271.514 bytes
+
+ Directory of D:\CallerIDApp\pjproject-2.13.1\pjmedia\src\test\vectors
+
+05/07/2023  06:59 §£    <DIR>          .
+05/07/2023  06:59 §£    <DIR>          ..
+05/07/2023  06:59 §£           309.444 g722_1_dec_in_24000_fe.itu
+05/07/2023  06:59 §£           412.164 g722_1_dec_in_32000_fe.itu
+05/07/2023  06:59 §£           205.440 g722_1_dec_out_24000.pcm
+05/07/2023  06:59 §£           205.440 g722_1_dec_out_24000_fe.pcm
+05/07/2023  06:59 §£           205.440 g722_1_dec_out_32000.pcm
+05/07/2023  06:59 §£           205.440 g722_1_dec_out_32000_fe.pcm
+05/07/2023  06:59 §£           205.484 g722_1_enc_in.wav
+05/07/2023  06:59 §£            19.260 g722_1_enc_out_24000_be.pak
+05/07/2023  06:59 §£            25.680 g722_1_enc_out_32000_be.pak
+05/07/2023  06:59 §£             1.688 swapendian.c
+              10 File(s)      1.795.480 bytes
+
+     Total Files Listed:
+             532 File(s)     31.309.931 bytes
+              89 Dir(s)  1.143.614.963.712 bytes free

@@ -1,0 +1,350 @@
+﻿<Window x:Class="CallerIDClient.CallsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:resx="clr-namespace:CallerIDClient.Properties"
+        mc:Ignorable="d"
+        Title="{x:Static resx:Resource.CallListWindowTitle}"
+        WindowStartupLocation="Manual"
+        MinHeight="700"
+        Width="640"  
+        MinWidth="450"
+
+        MaxHeight="{x:Static SystemParameters.PrimaryScreenHeight}"
+        Icon="/ic_callerid_logo.ico"
+        Background="#F5F7FA">
+
+    <Grid Margin="10">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- FILTER CARD -->
+
+        <Border Grid.Row="0" Background="White" CornerRadius="12" Padding="20" Margin="0,0,0,10">
+
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="15" ShadowDepth="0" Opacity="0.08"/>
+            </Border.Effect>
+
+            <Grid>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Search -->
+
+                <StackPanel Grid.Row="0">
+
+                    <TextBlock Text="{x:Static resx:Resource.CallslistSearchKey}"
+                               FontWeight="SemiBold"
+                               Foreground="#374151"
+                               Margin="0,0,0,6"/>
+
+                    <TextBox x:Name="SearchField"
+                             Height="36"
+                             Padding="10,5"
+                             FontSize="14"
+                             VerticalContentAlignment="Center"
+                             TextChanged="TextBox_TextChanged"/>
+
+                </StackPanel>
+
+                <!-- Date Range + Filters -->
+
+                <Grid Grid.Row="1"
+                      Margin="0,15,0,0">
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Date Range -->
+
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+
+                        <TextBlock Text="{x:Static resx:Resource.CallslistFromDate}"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,10,0"
+                                   Foreground="#6B7280"/>
+
+                        <DatePicker Width="170"
+                                    Height="32"
+                                    SelectedDate="{Binding FromDate}"/>
+
+                        <TextBlock Text="→"
+                                   FontSize="18"
+                                   FontWeight="SemiBold"
+                                   Margin="15,0"
+                                   VerticalAlignment="Center"/>
+
+                        <TextBlock Text="{x:Static resx:Resource.CallslistToDate}"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,10,0"
+                                   Foreground="#6B7280"/>
+
+                        <DatePicker Width="170"
+                                    Height="32"
+                                    SelectedDate="{Binding ToDate}"/>
+
+                    </StackPanel>
+
+                    <!-- Filters -->
+
+                    <StackPanel Grid.Row="1"
+                                Orientation="Horizontal"
+                                VerticalAlignment="Center">
+
+                        <CheckBox Content="{x:Static resx:Resource.CallslistShowAll}"
+                                  x:Name="AllCalls"
+                                  Margin="0,0,20,0"
+                                  IsChecked="True"
+                                  Checked="AllCalls_Checked"
+                                  Unchecked="AllCalls_Unchecked"/>
+
+                        <CheckBox Content="{x:Static resx:Resource.ShowCallsWithNotes}"
+                                  x:Name="CallsWithNotes"
+                                  Checked="CallsWithNotes_Checked"
+                                  Unchecked="CallsWithNotes_Unchecked"/>
+
+                    </StackPanel>
+
+                </Grid>
+
+            </Grid>
+
+        </Border>
+
+        <!-- CALLS -->
+
+        <ListBox Grid.Row="1"
+                 SelectedValue="{Binding SelectedCall, Mode=TwoWay}"
+                 ItemsSource="{Binding Calls}"
+                 Grid.IsSharedSizeScope="True"
+                 ScrollViewer.CanContentScroll="True"
+                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                 Background="Transparent"
+                 BorderThickness="0">
+
+            <ListBox.ContextMenu>
+                <ContextMenu>
+                    <MenuItem Header="Call"
+                              Click="MenuItem_Notes"/>
+                    <MenuItem Header="Contact"
+                              Click="MenuItem_Contact"/>
+                </ContextMenu>
+            </ListBox.ContextMenu>
+
+            <ListBox.ItemContainerStyle>
+                <Style TargetType="ListBoxItem">
+
+                    <Setter Property="Margin" Value="2"/>
+                    <Setter Property="Padding" Value="8"/>
+
+                    <Setter Property="Template">
+                        <Setter.Value>
+
+                            <ControlTemplate TargetType="ListBoxItem">
+
+                                <Border x:Name="RowBorder"
+                                        Background="White"
+                                        CornerRadius="8"
+                                        BorderBrush="#E5E7EB"
+                                        BorderThickness="1">
+
+                                    <ContentPresenter Margin="8"/>
+
+                                </Border>
+
+                                <ControlTemplate.Triggers>
+
+                                    <Trigger Property="IsMouseOver"
+                                             Value="True">
+
+                                        <Setter TargetName="RowBorder"
+                                                Property="Background"
+                                                Value="#F8FAFC"/>
+
+                                    </Trigger>
+
+                                    <Trigger Property="IsSelected"
+                                             Value="True">
+
+                                        <Setter TargetName="RowBorder"
+                                                Property="BorderBrush"
+                                                Value="#2563EB"/>
+
+                                        <Setter TargetName="RowBorder"
+                                                Property="BorderThickness"
+                                                Value="2"/>
+
+                                    </Trigger>
+
+                                </ControlTemplate.Triggers>
+
+                            </ControlTemplate>
+
+                        </Setter.Value>
+                    </Setter>
+
+                </Style>
+            </ListBox.ItemContainerStyle>
+            <ListBox.ItemTemplate>
+
+                <DataTemplate>
+
+                    <Grid MouseLeftButtonDown="Grid_MouseLeftButtonDown">
+
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="2*"/>
+                            <ColumnDefinition Width="3*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Column 1 : Call Information -->
+
+                        <Grid Grid.Column="0">
+
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="35"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Image Grid.Column="0" Width="24" Height="24" VerticalAlignment="Center" Visibility="{Binding ΑnsweredImageVisibility}" Source="answer-call.ico"/>
+
+                            <Image Grid.Column="0" Width="24" Height="24" VerticalAlignment="Center" Visibility="{Binding IncommingImageVisibility}" Source="missed-call.ico"/>
+
+                            <StackPanel Grid.Column="1" Margin="10,0,0,0">
+
+                                <TextBlock Text="{Binding CallerName}" FontSize="14" FontWeight="SemiBold" Foreground="#111827" TextWrapping="Wrap" TextAlignment="Justify"/>
+                                <TextBlock Text="{Binding CallerId}" Margin="0,4,0,0" Foreground="#4B5563" TextAlignment="Justify"/>
+                                <TextBlock Text="{Binding CallDateFormatted}" Margin="0,4,0,0" Foreground="#6B7280" FontSize="11" TextAlignment="Justify"/>
+
+                            </StackPanel>
+
+                        </Grid>
+
+                        <!-- Column 2 : Notes + Summary -->
+
+                        <StackPanel Grid.Column="1" Margin="15,0">
+                            <TextBlock Text="{Binding NotesFormatted}" FontWeight="SemiBold" Foreground="#111827" TextWrapping="Wrap" TextAlignment="Justify"/>
+                            <TextBlock Text="{Binding Summary}" Margin="0,8,0,0" Foreground="#6B7280" TextWrapping="Wrap" TextAlignment="Justify"/>
+                        </StackPanel>
+
+                        <!-- Column 3 : User + Communications -->
+
+                        <StackPanel Grid.Column="2" HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding DisplayUserName}" TextWrapping="Wrap" TextAlignment="Center" FontWeight="SemiBold" Foreground="#2563EB" />
+                            <Border Background="#DBEAFE" CornerRadius="12" Padding="10,4" Margin="0,8,0,0" Visibility="{Binding HasCalledBeforeVisibility}">
+                                <TextBlock Text="{Binding CallsCount}" HorizontalAlignment="Center" FontWeight="Bold" Foreground="#1D4ED8"/>
+                            </Border>
+
+                        </StackPanel>
+
+                    </Grid>
+
+                </DataTemplate>
+
+            </ListBox.ItemTemplate>
+            <!--<ListBox.ItemTemplate>
+
+                <DataTemplate>
+
+                    <Grid MouseLeftButtonDown="Grid_MouseLeftButtonDown">
+
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" SharedSizeGroup="col0"/>
+                            <ColumnDefinition Width="160" SharedSizeGroup="col1"/>
+                            <ColumnDefinition Width="120" SharedSizeGroup="col2"/>
+                            <ColumnDefinition Width="180" SharedSizeGroup="col3"/>
+                            <ColumnDefinition Width="Auto" SharedSizeGroup="col4"/>
+                            <ColumnDefinition Width="70" SharedSizeGroup="col5"/>
+                            <ColumnDefinition Width="2*" SharedSizeGroup="col6"/>
+                            <ColumnDefinition Width="120" SharedSizeGroup="col7"/>
+                            <ColumnDefinition Width="3*" SharedSizeGroup="col8"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Image Grid.Column="0"
+                               Width="24"
+                               Height="24"
+                               Margin="0,0,8,0"
+                               VerticalAlignment="Top"
+                               Visibility="{Binding ΑnsweredImageVisibility}"
+                               Source="answer-call.ico"/>
+
+                        <Image Grid.Column="0"
+                               Width="24"
+                               Height="24"
+                               Margin="0,0,8,0"
+                               VerticalAlignment="Top"
+                               Visibility="{Binding IncommingImageVisibility}"
+                               Source="missed-call.ico"/>
+
+                        <TextBlock Grid.Column="1"
+                                   Text="{Binding CallerName}"
+                                   FontSize="14"
+                                   FontWeight="SemiBold"
+                                   Foreground="#111827"
+                                   TextWrapping="Wrap"/>
+
+                        <TextBlock Grid.Column="2"
+                                   Text="{Binding CallerId}"
+                                   Foreground="#6B7280"/>
+
+                        <TextBlock Grid.Column="3"
+                                   Text="{Binding CallDateFormatted}"
+                                   Foreground="#4B5563"/>
+
+                        <TextBlock Grid.Column="4"
+                                   Text="{Binding CallID}"
+                                   Visibility="Collapsed"/>
+
+                        <TextBlock Grid.Column="5"
+                                   Text="{Binding CallsCount}"
+                                   Visibility="{Binding HasCalledBeforeVisibility}"
+                                   FontWeight="Bold"
+                                   Foreground="#2563EB"
+                                   HorizontalAlignment="Center"/>
+
+                        <TextBlock Grid.Column="6"
+                                   Text="{Binding NotesFormatted}"
+                                   TextWrapping="Wrap"
+                                   Margin="10,0"
+                                   Foreground="#1F2937" TextAlignment="Left"/>
+
+                        <TextBlock Grid.Column="7"
+                                   Text="{Binding DisplayUserName}"
+                                   TextWrapping="Wrap"
+                                   Margin="10,0"
+                                   FontWeight="SemiBold"
+                                   Foreground="#2563EB"/>
+
+                        <TextBlock Grid.Column="8"
+                                   Text="{Binding Summary}"
+                                   TextWrapping="Wrap"
+                                   Margin="10,0"
+                                   Foreground="#4B5563" TextAlignment="Left"/>
+
+                    </Grid>
+
+                </DataTemplate>
+
+            </ListBox.ItemTemplate>-->
+
+        </ListBox>
+
+    </Grid>
+
+</Window>
+    

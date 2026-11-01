@@ -1,0 +1,107 @@
+﻿<Window x:Class="CallerIDClient.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:CallerIDClient"
+        mc:Ignorable="d"
+        Title="CallCRM ID" ResizeMode="NoResize" Height="80" Width="480" Icon="/ic_callerid_logo.ico" >
+    <Grid >
+        <!--<Button Width="25" Height="25" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="6,4,0,0">+</Button>-->
+        <!--<DataGrid ItemsSource="{Binding CallerIDLines}" AutoGenerateColumns="False"  VerticalContentAlignment="Center"  HorizontalAlignment="Stretch"  x:Name="dataGrid1" VerticalAlignment="Stretch"  Margin="0,32,0,68"  >
+
+            <DataGrid.ContextMenu>
+            <ContextMenu>
+                <MenuItem Name="NewLine" Header="New line" Click="NewLine_Click"  />
+                    <MenuItem Name="DeleteLine" Header="Delete line" Click="DeleteLine_Click" />
+                </ContextMenu>
+            </DataGrid.ContextMenu>
+
+            <DataGrid.Columns>
+                <DataGridTemplateColumn  Header="Line discription" MinWidth="220">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Grid >
+                                <TextBlock VerticalAlignment="Center"  Text="{Binding LineDescription}"/>
+                            </Grid>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTemplateColumn  Header="Tapi "  >
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Grid >
+                                <CheckBox VerticalAlignment="Center" IsChecked="{Binding IsTapiDevice, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}"/>
+                            </Grid>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+                <DataGridTemplateColumn  Header="Modem port">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Grid >
+                                <TextBlock  Text="{Binding Modem}"  VerticalAlignment="Center" MinWidth="220"/>
+                            </Grid>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                    <DataGridTemplateColumn.CellEditingTemplate>
+                        <DataTemplate>
+                            <Grid >
+                                <ComboBox IsEnabled="{Binding IsModemDevice}" ItemsSource="{Binding Modems}"></ComboBox>
+                                
+                            </Grid>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellEditingTemplate>
+                </DataGridTemplateColumn>
+
+                <DataGridTemplateColumn IsReadOnly="{Binding IsModemDevice}" Header="Tapi line" MinWidth="100" >
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Grid >
+                                <TextBlock VerticalAlignment="Center" Text="{Binding TapiLine}"  x:Name="TestTextBox" />
+                            </Grid>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                    
+                    <DataGridTemplateColumn.CellEditingTemplate>
+                        <DataTemplate>
+                            <Grid >
+                                <ComboBox SelectedIndex="{Binding SelectedTapiLineIndex ,Mode=TwoWay}" ItemsSource="{Binding TapiLines}" IsEnabled="{Binding IsTapiDevice}"></ComboBox>
+                                
+                            </Grid>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellEditingTemplate>
+
+                </DataGridTemplateColumn>
+
+
+
+
+
+
+
+            </DataGrid.Columns>
+            
+            
+
+        </DataGrid>
+        <Button Content="Caller ID Test" x:Name="CallerIDABtn" HorizontalAlignment="Left" Margin="248,366,0,0" VerticalAlignment="Top" Width="116" Height="40" Click="CallerIDABtn_Click"/>-->
+        <Grid.RowDefinitions>
+            <RowDefinition Height="10"></RowDefinition>
+            <RowDefinition Height="3*"></RowDefinition>
+            <RowDefinition Height="10"></RowDefinition>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="3*"></ColumnDefinition>
+            <ColumnDefinition Width="10"></ColumnDefinition>
+            <ColumnDefinition Width="3*"></ColumnDefinition>
+            <ColumnDefinition Width="10"></ColumnDefinition>
+            <ColumnDefinition Width="3*"></ColumnDefinition>
+            <ColumnDefinition Width="10"></ColumnDefinition>
+        </Grid.ColumnDefinitions>
+        <TextBlock Text="Prefix" Grid.Row="1" HorizontalAlignment="Right" Visibility="Collapsed"/>
+        <TextBox x:Name="OmmitDigit" Grid.Row="1" Grid.Column="2" Text="{Binding DigitToOmmit}" Visibility="Collapsed"/>
+        <Button Content="Test CallerID" x:Name="CallerIDBBtn" Grid.Row="1" Grid.Column="4" Click="CallerIDBBtn_Click" />
+    </Grid>
+</Window>

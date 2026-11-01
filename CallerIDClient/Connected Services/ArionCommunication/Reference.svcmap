@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="06b4212c-ae99-42e1-9828-6209c16208f1" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address=" http://localhost/ArionApplicationsStore/ServiceBusManager.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="ServiceBusManager.xsd" MetadataType="Schema" ID="a7db606c-4c44-4713-b5ff-8ac06bfd2086" SourceId="1" SourceUrl="http://localhost/ArionApplicationsStore/ServiceBusManager.svc?xsd=xsd2" />
+    <MetadataFile FileName="ServiceBusManager1.xsd" MetadataType="Schema" ID="a655c628-c7a9-4c38-9d57-08d2e9acd9ac" SourceId="1" SourceUrl="http://localhost/ArionApplicationsStore/ServiceBusManager.svc?xsd=xsd1" />
+    <MetadataFile FileName="ServiceBusManager2.xsd" MetadataType="Schema" ID="0baf9809-58af-4694-b493-653a1e3fe22d" SourceId="1" SourceUrl="http://localhost/ArionApplicationsStore/ServiceBusManager.svc?xsd=xsd0" />
+    <MetadataFile FileName="ServiceBusManager.disco" MetadataType="Disco" ID="eb274880-1751-4c9f-b293-9ea74fd9c694" SourceId="1" SourceUrl="http://localhost/ArionApplicationsStore/ServiceBusManager.svc?disco" />
+    <MetadataFile FileName="ServiceBusManager.wsdl" MetadataType="Wsdl" ID="5a10c00e-6d72-4018-bbdd-be34841f2c2a" SourceId="1" SourceUrl="http://localhost/ArionApplicationsStore/ServiceBusManager.svc?wsdl" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

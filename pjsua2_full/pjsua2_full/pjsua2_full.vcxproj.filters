@@ -1,0 +1,990 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
+    </Filter>
+    <Filter Include="Resource Files">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="framework.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="pch.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsua2\util.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="dllmain.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="pch.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\activesock.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\addr_resolv_sock.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\addr_resolv_symbian.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\array.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\config.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\ctype.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\errno.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\except.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\exception_symbian.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\extra-exports.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\fifobuf.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\file_access_unistd.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\file_access_win32.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\file_io_ansi.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\file_io_win32.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\guid.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\guid_android.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\guid_bsd.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\guid_darwin.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\guid_simple.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\guid_uuid.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\guid_win32.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\hash.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\ioqueue_common_abs.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\ioqueue_dummy.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\ioqueue_epoll.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\ioqueue_kqueue.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\ioqueue_select.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\ioqueue_symbian.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\ioqueue_uwp.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\ioqueue_winnt.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\ip_helper_generic.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\ip_helper_symbian.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\ip_helper_win32.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\ip_helper_winphone8.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\list.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\lock.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\log.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\log_writer_printk.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\log_writer_stdout.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\log_writer_symbian_console.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\os_core_symbian.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\os_core_unix.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\os_core_win32.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\os_error_symbian.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\os_error_unix.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\os_error_win32.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\os_info.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\os_info_symbian.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\os_rwmutex.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\os_time_bsd.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\os_time_common.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\os_time_unix.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\os_time_win32.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\os_timestamp_common.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\os_timestamp_posix.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\os_timestamp_win32.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\pool.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\pool_buf.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\pool_caching.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\pool_dbg.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\pool_policy_kmalloc.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\pool_policy_malloc.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\pool_policy_new.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\rand.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\rbtree.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\sock_bsd.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\sock_common.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\sock_qos_bsd.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\sock_qos_common.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\sock_qos_darwin.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\sock_qos_dummy.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\sock_qos_symbian.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\sock_qos_wm.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\sock_select.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\sock_select_symbian.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\sock_symbian.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\sock_uwp.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\ssl_sock_common.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\ssl_sock_darwin.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\ssl_sock_dump.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\ssl_sock_gtls.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\ssl_sock_imp_common.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\ssl_sock_ossl.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\ssl_sock_symbian.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\string.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\symbols.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\timer.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\timer_symbian.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\types.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\unicode_symbian.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib\src\pj\unicode_win32.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib-util\src\pjlib-util\base64.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib-util\src\pjlib-util\cli.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib-util\src\pjlib-util\cli_console.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib-util\src\pjlib-util\cli_telnet.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib-util\src\pjlib-util\crc32.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib-util\src\pjlib-util\dns.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib-util\src\pjlib-util\dns_dump.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib-util\src\pjlib-util\dns_server.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib-util\src\pjlib-util\errno.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib-util\src\pjlib-util\getopt.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib-util\src\pjlib-util\hmac_md5.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib-util\src\pjlib-util\hmac_sha1.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib-util\src\pjlib-util\http_client.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib-util\src\pjlib-util\json.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib-util\src\pjlib-util\md5.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib-util\src\pjlib-util\pcap.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib-util\src\pjlib-util\resolver.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib-util\src\pjlib-util\resolver_wrap.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib-util\src\pjlib-util\scanner.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib-util\src\pjlib-util\scanner_cis_bitwise.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib-util\src\pjlib-util\scanner_cis_uint.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib-util\src\pjlib-util\sha1.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib-util\src\pjlib-util\srv_resolver.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib-util\src\pjlib-util\string.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib-util\src\pjlib-util\stun_simple.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib-util\src\pjlib-util\stun_simple_client.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib-util\src\pjlib-util\symbols.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib-util\src\pjlib-util\xml.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjlib-util\src\pjlib-util\xml_wrap.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\alaw_ulaw.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\alaw_ulaw_table.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\audiodev.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\avi_player.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\bidirectional.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\clock_thread.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\codec.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\conf_switch.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\conference.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\converter.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\converter_libswscale.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\converter_libyuv.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\delaybuf.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\dummy.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\echo_common.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\echo_port.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\echo_speex.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\echo_suppress.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\echo_webrtc.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\echo_webrtc_aec3.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\endpoint.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\errno.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\event.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\ffmpeg_util.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\format.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\g711.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\jbuf.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\master_port.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\mem_capture.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\mem_player.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\null_port.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\plc_common.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\port.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\resample_libsamplerate.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\resample_port.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\resample_resample.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\resample_speex.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\rtcp.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\rtcp_fb.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\rtcp_xr.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\rtp.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\sdp.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\sdp_cmp.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\sdp_neg.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\sdp_wrap.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\session.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\silencedet.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\sound_legacy.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\sound_port.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\splitcomb.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\stereo_port.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\stream.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\stream_common.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\stream_info.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\tonegen.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\transport_adapter_sample.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\transport_ice.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\transport_loop.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\transport_srtp.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\transport_srtp_dtls.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\transport_srtp_sdes.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\transport_udp.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\types.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\vid_codec.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\vid_codec_util.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\vid_conf.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\vid_port.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\vid_stream.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\vid_stream_info.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\vid_tee.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\videodev.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\wav_player.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\wav_playlist.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\wav_writer.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\wave.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia\wsola.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-codec\amr_sdp_match.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-codec\and_aud_mediacodec.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-codec\and_vid_mediacodec.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-codec\audio_codecs.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-codec\bcg729.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-codec\ffmpeg_vid_codecs.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-codec\g722.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-codec\g7221.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-codec\g7221_sdp_match.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-codec\gsm.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-codec\h263_packetizer.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-codec\h264_packetizer.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-codec\ilbc.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-codec\ipp_codecs.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-codec\l16.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-codec\opencore_amr.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-codec\openh264.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-codec\opus.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-codec\passthrough.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-codec\silk.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-codec\speex_codec.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-codec\vpx.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-codec\vpx_packetizer.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-audiodev\alsa_dev.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-audiodev\android_jni_dev.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-audiodev\audiodev.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-audiodev\audiotest.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-audiodev\bb10_dev.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-audiodev\bdimad_dev.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-audiodev\errno.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-audiodev\legacy_dev.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-audiodev\null_dev.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-audiodev\oboe_dev.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-audiodev\opensl_dev.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-audiodev\pa_dev.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-audiodev\symb_aps_dev.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-audiodev\symb_mda_dev.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-audiodev\symb_vas_dev.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-audiodev\wasapi_dev.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjmedia\src\pjmedia-audiodev\wmme_dev.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjnath\src\pjnath\errno.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjnath\src\pjnath\ice_session.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjnath\src\pjnath\ice_strans.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjnath\src\pjnath\nat_detect.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjnath\src\pjnath\stun_auth.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjnath\src\pjnath\stun_msg.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjnath\src\pjnath\stun_msg_dump.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjnath\src\pjnath\stun_session.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjnath\src\pjnath\stun_sock.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjnath\src\pjnath\stun_transaction.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjnath\src\pjnath\turn_session.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjnath\src\pjnath\turn_sock.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjnath\src\pjnath\upnp.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip-simple\errno.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip-simple\evsub.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip-simple\evsub_msg.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip-simple\iscomposing.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip-simple\mwi.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip-simple\pidf.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip-simple\presence.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip-simple\presence_body.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip-simple\publishc.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip-simple\rpid.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip-simple\xpidf.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip-ua\sip_100rel.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip-ua\sip_inv.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip-ua\sip_reg.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip-ua\sip_replaces.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip-ua\sip_timer.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip-ua\sip_xfer.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsua-lib\pjsua_acc.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsua-lib\pjsua_aud.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsua-lib\pjsua_call.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsua-lib\pjsua_core.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsua-lib\pjsua_dump.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsua-lib\pjsua_im.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsua-lib\pjsua_media.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsua-lib\pjsua_pres.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsua-lib\pjsua_vid.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsua2\account.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsua2\call.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsua2\endpoint.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsua2\json.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsua2\media.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsua2\persistent.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsua2\presence.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsua2\siptypes.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsua2\types.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip\sip_auth_aka.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip\sip_auth_client.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip\sip_auth_msg.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip\sip_auth_parser.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip\sip_auth_parser_wrap.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip\sip_auth_server.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip\sip_config.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip\sip_dialog.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip\sip_dialog_wrap.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip\sip_endpoint.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip\sip_endpoint_wrap.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip\sip_errno.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip\sip_msg.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip\sip_multipart.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip\sip_parser.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip\sip_parser_wrap.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip\sip_resolve.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip\sip_tel_uri.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip\sip_tel_uri_wrap.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip\sip_transaction.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip\sip_transport.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip\sip_transport_loop.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip\sip_transport_tcp.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip\sip_transport_tls.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip\sip_transport_udp.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip\sip_transport_wrap.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip\sip_ua_layer.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip\sip_uri.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip\sip_util.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip\sip_util_proxy.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip\sip_util_proxy_wrap.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip\sip_util_statefull.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\pjproject-2.13.1\pjproject-2.13.1\pjsip\src\pjsip\sip_util_wrap.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+</Project>

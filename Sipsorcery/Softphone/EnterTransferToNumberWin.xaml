@@ -1,0 +1,186 @@
+﻿<Window x:Class="SoftPhone.EnterTransferToNumberWin"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:SoftPhone"
+        mc:Ignorable="d"
+        
+        Title="EnterTransferToNumberWin" Height="450" Width="360" ResizeMode="NoResize" KeyDown="Window_KeyDown">
+    <Window.Resources>
+        <Style x:Key="KeypadButtonTextBlockStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Opacity" Value="0.8"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+
+
+
+
+        <Style x:Key="CallingNumberStyle" TargetType="TextBox">
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="IsReadOnly" Value="True"/>
+
+            <Setter Property="Foreground" Value="#BF333333"/>
+        </Style>
+
+        <Style x:Key="KeypadButtonStyle" TargetType="Button">
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+
+            <Setter Property="Foreground" Value="#CF333333"/>
+            <Setter Property="BorderBrush" Value="#FFB7B9BB"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Margin" Value="1"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="VerticalAlignment" Value="Stretch"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                             BorderBrush="{TemplateBinding BorderBrush}" 
+                             BorderThickness="{TemplateBinding BorderThickness}" 
+                             CornerRadius="2">
+                            <ContentPresenter Margin="10,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#FFB0B8E6"/>
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Background" Value="#FF807FC3"/>
+                    <Setter Property="Foreground" Value="White"/>
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Opacity" Value="0.5"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <TextBox Style="{StaticResource CallingNumberStyle}" Width="285" HorizontalAlignment="Stretch" Text="{Binding TypedCallNumber}" FontSize="20"></TextBox>
+        <Grid Grid.Row="1" x:Name="_keypadGrid" Margin="8,8,8,8" MinHeight="230" HorizontalAlignment="Center" Width="285"  Panel.ZIndex="11">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+                
+
+
+            </Grid.RowDefinitions>
+            <Border BorderBrush="#FFB7B9BB" BorderThickness="2" CornerRadius="2" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3" Grid.RowSpan="5">
+
+            </Border>
+            <Button Style="{StaticResource KeypadButtonStyle}" x:Name="m_keypad1Button"  HorizontalContentAlignment="Stretch" Click="KeyPadButton_Click" Grid.Row="0" Grid.Column="0" HorizontalAlignment="Stretch"  >
+                <StackPanel HorizontalAlignment="Left"  >
+                    <Label Content="1" ></Label>
+                </StackPanel>
+            </Button>
+            <Button Style="{StaticResource KeypadButtonStyle}" x:Name="m_keypad2Button"  Click="KeyPadButton_Click" Grid.Row="0" Grid.Column="1" HorizontalAlignment="Stretch" >
+                <StackPanel HorizontalAlignment="Left" Orientation="Horizontal"  >
+                    <Label Content="2"></Label>
+                    <TextBlock Text="ABC" Style="{StaticResource KeypadButtonTextBlockStyle}"  ></TextBlock>
+                </StackPanel>
+            </Button>
+            <Button Style="{StaticResource KeypadButtonStyle}" x:Name="m_keypad3Button" Click="KeyPadButton_Click" Grid.Row="0" Grid.Column="2" HorizontalAlignment="Stretch"  >
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left"  >
+                    <Label Content="3" ></Label>
+                    <TextBlock Text="DEF" Style="{StaticResource KeypadButtonTextBlockStyle}"  ></TextBlock>
+                </StackPanel>
+            </Button>
+            <Button Style="{StaticResource KeypadButtonStyle}" x:Name="m_keypad4Button"  Click="KeyPadButton_Click" Grid.Row="1" Grid.Column="0" HorizontalAlignment="Stretch" >
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left"  >
+                    <Label Content="4" ></Label>
+                    <TextBlock Text="GHI" Style="{StaticResource KeypadButtonTextBlockStyle}"  ></TextBlock>
+                </StackPanel>
+            </Button>
+            <Button Style="{StaticResource KeypadButtonStyle}" x:Name="m_keypad5Button"  Click="KeyPadButton_Click" Grid.Row="1" Grid.Column="1" HorizontalAlignment="Stretch" >
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left"  >
+                    <Label Content="5" ></Label>
+                    <TextBlock Text="JKL" Style="{StaticResource KeypadButtonTextBlockStyle}"  ></TextBlock>
+                </StackPanel>
+            </Button>
+            <Button Style="{StaticResource KeypadButtonStyle}" x:Name="m_keypad6Button"  Click="KeyPadButton_Click" Grid.Row="1" Grid.Column="2" HorizontalAlignment="Stretch" >
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                    <Label Content="6" ></Label>
+                    <TextBlock Text="MNO" Style="{StaticResource KeypadButtonTextBlockStyle}"  ></TextBlock>
+                </StackPanel>
+            </Button>
+            <Button Style="{StaticResource KeypadButtonStyle}" x:Name="m_keypad7Button"  Click="KeyPadButton_Click" Grid.Row="2" Grid.Column="0" HorizontalAlignment="Stretch" >
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left"  >
+                    <Label Content="7" ></Label>
+                    <TextBlock Text="PQRS" Style="{StaticResource KeypadButtonTextBlockStyle}"  ></TextBlock>
+                </StackPanel>
+            </Button>
+            <Button Style="{StaticResource KeypadButtonStyle}" x:Name="m_keypad8Button" Click="KeyPadButton_Click" Grid.Row="2" Grid.Column="1" HorizontalAlignment="Stretch" >
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left"  >
+                    <Label Content="8" ></Label>
+                    <TextBlock Text="TUV" Style="{StaticResource KeypadButtonTextBlockStyle}"  ></TextBlock>
+                </StackPanel>
+            </Button>
+            <Button Style="{StaticResource KeypadButtonStyle}" x:Name="m_keypad9Button" Click="KeyPadButton_Click" Grid.Row="2" Grid.Column="2" HorizontalAlignment="Stretch" >
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left"  >
+                    <Label Content="9"></Label>
+                    <TextBlock Text="WXYZ" Style="{StaticResource KeypadButtonTextBlockStyle}"  ></TextBlock>
+                </StackPanel>
+            </Button>
+            <Button Style="{StaticResource KeypadButtonStyle}" x:Name="m_keypadStarButton"  Click="KeyPadButton_Click" Grid.Row="3" Grid.Column="0" HorizontalAlignment="Stretch" >
+                <StackPanel HorizontalAlignment="Left"  >
+                    <Label Content="*" ></Label>
+                </StackPanel>
+            </Button>
+            <Button Style="{StaticResource KeypadButtonStyle}" x:Name="m_keypad0Button"  Click="KeyPadButton_Click" Grid.Row="3" Grid.Column="1" HorizontalAlignment="Stretch" >
+                <StackPanel HorizontalAlignment="Left"  >
+                    <Label Content="0" ></Label>
+                </StackPanel>
+            </Button>
+            <Button Style="{StaticResource KeypadButtonStyle}" x:Name="m_keypadHashButton" Click="KeyPadButton_Click" Grid.Row="3" Grid.Column="2" HorizontalAlignment="Stretch"  >
+                <StackPanel HorizontalAlignment="Left"  >
+                    <Label Content="#" ></Label>
+                </StackPanel>
+            </Button>
+
+
+    
+
+
+
+        </Grid>
+        <Grid Grid.Row="2"   >
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+            <Button FontSize="16"  Click="Transfer_Click" Grid.Row="4" Grid.Column="0" HorizontalAlignment="Stretch" Margin="10,15" >
+                <Label>OK</Label> 
+            </Button>
+
+
+            <Button Grid.Column="1" Margin="10,15"  x:Name="cancelBtn" Click="cancelBtn_Click" Grid.Row="4"  HorizontalAlignment="Stretch"  FontSize="16" >
+                <StackPanel HorizontalAlignment="Left" Opacity="0.5"  >
+                    <Label Content="{Binding CancelLabel}" ></Label>
+                </StackPanel>
+            </Button>
+
+        </Grid>
+
+
+    </Grid>
+</Window>

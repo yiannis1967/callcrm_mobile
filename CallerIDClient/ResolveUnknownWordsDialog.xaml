@@ -1,0 +1,40 @@
+﻿<Window x:Class="CallerIDClient.ResolveUnknownWordsDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:CallerIDClient"
+        xmlns:resx="clr-namespace:CallerIDClient.Properties"
+        mc:Ignorable="d"
+        Title="{x:Static resx:Resource.ResolveUnknownWordsText}" Height="450" Width="800">
+    <StackPanel Margin="20" Orientation="Vertical" Width="400">
+
+        <!-- Unknown word -->
+        <TextBlock FontWeight="Bold" FontSize="18" Text="{x:Static resx:Resource.UnknownWordText}"/>
+        <TextBlock Text="{Binding UnknownWord}" Margin="10" FontSize="18" FontWeight="SemiBold"/>
+
+        <!-- AI suggestions -->
+        <TextBlock FontWeight="Bold" Text="{x:Static resx:Resource.SuggestedMeaningText}"/>
+        <ItemsControl ItemsSource="{Binding Suggestions}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <RadioButton GroupName="options" Content="{Binding Text}" IsChecked="{Binding IsSelected, Mode=TwoWay}"/>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <!-- Optional textbox for Other -->
+        <StackPanel Orientation="Horizontal" Margin="10">
+            <RadioButton GroupName="options" Content="{x:Static resx:Resource.OtherText}" IsChecked="{Binding OtherSelected}"/>
+            <TextBox Text="{Binding OtherText}" IsEnabled="{Binding OtherSelected}"/>
+        </StackPanel>
+
+        <!-- Buttons -->
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="{x:Static resx:Resource.ConfirmText}"                    Command="{Binding ConfirmCommand}"/>
+            <Button Content="{x:Static resx:Resource.CancelText}"                     Command="{Binding CancelCommand}"/>
+        </StackPanel>
+
+    </StackPanel>
+</Window>
+

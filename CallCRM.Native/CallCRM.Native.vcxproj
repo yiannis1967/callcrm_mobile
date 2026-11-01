@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{8f2ff5a7-57fe-4fc1-83f2-9d5f804a0727}</ProjectGuid>
+    <RootNamespace>CallCRMNative</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;CALLCRMNATIVE_EXPORTS;_WINDOWS;_USRDLL;_CRT_SECURE_NO_WARNINGS;</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <PrecompiledHeaderFile>
+      </PrecompiledHeaderFile>
+      <AdditionalIncludeDirectories>$(ProjectDir)pjsip\pjlib\include;$(ProjectDir)pjsip\pjlib-util\include;$(ProjectDir)pjsip\pjmedia\include;$(ProjectDir)pjsip\pjsip\include;$(ProjectDir)pjsip\pjnath\include;$(ProjectDir)pjsip\third_party\include;$(ProjectDir)pjsip\pjsip\include\pjsua2;</AdditionalIncludeDirectories>
+      <AdditionalOptions>/Zc:strictStrings- %(AdditionalOptions)</AdditionalOptions>
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableUAC>false</EnableUAC>
+      <AdditionalDependencies>$(CoreLibraryDependencies);%(AdditionalDependencies);pjsua2-lib-x86_64-x64-vc14-Release.lib;pjsua-lib-x86_64-x64-vc14-Release.lib;pjsip-ua-x86_64-x64-vc14-Release.lib;pjsip-simple-x86_64-x64-vc14-Release.lib;pjsip-core-x86_64-x64-vc14-Release.lib;pjnath-x86_64-x64-vc14-Release.lib;pjmedia-codec-x86_64-x64-vc14-Release.lib;pjmedia-audiodev-x86_64-x64-vc14-Release.lib;pjmedia-videodev-x86_64-x64-vc14-Release.lib;pjmedia-x86_64-x64-vc14-Release.lib;pjlib-util-x86_64-x64-vc14-Release.lib;pjlib-x86_64-x64-vc14-Release.lib;libwebrtc-x86_64-x64-vc14-Release.lib;libspeex-x86_64-x64-vc14-Release.lib;libgsmcodec-x86_64-x64-vc14-Release.lib;libilbccodec-x86_64-x64-vc14-Release.lib;libresample-x86_64-x64-vc14-Release.lib;libyuv-x86_64-x64-vc14-Release.lib;libsrtp-x86_64-x64-vc14-Release.lib;libg7221codec-x86_64-x64-vc14-Release.lib;libbaseclasses-x86_64-x64-vc14-Release.lib;ws2_32.lib;winmm.lib;</AdditionalDependencies>
+      <AdditionalLibraryDirectories>D:\CallerIDApp\pjproject-2.13.1\pjproject-2.13.1\pjlib\lib;D:\CallerIDApp\pjproject-2.13.1\pjproject-2.13.1\pjlib-util\lib;D:\CallerIDApp\pjproject-2.13.1\pjproject-2.13.1\pjsip\lib;D:\CallerIDApp\pjproject-2.13.1\pjproject-2.13.1\pjmedia\lib;D:\CallerIDApp\pjproject-2.13.1\pjproject-2.13.1\pjnath\lib;D:\CallerIDApp\pjproject-2.13.1\pjproject-2.13.1\third_party\lib;</AdditionalLibraryDirectories>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;CALLCRMNATIVE_EXPORTS;_WINDOWS;_USRDLL;_CRT_SECURE_NO_WARNINGS;</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <PrecompiledHeaderFile>
+      </PrecompiledHeaderFile>
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <RuntimeTypeInfo>false</RuntimeTypeInfo>
+      <AdditionalIncludeDirectories>$(ProjectDir)pjsip\pjlib\include;$(ProjectDir)pjsip\pjlib-util\include;$(ProjectDir)pjsip\pjmedia\include;$(ProjectDir)pjsip\pjsip\include;$(ProjectDir)pjsip\pjnath\include;$(ProjectDir)pjsip\third_party\include;$(ProjectDir)pjsip\pjsip\include\pjsua2;</AdditionalIncludeDirectories>
+      <AdditionalOptions>/Zc:strictStrings- %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableUAC>false</EnableUAC>
+      <AdditionalDependencies>$(CoreLibraryDependencies);%(AdditionalDependencies);pjsua2-lib-x86_64-x64-vc14-Release.lib;pjsua-lib-x86_64-x64-vc14-Release.lib;pjsip-ua-x86_64-x64-vc14-Release.lib;pjsip-simple-x86_64-x64-vc14-Release.lib;pjsip-core-x86_64-x64-vc14-Release.lib;pjnath-x86_64-x64-vc14-Release.lib;pjmedia-codec-x86_64-x64-vc14-Release.lib;pjmedia-audiodev-x86_64-x64-vc14-Release.lib;pjmedia-videodev-x86_64-x64-vc14-Release.lib;pjmedia-x86_64-x64-vc14-Release.lib;pjlib-util-x86_64-x64-vc14-Release.lib;pjlib-x86_64-x64-vc14-Release.lib;libwebrtc-x86_64-x64-vc14-Release.lib;libspeex-x86_64-x64-vc14-Release.lib;libgsmcodec-x86_64-x64-vc14-Release.lib;libilbccodec-x86_64-x64-vc14-Release.lib;libresample-x86_64-x64-vc14-Release.lib;libyuv-x86_64-x64-vc14-Release.lib;libsrtp-x86_64-x64-vc14-Release.lib;libg7221codec-x86_64-x64-vc14-Release.lib;libbaseclasses-x86_64-x64-vc14-Release.lib;ws2_32.lib;winmm.lib;</AdditionalDependencies>
+      <AdditionalLibraryDirectories>D:\CallerIDApp\pjproject-2.13.1\pjproject-2.13.1\pjlib\lib;D:\CallerIDApp\pjproject-2.13.1\pjproject-2.13.1\pjlib-util\lib;D:\CallerIDApp\pjproject-2.13.1\pjproject-2.13.1\pjsip\lib;D:\CallerIDApp\pjproject-2.13.1\pjproject-2.13.1\pjmedia\lib;D:\CallerIDApp\pjproject-2.13.1\pjproject-2.13.1\pjnath\lib;D:\CallerIDApp\pjproject-2.13.1\pjproject-2.13.1\third_party\lib;</AdditionalLibraryDirectories>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <!-- Your custom sources -->
+    <ClCompile Include="audio\Exports.cpp" />
+    <ClCompile Include="audio\native_api.cpp" />
+    <ClCompile Include="audio\pcm_tap_port.cpp" />
+    <ClCompile Include="dllmain.cpp" />
+    <!-- ========================= -->
+    <!--       PJLIB               -->
+    <!-- ========================= -->
+    <!-- ========================= -->
+    <!--      PJLIB-UTIL           -->
+    <!-- ========================= -->
+    <!-- ========================= -->
+    <!--        PJMEDIA            -->
+    <!-- ========================= -->
+    <!-- AUDIODEV – ONLY WMME + core -->
+    <!-- CORE AUDIO PIPELINE (no video, no resample) -->
+    <!-- ========================= -->
+    <!--          PJNATH           -->
+    <!-- ========================= -->
+    <!-- ========================= -->
+    <!--           PJSIP           -->
+    <!-- ========================= -->
+    <!-- ========================= -->
+    <!--        PJSIP-UA           -->
+    <!-- ========================= -->
+    <!-- ========================= -->
+    <!--        PJSUA-LIB          -->
+    <!-- ========================= -->
+    <!-- ========================= -->
+    <!--          PJSUA2           -->
+    <!-- ========================= -->
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="audio\pcm_tap_port.h" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<KTEO>
+  <Aliases>
+    <Normalize Input="πιατζιο" Output="Piaggio" />
+    <Normalize Input="φουχες" Output="φούσκες" />
+    <Normalize Input="φουστεσ" Output="φούσκες" />
+  </Aliases>
+  <StopWords>
+    <Word>μου</Word>
+    <Word>σου</Word>
+    <Word>του</Word>
+    <Word>της</Word>
+    <Word>τα</Word>
+    <Word>το</Word>
+    <Word>να</Word>
+    <Word>για</Word>
+    <Word>με</Word>
+    <Word>σε</Word>
+  </StopWords>
+  <Fields>
+    <Field Name="customer_name" Required="true" Type="text" />
+    <Field Name="vehicle_plate" Required="True" Type="text" />
+    <Field Name="vehicle_make" Required="False" Type="text" />
+    <Field Name="vehicle_model" Required="False" Type="text" />
+    <Field Name="inspection_type" Required="True" Type="choice" />
+    <Field Name="booking_date" Required="conditional" Condition="Result=2" Type="date" />
+    <Field Name="booking_time" Required="conditional" Condition="Result=2" Type="time" />
+  </Fields>
+  <Results>
+    <Result ID="1" Description="Ενημερώθηκε" Alias="" />
+    <Result ID="2" Description="Έκλεισε ραντεβού" Alias="Ραντεβού" />
+    <Result ID="3" Description="Πέρασε σε άλλο ΚΤΕΟ" Alias="Πήγε αλλού" />
+    <Result ID="4" Description="Θα ενημερώσει" Alias="" />
+    <Result ID="5" Description="Θα έρθει χωρίς ραντεβού" Alias="Χωρίς ραντεβού" />
+    <Result ID="6" Description="Δεν απαντά" Alias="" />
+    <Result ID="7" Description="Πέρασε ήδη σε εμάς" Alias="Πέρασε εδώ" />
+    <Result ID="8" Description="Έχει ήδη ραντεβού" Alias="Εχει ραντεβού" />
+    <Result ID="9" Description="Μετακόμισε" Alias="" />
+    <Result ID="10" Description="Πουλήθηκε" Alias="" />
+    <Result ID="11" Description="Aπόσυρση ή ακινησία" Alias="" />
+    <Result ID="12" Description="Δεν υπάρχει" Alias="Λάθος νούμερο" />
+    <Result ID="13" Description="Λάθος τηλέφωνο" Alias="Λάθος νούμερο" />
+    <Result ID="14" Description="Κλειστό" Alias="ΔΑ" />
+  </Results>
+</KTEO>

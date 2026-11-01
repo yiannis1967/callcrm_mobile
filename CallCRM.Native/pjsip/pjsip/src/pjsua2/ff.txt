@@ -1,0 +1,11 @@
+D:\CallerIDApp\CallCRM.Native\pjsip\pjsip\src\pjsua2\account.cpp
+D:\CallerIDApp\CallCRM.Native\pjsip\pjsip\src\pjsua2\call.cpp
+D:\CallerIDApp\CallCRM.Native\pjsip\pjsip\src\pjsua2\endpoint.cpp
+D:\CallerIDApp\CallCRM.Native\pjsip\pjsip\src\pjsua2\ff.txt
+D:\CallerIDApp\CallCRM.Native\pjsip\pjsip\src\pjsua2\json.cpp
+D:\CallerIDApp\CallCRM.Native\pjsip\pjsip\src\pjsua2\media.cpp
+D:\CallerIDApp\CallCRM.Native\pjsip\pjsip\src\pjsua2\persistent.cpp
+D:\CallerIDApp\CallCRM.Native\pjsip\pjsip\src\pjsua2\presence.cpp
+D:\CallerIDApp\CallCRM.Native\pjsip\pjsip\src\pjsua2\siptypes.cpp
+D:\CallerIDApp\CallCRM.Native\pjsip\pjsip\src\pjsua2\types.cpp
+D:\CallerIDApp\CallCRM.Native\pjsip\pjsip\src\pjsua2\util.hpp

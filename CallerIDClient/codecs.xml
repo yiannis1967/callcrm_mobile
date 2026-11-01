@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<main>
+  <Codecs>
+    <codec Name="G.711 u-law" p3:type="PCMU/8000" Enabled="True" Priority="1" xmlns:p3="http://www.w3.org/2001/XMLSchema-instance"></codec>
+    <codec Name="G.711 - A-law" type="PCMU/8000" Enabled="True" Priority="1" />
+    <codec Name="G.722 wideband" type="G722/16000" Enabled="False" Priority="0" />
+    <codec Name="G.729 8 kHz" type="G729/8000" Enabled="False" Priority="0" />
+    <codec Name="iLBC" type="iLBC/8000" Enabled="False" Priority="0" />
+    <codec Name="Speex narrowband" type="speex/8000" Enabled="False" Priority="0" />
+    <codec Name="Speex wideband" type="speex/16000" Enabled="False" Priority="0" />
+    <codec Name="Speex ultra-wideband" type="speex/32000" Enabled="False" Priority="0" />
+    <codec Name="Opus" type="opus/48000" Enabled="False" Priority="0" />
+    <codec Name="GSM" type="GSM/8000" Enabled="False" Priority="0" />
+    <codec Name="Linear PCM (CD quality)" type="L16/44100" Enabled="False" Priority="0" />
+  </Codecs>
+</main>

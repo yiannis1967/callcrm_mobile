@@ -1,0 +1,615 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AudioIn" xml:space="preserve">
+    <value>Μικρόφωνο</value>
+  </data>
+  <data name="AudioOut" xml:space="preserve">
+    <value>Ηχείο</value>
+  </data>
+  <data name="CallListWindowTitle" xml:space="preserve">
+    <value>Κλήσεις</value>
+  </data>
+  <data name="CallslistFromDate" xml:space="preserve">
+    <value>Από ημερομηνία</value>
+  </data>
+  <data name="CallslistSearchKey" xml:space="preserve">
+    <value>Εύρεση του</value>
+  </data>
+  <data name="CallslistShowAll" xml:space="preserve">
+    <value>Κλήσεις περιόδου</value>
+  </data>
+  <data name="CallslistToDate" xml:space="preserve">
+    <value>Έως ημερομηνία</value>
+  </data>
+  <data name="Database" xml:space="preserve">
+    <value>Database</value>
+  </data>
+  <data name="DatabaseInstance" xml:space="preserve">
+    <value>Instance</value>
+  </data>
+  <data name="DataServer" xml:space="preserve">
+    <value>Data Server</value>
+  </data>
+  <data name="ImporrtContactsImportButton" xml:space="preserve">
+    <value>Έναρξη</value>
+  </data>
+  <data name="ImportContacsName" xml:space="preserve">
+    <value>Όνομα</value>
+  </data>
+  <data name="ImportContactsFile" xml:space="preserve">
+    <value>Αρχείο excel</value>
+  </data>
+  <data name="MenuCallList" xml:space="preserve">
+    <value>Ιστορικό κλήσεων</value>
+  </data>
+  <data name="MenuHideWindow" xml:space="preserve">
+    <value>Κλείσιμο παραθύρου</value>
+  </data>
+  <data name="MenuShowWindow" xml:space="preserve">
+    <value>Εμφάνιση παραθύρου</value>
+  </data>
+  <data name="NotesSave" xml:space="preserve">
+    <value>Καταχώρηση</value>
+  </data>
+  <data name="NotesTitle" xml:space="preserve">
+    <value>Σχόλιο</value>
+  </data>
+  <data name="password" xml:space="preserve">
+    <value>Κωδικός</value>
+  </data>
+  <data name="passwordRetype" xml:space="preserve">
+    <value>Επανάληψη κωδικού</value>
+  </data>
+  <data name="Prefix" xml:space="preserve">
+    <value>Prefix τηλεφώνου</value>
+  </data>
+  <data name="SelectContactTitle" xml:space="preserve">
+    <value>Επιλογή επαφής</value>
+  </data>
+  <data name="ShowCallsWithNotes" xml:space="preserve">
+    <value>Κλήσεις με σχόλιο</value>
+  </data>
+  <data name="SipAccount" xml:space="preserve">
+    <value>SIP Λογαριασμός</value>
+  </data>
+  <data name="SipPassword" xml:space="preserve">
+    <value>Sip κωδικός</value>
+  </data>
+  <data name="SipPhoneAnswer" xml:space="preserve">
+    <value>Απάντηση</value>
+  </data>
+  <data name="SipPhoneCompany" xml:space="preserve">
+    <value>Εταιρεία</value>
+  </data>
+  <data name="SipPhoneDeleteContact" xml:space="preserve">
+    <value>Διαγραφή</value>
+  </data>
+  <data name="SipPhoneEmal" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="SipPhoneHangup" xml:space="preserve">
+    <value>Τερματισμός</value>
+  </data>
+  <data name="SipPhoneIncomingCall" xml:space="preserve">
+    <value>Εισερχόμενη κλήση</value>
+  </data>
+  <data name="SipServer" xml:space="preserve">
+    <value>SIP Διακομιστής</value>
+  </data>
+  <data name="SipSettingsImportFile" xml:space="preserve">
+    <value>Εισαγωγή επαφών</value>
+  </data>
+  <data name="SipSettingsSaveAllCalls" xml:space="preserve">
+    <value>Αρχείο κλήσεων</value>
+  </data>
+  <data name="SipSettingsShowPopup" xml:space="preserve">
+    <value>Δείξε εισερχόμενη</value>
+  </data>
+  <data name="SipSettingsWindow" xml:space="preserve">
+    <value>Ιδιότητες</value>
+  </data>
+  <data name="UnknownCaller" xml:space="preserve">
+    <value>Άγνωστος</value>
+  </data>
+  <data name="User" xml:space="preserve">
+    <value>Χρήστης</value>
+  </data>
+  <data name="SIP" xml:space="preserve">
+    <value>SIP Κωδικός</value>
+  </data>
+  <data name="StartCallingTasksHeader" xml:space="preserve">
+    <value>Εκκρεμότητες</value>
+  </data>
+  <data name="PhoneNumberLabel" xml:space="preserve">
+    <value>Τηλεφώνο</value>
+  </data>
+  <data name="SipPhoneCall" xml:space="preserve">
+    <value>Κλήση</value>
+  </data>
+  <data name="SipPhoneTransfer" xml:space="preserve">
+    <value>Μεταφορά</value>
+  </data>
+  <data name="TCPPortText" xml:space="preserve">
+    <value>Πόρτα TCP Server</value>
+  </data>
+  <data name="AddText" xml:space="preserve">
+    <value>+</value>
+  </data>
+  <data name="ImportTags" xml:space="preserve">
+    <value>Εισαγωγή ετικετών</value>
+  </data>
+  <data name="NewTag" xml:space="preserve">
+    <value>Νέα ετικέτα</value>
+  </data>
+  <data name="ContactLabel" xml:space="preserve">
+    <value>Επαφή</value>
+  </data>
+  <data name="DatabaseCreationText" xml:space="preserve">
+    <value>Δημιουργία βάσης δεδομένων. Παρακαλώ περιμένετε ...</value>
+  </data>
+  <data name="TasksList" xml:space="preserve">
+    <value>Εισαγωγή εκκρεμοτήτων</value>
+  </data>
+  <data name="SignInMenuHeader" xml:space="preserve">
+    <value>Σύνδεση</value>
+  </data>
+  <data name="SignOutMenuHeader" xml:space="preserve">
+    <value>Αποσύνδεση</value>
+  </data>
+  <data name="ClientIdLabel" xml:space="preserve">
+    <value>Client ID</value>
+  </data>
+  <data name="TenantIdLabel" xml:space="preserve">
+    <value>Tenant ID</value>
+  </data>
+  <data name="CalendarsLabel" xml:space="preserve">
+    <value>Ημερολόγιο</value>
+  </data>
+  <data name="ImportData" xml:space="preserve">
+    <value>Εισαγωγή</value>
+  </data>
+  <data name="SaveText" xml:space="preserve">
+    <value>Αποθήκευση</value>
+  </data>
+  <data name="CancelText" xml:space="preserve">
+    <value>Ακύρωση</value>
+  </data>
+  <data name="BookingText" xml:space="preserve">
+    <value>Κρατήσεις</value>
+  </data>
+  <data name="SelectDateTitle" xml:space="preserve">
+    <value>Επιλογή ημερομηνίας</value>
+  </data>
+  <data name="UserAuthenticationTitle" xml:space="preserve">
+    <value>Αυθεντικοποίηση χρήστη</value>
+  </data>
+  <data name="SignUpMenuHeader" xml:space="preserve">
+    <value>Δημιουργία</value>
+  </data>
+  <data name="WorkingHoursText" xml:space="preserve">
+    <value>Ωρες εργασίας</value>
+  </data>
+  <data name="ApointmentEveryText" xml:space="preserve">
+    <value>Κλείσιμο κάθε</value>
+  </data>
+  <data name="AuthUsername" xml:space="preserve">
+    <value>Auth ID</value>
+  </data>
+  <data name="DeclareAsServer" xml:space="preserve">
+    <value>Ορισμός σαν server</value>
+  </data>
+  <data name="ConcurrentBookingLimitText" xml:space="preserve">
+    <value>Ταυτόχρονες Κρατήσεις</value>
+  </data>
+  <data name="InitializeWebAppTextError" xml:space="preserve">
+    <value>Η διεύθυνση ή/και η TCP πόρτα χρησιμοποιούνται από άλλη εφαρμογή</value>
+  </data>
+  <data name="ListeningPortText" xml:space="preserve">
+    <value>vpbx Listening Port</value>
+  </data>
+  <data name="CreateLogsText" xml:space="preserve">
+    <value>log αρχεία</value>
+  </data>
+  <data name="Codecs" xml:space="preserve">
+    <value>Codecs</value>
+  </data>
+  <data name="NotesOnNonAnsweredCall" xml:space="preserve">
+    <value>Κλείσιμο ραντεβού σε μη απαντημένη κλήση</value>
+  </data>
+  <data name="BusinessAddress" xml:space="preserve">
+    <value>Διεύθυνση</value>
+  </data>
+  <data name="ImportCompleted" xml:space="preserve">
+    <value>Ολοκληρώθηκε η εισαγωγή</value>
+  </data>
+  <data name="ClearText" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="VehicleType" xml:space="preserve">
+    <value>Όχημα</value>
+  </data>
+  <data name="KTEODate" xml:space="preserve">
+    <value>Ημερομηνία ΚΤΕΟ</value>
+  </data>
+  <data name="InspectionType" xml:space="preserve">
+    <value>Εργασία</value>
+  </data>
+  <data name="NumberPlate" xml:space="preserve">
+    <value>Πινακίδα</value>
+  </data>
+  <data name="CallTypeOutgoing" xml:space="preserve">
+    <value>Εξερχόμενη</value>
+  </data>
+  <data name="MoreNumbersToCall" xml:space="preserve">
+    <value>Αυτή η εργασία περιέχει περισσότερα τηλέφωνα. Να συνεχίσω τις κλήσεις?</value>
+  </data>
+  <data name="Information" xml:space="preserve">
+    <value>Πληροφορία</value>
+  </data>
+  <data name="CloseWindowWithoutNotes" xml:space="preserve">
+    <value>Να κλείσω το παράθυρο χωρίς σχόλια?</value>
+  </data>
+  <data name="ReallyDeleteText" xml:space="preserve">
+    <value>Θέλετε να διαγράψετε την επαφή</value>
+  </data>
+  <data name="LabelBuySpeechToText" xml:space="preserve">
+    <value>Υπόλοιπο χρόνου</value>
+  </data>
+  <data name="TopUpText" xml:space="preserve">
+    <value>Προσθήκη χρόνου</value>
+  </data>
+  <data name="AmountText" xml:space="preserve">
+    <value>Ποσό πληρωμής</value>
+  </data>
+  <data name="TopupWindowTitle" xml:space="preserve">
+    <value>Πληρωμή</value>
+  </data>
+  <data name="CurrencySymbol" xml:space="preserve">
+    <value>Ευρώ</value>
+  </data>
+  <data name="PayText" xml:space="preserve">
+    <value>Δημιουργήστε πληρωμή</value>
+  </data>
+  <data name="PayTextLink" xml:space="preserve">
+    <value>Ολοκλήρωση πληρωμής</value>
+  </data>
+  <data name="InvalildAmountEntered" xml:space="preserve">
+    <value>Ποσό μη αποδεκτό</value>
+  </data>
+  <data name="UIText" xml:space="preserve">
+    <value>Γλώσσα</value>
+  </data>
+  <data name="InitialTextText" xml:space="preserve">
+    <value>Τροφοδοσία AI</value>
+  </data>
+  <data name="SummaryTextText" xml:space="preserve">
+    <value>Κείμενο περίληψης</value>
+  </data>
+  <data name="SummaryOfCallsText" xml:space="preserve">
+    <value>Περίληψη της συνομιλίας</value>
+  </data>
+  <data name="DescriptionLabel" xml:space="preserve">
+    <value>Περιγραφή</value>
+  </data>
+  <data name="IdentityLabel" xml:space="preserve">
+    <value>Ταυτότητα</value>
+  </data>
+  <data name="ImportDateLabel" xml:space="preserve">
+    <value>Ημερομηνία</value>
+  </data>
+  <data name="MobilePhoneLabel" xml:space="preserve">
+    <value>Κινητό</value>
+  </data>
+  <data name="ExtraPhoneLabel" xml:space="preserve">
+    <value>Τηλέφωνο 2</value>
+  </data>
+  <data name="TypeLabel" xml:space="preserve">
+    <value>Τύπος</value>
+  </data>
+  <data name="CalendarEventsText" xml:space="preserve">
+    <value>Ραντεβού</value>
+  </data>
+  <data name="StartupProcessText" xml:space="preserve">
+    <value>Παρακαλώ περιμένετε ...</value>
+  </data>
+  <data name="PluginSettingLabel" xml:space="preserve">
+    <value>Πρόσθετο</value>
+  </data>
+  <data name="NoAvailabilityText" xml:space="preserve">
+    <value>Δεν υπάρχει διαθέσιμο ραντεβού για αυτήν την ώρα</value>
+  </data>
+  <data name="NoAvailabilityTitle" xml:space="preserve">
+    <value>Έλλειψη χρόνου</value>
+  </data>
+  <data name="NoAvailabilityFromPluginText" xml:space="preserve">
+    <value>Το πρόσθετο δεν μπορεί να καταχωρήσει ραντεβού</value>
+  </data>
+  <data name="ErrorInstallingSQLText" xml:space="preserve">
+    <value>Η εγκατάσταση του SQLServer απέτυχε. Επικοινωνήστε με τον τεχνικό σας</value>
+  </data>
+  <data name="ErrorText" xml:space="preserve">
+    <value>Πρόβλημα</value>
+  </data>
+  <data name="TypeCallerNameMessageBox" xml:space="preserve">
+    <value>Δεν υπάρχει όνομα επαφής</value>
+  </data>
+  <data name="TimeExceedingText" xml:space="preserve">
+    <value>Ο συνολικός χρόνος του αρχείου ξεπερνάει τον διαθέσιμο των</value>
+  </data>
+  <data name="MinutesText" xml:space="preserve">
+    <value>λεπτά</value>
+  </data>
+  <data name="NoSpeechDetectedText" xml:space="preserve">
+    <value>Δεν εντοπίστηκε συνομιλία</value>
+  </data>
+  <data name="PriorityText" xml:space="preserve">
+    <value>Θέση</value>
+  </data>
+  <data name="ExitText" xml:space="preserve">
+    <value>Έξοδος</value>
+  </data>
+  <data name="TagsList" xml:space="preserve">
+    <value>Εισαγωγή ετικετών</value>
+  </data>
+  <data name="CallIDText" xml:space="preserve">
+    <value>ID Κλήσης</value>
+  </data>
+  <data name="EnableCloudDataBaseText" xml:space="preserve">
+    <value>Cloud βάση</value>
+  </data>
+  <data name="ExpireText" xml:space="preserve">
+    <value>Λήγει </value>
+  </data>
+  <data name="DatabaseSettingsChangedRestartAppMessage" xml:space="preserve">
+    <value>Οι αλλαγές στη ρύθμιση της βάσης δεδομένων απαιτούν επανεκκίνηση της εφαρμογής. Η εφαρμογή θα κλείσει τώρα</value>
+  </data>
+  <data name="DebugAIInfo" xml:space="preserve">
+    <value>Αρχείο ΤΝ </value>
+  </data>
+  <data name="ProductsSasUrl" xml:space="preserve">
+    <value>Url προϊόντων</value>
+  </data>
+  <data name="ConfirmText" xml:space="preserve">
+    <value>Αποδοχή</value>
+  </data>
+  <data name="UnknownWordText" xml:space="preserve">
+    <value>Άγνωστη λέξη</value>
+  </data>
+  <data name="SuggestedMeaningText" xml:space="preserve">
+    <value>Προτάσεις</value>
+  </data>
+  <data name="OtherText" xml:space="preserve">
+    <value>Άλλο</value>
+  </data>
+  <data name="ResolveUnknownWordsText" xml:space="preserve">
+    <value>Διαχείριση άγνωστων λέξεων</value>
+  </data>
+  <data name="AliasApprovalText" xml:space="preserve">
+    <value>Συνώνυμα </value>
+  </data>
+  <data name="SuggestedAliasText" xml:space="preserve">
+    <value>Προτεινόμενα συνώνυμα</value>
+  </data>
+  <data name="AliasText" xml:space="preserve">
+    <value>Συνώνυμο</value>
+  </data>
+  <data name="ProductName" xml:space="preserve">
+    <value>Προϊόν / Υπηρεσία</value>
+  </data>
+  <data name="FrequencyText" xml:space="preserve">
+    <value>Συχνότητα</value>
+  </data>
+  <data name="ConfidenceText" xml:space="preserve">
+    <value>Σιγουριά</value>
+  </data>
+  <data name="DomainSasUrl" xml:space="preserve">
+    <value>Στοιχεία επιχείρησης</value>
+  </data>
+  <data name="DateNormText" xml:space="preserve">
+    <value>Αρχείο κανονικότητας ημερών για AI</value>
+  </data>
+  <data name="BluettothMicText" xml:space="preserve">
+    <value>Αποφύγετε Bluetooth μικρόφωνο</value>
+  </data>
+  <data name="SipOfflineMessage" xml:space="preserve">
+    <value>Ο SIP Server είναι κάτω</value>
+  </data>
+  <data name="SipNoConfigMessage" xml:space="preserve">
+    <value>Ο SIP Server δεν έχει οριστεί</value>
+  </data>
+  <data name="SipOfflineBody" xml:space="preserve">
+    <value>Δεν υπάρχει επικοινωνία με τον SIP Server. Ελέγξτε την σύνδεση του Internet </value>
+  </data>
+  <data name="SipOnlineMessage" xml:space="preserve">
+    <value>Ο SIP Server είναι ενεργός</value>
+  </data>
+  <data name="SipUnknownMessage" xml:space="preserve">
+    <value>Ο SIP Server έχει αδιευκρίνιστο status</value>
+  </data>
+  <data name="NoAudioDevices" xml:space="preserve">
+    <value>Δεν έχετε ορίσει ακουστικό και μικρόφωνο </value>
+  </data>
+  <data name="NoAudioDevicesText" xml:space="preserve">
+    <value>Η εφαρμογή δεν μπορεί να κάνει κλήσεις χωρίς να έχετε ορίσει ηχεία και μικρόφωνο</value>
+  </data>
+  <data name="SipServerTransportText" xml:space="preserve">
+    <value>Transport</value>
+  </data>
+  <data name="StartingApplicationText" xml:space="preserve">
+    <value>Η εφαρμογή ξεκινάει</value>
+  </data>
+  <data name="ReadyToStartCallingTasksText" xml:space="preserve">
+    <value>Έτοιμοι για την έναρξη των κλήσεων</value>
+  </data>
+  <data name="EnterTransferToNumberText" xml:space="preserve">
+    <value>Πληκτρολογήστε τον αριθμό προς μεταφορά</value>
+  </data>
+  <data name="SelectContactFromList" xml:space="preserve">
+    <value>Επιλέξτε επαφή από τη λίστα</value>
+  </data>
+  <data name="SelectExcelFileText" xml:space="preserve">
+    <value>Επιλέξτε το αρχείο Excel και αντιστοιχίστε κάθε πεδίο επαφής στην αντίστοιχη στήλη.</value>
+  </data>
+  <data name="UseSTUN" xml:space="preserve">
+    <value>Χρήση STUN Server</value>
+  </data>
+  <data name="UseICE" xml:space="preserve">
+    <value>Ενεργοποίηση ICE</value>
+  </data>
+  <data name="CannotEditText" xml:space="preserve">
+    <value>Δεν μπορείτε να αλλάξετε σχόλια άλλης ημέρας</value>
+  </data>
+  <data name="FirstAvailableSlotText" xml:space="preserve">
+    <value>Διαθέσιμο :</value>
+  </data>
+  <data name="TodayText" xml:space="preserve">
+    <value>Σήμερα</value>
+  </data>
+  <data name="TomorrowText" xml:space="preserve">
+    <value>Αύριο</value>
+  </data>
+  <data name="DayAfterTomorrowText" xml:space="preserve">
+    <value>Μεθάυριο</value>
+  </data>
+  <data name="DaysText" xml:space="preserve">
+    <value>Ημέρες</value>
+  </data>
+  <data name="HoursText" xml:space="preserve">
+    <value>ώρες</value>
+  </data>
+  <data name="MinuitesText" xml:space="preserve">
+    <value>λεπτά</value>
+  </data>
+  <data name="ErrorOpeningFileText" xml:space="preserve">
+    <value>Δεν μπορώ να ανοίξω το αρχείο γιατί </value>
+  </data>
+  <data name="FromText" xml:space="preserve">
+    <value>Από</value>
+  </data>
+  <data name="Next14DaysText" xml:space="preserve">
+    <value>για τις επόμενες 14 ημέρες</value>
+  </data>
+  <data name="DataLabel" xml:space="preserve">
+    <value>Στοιχεία</value>
+  </data>
+  <data name="DetailsLabel" xml:space="preserve">
+    <value>Λεπτομέρειες</value>
+  </data>
+</root>

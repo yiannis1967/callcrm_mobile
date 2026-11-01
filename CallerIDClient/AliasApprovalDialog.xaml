@@ -1,0 +1,73 @@
+﻿<Window x:Class="CallerIDClient.AliasApprovalDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:resx="clr-namespace:CallerIDClient.Properties"
+
+        Title="{x:Static resx:Resource.AliasApprovalText}" 
+        Height="480" Width="780"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="CanResize">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <TextBlock Text="{x:Static resx:Resource.SuggestedAliasText}" 
+                   FontSize="18" FontWeight="Bold" 
+                   Margin="0 0 0 10"/>
+
+        <!-- DataGrid -->
+        <DataGrid x:Name="GridAliases"
+                  Grid.Row="1"
+                  AutoGenerateColumns="False"
+                  CanUserAddRows="False"
+                  CanUserDeleteRows="False"
+                  SelectionMode="Extended"
+                  HeadersVisibility="Column"
+                  IsReadOnly="False">
+
+            <DataGrid.Columns>
+
+                <!-- Checkbox -->
+                <DataGridCheckBoxColumn Binding="{Binding IsApproved}" 
+                                        Width="40" />
+
+                <DataGridTextColumn Header="{x:Static resx:Resource.AliasText}"
+                                    Binding="{Binding Alias}" Width="2*"/>
+
+                <DataGridTextColumn Header="{x:Static resx:Resource.ProductName}"
+                                    Binding="{Binding InspectionDescription}"
+                                    Width="2*"/>
+
+                <DataGridTextColumn Header="{x:Static resx:Resource.FrequencyText}"
+                                    Binding="{Binding Frequency}" Width="60"/>
+
+                <DataGridTextColumn Header="{x:Static resx:Resource.ConfidenceText}"
+                                    Binding="{Binding Confidence}"
+                                    Width="70" />
+
+                <DataGridTextColumn Header="Evidence"
+                                    Binding="{Binding Evidence}" Width="*"/>
+
+                <DataGridCheckBoxColumn Header="LLM"
+                                        Binding="{Binding FromLLM}"
+                                        IsReadOnly="True"
+                                        Width="60"/>
+
+            </DataGrid.Columns>
+
+        </DataGrid>
+
+        <!-- Buttons -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="10">
+
+            <Button Content="{x:Static resx:Resource.ConfirmText}" Click="Approve_Click"/>
+
+            <Button Content="{x:Static resx:Resource.CancelText}" Click="Cancel_Click"/>
+        </StackPanel>
+
+    </Grid>
+</Window>

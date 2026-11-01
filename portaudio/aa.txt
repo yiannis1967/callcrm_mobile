@@ -1,0 +1,830 @@
+ Volume in drive D is Data
+ Volume Serial Number is 0628-8A78
+
+ Directory of D:\CallerIDApp\portaudio
+
+09/04/2026  07:51 зг    <DIR>          .
+09/04/2026  07:49 зг    <DIR>          ..
+01/04/2021  03:35 зг               249 .editorconfig
+01/04/2021  03:35 зг               839 .gitattributes
+09/04/2026  07:49 зг    <DIR>          .github
+01/04/2021  03:35 зг               566 .gitignore
+09/04/2026  07:51 зг                 0 aa.txt
+01/04/2021  03:35 зг           315.422 aclocal.m4
+09/04/2026  07:49 зг    <DIR>          bindings
+09/04/2026  07:49 зг    <DIR>          build
+01/04/2021  03:35 зг               348 clear_gitrevision.sh
+01/04/2021  03:35 зг            22.101 CMakeLists.txt
+09/04/2026  07:49 зг    <DIR>          cmake_support
+01/04/2021  03:35 зг            45.297 config.guess
+01/04/2021  03:35 зг            35.564 config.sub
+01/04/2021  03:35 зг           575.139 configure
+01/04/2021  03:35 зг            18.452 configure.in
+01/04/2021  03:35 зг            23.566 depcomp
+09/04/2026  07:49 зг    <DIR>          doc
+01/04/2021  03:35 зг             8.980 Doxyfile
+01/04/2021  03:35 зг             9.095 Doxyfile.developer
+09/04/2026  07:49 зг    <DIR>          examples
+01/04/2021  03:35 зг               733 i686-w64-mingw32.cmake
+09/04/2026  07:49 зг    <DIR>          include
+01/04/2021  03:35 зг            13.997 install-sh
+01/04/2021  03:35 зг             3.524 LICENSE.txt
+01/04/2021  03:35 зг           283.682 ltmain.sh
+01/04/2021  03:35 зг             7.265 Makefile.in
+01/04/2021  03:35 зг             6.872 missing
+09/04/2026  07:49 зг    <DIR>          pablio
+01/04/2021  03:35 зг               231 portaudio-2.0.pc.in
+09/04/2026  07:49 зг    <DIR>          qa
+01/04/2021  03:35 зг               842 README.configure.txt
+01/04/2021  03:35 зг             2.894 README.md
+01/04/2021  03:35 зг             7.044 SConstruct
+09/04/2026  07:49 зг    <DIR>          src
+09/04/2026  07:49 зг    <DIR>          test
+01/04/2021  03:35 зг               502 update_gitrevision.sh
+              25 File(s)      1.383.204 bytes
+
+ Directory of D:\CallerIDApp\portaudio\.github
+
+09/04/2026  07:49 зг    <DIR>          .
+09/04/2026  07:51 зг    <DIR>          ..
+01/04/2021  03:35 зг    <DIR>          ISSUE_TEMPLATE
+09/04/2026  07:49 зг    <DIR>          workflows
+               0 File(s)              0 bytes
+
+ Directory of D:\CallerIDApp\portaudio\.github\ISSUE_TEMPLATE
+
+09/04/2026  07:49 зг    <DIR>          .
+09/04/2026  07:49 зг    <DIR>          ..
+01/04/2021  03:35 зг               935 bug_report.md
+               1 File(s)            935 bytes
+
+ Directory of D:\CallerIDApp\portaudio\.github\workflows
+
+09/04/2026  07:49 зг    <DIR>          .
+09/04/2026  07:49 зг    <DIR>          ..
+01/04/2021  03:35 зг               862 c-cpp.yml
+01/04/2021  03:35 зг             4.805 MSBuild.yml
+               2 File(s)          5.667 bytes
+
+ Directory of D:\CallerIDApp\portaudio\bindings
+
+09/04/2026  07:49 зг    <DIR>          .
+09/04/2026  07:51 зг    <DIR>          ..
+09/04/2026  07:49 зг    <DIR>          cpp
+09/04/2026  07:49 зг    <DIR>          java
+               0 File(s)              0 bytes
+
+ Directory of D:\CallerIDApp\portaudio\bindings\cpp
+
+09/04/2026  07:49 зг    <DIR>          .
+09/04/2026  07:49 зг    <DIR>          ..
+01/04/2021  03:35 зг           352.687 aclocal.m4
+01/04/2021  03:35 зг                 0 AUTHORS
+09/04/2026  07:49 зг    <DIR>          bin
+09/04/2026  07:49 зг    <DIR>          build
+01/04/2021  03:35 зг             9.443 ChangeLog
+01/04/2021  03:35 зг           553.237 configure
+01/04/2021  03:35 зг             1.347 configure.ac
+01/04/2021  03:35 зг             1.545 COPYING
+09/04/2026  07:49 зг    <DIR>          doc
+09/04/2026  07:49 зг    <DIR>          example
+09/04/2026  07:49 зг    <DIR>          include
+01/04/2021  03:35 зг            15.752 INSTALL
+09/04/2026  07:49 зг    <DIR>          lib
+01/04/2021  03:35 зг               131 Makefile.am
+01/04/2021  03:35 зг            27.279 Makefile.in
+01/04/2021  03:35 зг                 0 NEWS
+01/04/2021  03:35 зг               241 portaudiocpp.pc.in
+01/04/2021  03:35 зг                 0 README
+01/04/2021  03:35 зг             2.682 SConscript
+01/04/2021  03:35 зг    <DIR>          source
+              13 File(s)        964.344 bytes
+
+ Directory of D:\CallerIDApp\portaudio\bindings\cpp\bin
+
+09/04/2026  07:49 зг    <DIR>          .
+09/04/2026  07:49 зг    <DIR>          ..
+01/04/2021  03:35 зг               250 Makefile.am
+01/04/2021  03:35 зг            21.420 Makefile.in
+               2 File(s)         21.670 bytes
+
+ Directory of D:\CallerIDApp\portaudio\bindings\cpp\build
+
+09/04/2026  07:49 зг    <DIR>          .
+09/04/2026  07:49 зг    <DIR>          ..
+09/04/2026  07:49 зг    <DIR>          gnu
+09/04/2026  07:49 зг    <DIR>          vc6
+01/04/2021  03:35 зг    <DIR>          vc7
+09/04/2026  07:49 зг    <DIR>          vc7_1
+               0 File(s)              0 bytes
+
+ Directory of D:\CallerIDApp\portaudio\bindings\cpp\build\gnu
+
+09/04/2026  07:49 зг    <DIR>          .
+09/04/2026  07:49 зг    <DIR>          ..
+01/04/2021  03:35 зг             2.025 aclocal.m4
+01/04/2021  03:35 зг            38.292 config.guess
+01/04/2021  03:35 зг            30.339 config.sub
+01/04/2021  03:35 зг           126.971 configure
+01/04/2021  03:35 зг             6.188 configure.ac
+01/04/2021  03:35 зг             5.598 install-sh
+01/04/2021  03:35 зг             2.924 Makefile.in
+01/04/2021  03:35 зг                 0 OUT_OF_DATE
+               8 File(s)        212.337 bytes
+
+ Directory of D:\CallerIDApp\portaudio\bindings\cpp\build\vc6
+
+09/04/2026  07:49 зг    <DIR>          .
+09/04/2026  07:49 зг    <DIR>          ..
+01/04/2021  03:35 зг             8.174 devs_example.dsp
+01/04/2021  03:35 зг               849 devs_example.dsw
+01/04/2021  03:35 зг             8.273 sine_example.dsp
+01/04/2021  03:35 зг               849 sine_example.dsw
+01/04/2021  03:35 зг             9.089 static_library.dsp
+01/04/2021  03:35 зг               553 static_library.dsw
+               6 File(s)         27.787 bytes
+
+ Directory of D:\CallerIDApp\portaudio\bindings\cpp\build\vc7
+
+09/04/2026  07:49 зг    <DIR>          .
+09/04/2026  07:49 зг    <DIR>          ..
+01/04/2021  03:35 зг                 0 OUT_OF_DATE
+               1 File(s)              0 bytes
+
+ Directory of D:\CallerIDApp\portaudio\bindings\cpp\build\vc7_1
+
+09/04/2026  07:49 зг    <DIR>          .
+09/04/2026  07:49 зг    <DIR>          ..
+01/04/2021  03:35 зг             1.509 devs_example.sln
+01/04/2021  03:35 зг             5.408 devs_example.vcproj
+01/04/2021  03:35 зг             1.509 sine_example.sln
+01/04/2021  03:35 зг             9.148 sine_example.vcproj
+01/04/2021  03:35 зг               917 static_library.sln
+01/04/2021  03:35 зг             6.097 static_library.vcproj
+               6 File(s)         24.588 bytes
+
+ Directory of D:\CallerIDApp\portaudio\bindings\cpp\doc
+
+09/04/2026  07:49 зг    <DIR>          .
+09/04/2026  07:49 зг    <DIR>          ..
+01/04/2021  03:35 зг             8.097 config.doxy
+01/04/2021  03:35 зг             7.943 config.doxy.linux
+01/04/2021  03:35 зг               129 Makefile.am
+01/04/2021  03:35 зг            11.876 Makefile.in
+01/04/2021  03:35 зг             1.331 README
+               5 File(s)         29.376 bytes
+
+ Directory of D:\CallerIDApp\portaudio\bindings\cpp\example
+
+09/04/2026  07:49 зг    <DIR>          .
+09/04/2026  07:49 зг    <DIR>          ..
+01/04/2021  03:35 зг             6.255 devs.cxx
+01/04/2021  03:35 зг             3.805 sine.cxx
+               2 File(s)         10.060 bytes
+
+ Directory of D:\CallerIDApp\portaudio\bindings\cpp\include
+
+09/04/2026  07:49 зг    <DIR>          .
+09/04/2026  07:49 зг    <DIR>          ..
+01/04/2021  03:35 зг               866 Makefile.am
+01/04/2021  03:35 зг            17.036 Makefile.in
+09/04/2026  07:49 зг    <DIR>          portaudiocpp
+               2 File(s)         17.902 bytes
+
+ Directory of D:\CallerIDApp\portaudio\bindings\cpp\include\portaudiocpp
+
+09/04/2026  07:49 зг    <DIR>          .
+09/04/2026  07:49 зг    <DIR>          ..
+01/04/2021  03:35 зг               922 AsioDeviceAdapter.hxx
+01/04/2021  03:35 зг             1.583 AutoSystem.hxx
+01/04/2021  03:35 зг             1.120 BlockingStream.hxx
+01/04/2021  03:35 зг             1.457 CallbackInterface.hxx
+01/04/2021  03:35 зг               953 CallbackStream.hxx
+01/04/2021  03:35 зг             1.553 CFunCallbackStream.hxx
+01/04/2021  03:35 зг             2.515 CppFunCallbackStream.hxx
+01/04/2021  03:35 зг             2.708 Device.hxx
+01/04/2021  03:35 зг             2.289 DirectionSpecificStreamParameters.hxx
+01/04/2021  03:35 зг             3.092 Exception.hxx
+01/04/2021  03:35 зг             1.833 HostApi.hxx
+01/04/2021  03:35 зг             1.378 InterfaceCallbackStream.hxx
+01/04/2021  03:35 зг             3.315 MemFunCallbackStream.hxx
+01/04/2021  03:35 зг             5.229 PortAudioCpp.hxx
+01/04/2021  03:35 зг               796 SampleDataFormat.hxx
+01/04/2021  03:35 зг             2.103 Stream.hxx
+01/04/2021  03:35 зг             2.528 StreamParameters.hxx
+01/04/2021  03:35 зг             2.596 System.hxx
+01/04/2021  03:35 зг             1.611 SystemDeviceIterator.hxx
+01/04/2021  03:35 зг             1.493 SystemHostApiIterator.hxx
+              20 File(s)         41.074 bytes
+
+ Directory of D:\CallerIDApp\portaudio\bindings\cpp\lib
+
+09/04/2026  07:49 зг    <DIR>          .
+09/04/2026  07:49 зг    <DIR>          ..
+01/04/2021  03:35 зг               932 Makefile.am
+01/04/2021  03:35 зг            40.718 Makefile.in
+               2 File(s)         41.650 bytes
+
+ Directory of D:\CallerIDApp\portaudio\bindings\cpp\source
+
+09/04/2026  07:49 зг    <DIR>          .
+09/04/2026  07:49 зг    <DIR>          ..
+09/04/2026  07:49 зг    <DIR>          portaudiocpp
+               0 File(s)              0 bytes
+
+ Directory of D:\CallerIDApp\portaudio\bindings\cpp\source\portaudiocpp
+
+09/04/2026  07:49 зг    <DIR>          .
+09/04/2026  07:49 зг    <DIR>          ..
+01/04/2021  03:35 зг             1.747 AsioDeviceAdapter.cxx
+01/04/2021  03:35 зг             2.046 BlockingStream.cxx
+01/04/2021  03:35 зг               719 CallbackInterface.cxx
+01/04/2021  03:35 зг               350 CallbackStream.cxx
+01/04/2021  03:35 зг               995 CFunCallbackStream.cxx
+01/04/2021  03:35 зг             2.442 CppFunCallbackStream.cxx
+01/04/2021  03:35 зг             3.423 Device.cxx
+01/04/2021  03:35 зг             5.136 DirectionSpecificStreamParameters.cxx
+01/04/2021  03:35 зг             2.968 Exception.cxx
+01/04/2021  03:35 зг             2.687 HostApi.cxx
+01/04/2021  03:35 зг             1.196 InterfaceCallbackStream.cxx
+01/04/2021  03:35 зг                79 MemFunCallbackStream.cxx
+01/04/2021  03:35 зг             4.742 Stream.cxx
+01/04/2021  03:35 зг             4.843 StreamParameters.cxx
+01/04/2021  03:35 зг             5.928 System.cxx
+01/04/2021  03:35 зг             1.301 SystemDeviceIterator.cxx
+01/04/2021  03:35 зг             1.319 SystemHostApiIterator.cxx
+              17 File(s)         41.921 bytes
+
+ Directory of D:\CallerIDApp\portaudio\bindings\java
+
+09/04/2026  07:49 зг    <DIR>          .
+09/04/2026  07:49 зг    <DIR>          ..
+09/04/2026  07:49 зг    <DIR>          c
+09/04/2026  07:49 зг    <DIR>          jportaudio
+01/04/2021  03:35 зг             2.186 jportaudio.dox
+09/04/2026  07:49 зг    <DIR>          scripts
+               1 File(s)          2.186 bytes
+
+ Directory of D:\CallerIDApp\portaudio\bindings\java\c
+
+09/04/2026  07:49 зг    <DIR>          .
+09/04/2026  07:49 зг    <DIR>          ..
+01/04/2021  03:35 зг    <DIR>          build
+09/04/2026  07:49 зг    <DIR>          src
+               0 File(s)              0 bytes
+
+ Directory of D:\CallerIDApp\portaudio\bindings\java\c\build
+
+09/04/2026  07:49 зг    <DIR>          .
+09/04/2026  07:49 зг    <DIR>          ..
+01/04/2021  03:35 зг    <DIR>          vs2010
+               0 File(s)              0 bytes
+
+ Directory of D:\CallerIDApp\portaudio\bindings\java\c\build\vs2010
+
+09/04/2026  07:49 зг    <DIR>          .
+09/04/2026  07:49 зг    <DIR>          ..
+09/04/2026  07:49 зг    <DIR>          PortAudioJNI
+               0 File(s)              0 bytes
+
+ Directory of D:\CallerIDApp\portaudio\bindings\java\c\build\vs2010\PortAudioJNI
+
+09/04/2026  07:49 зг    <DIR>          .
+09/04/2026  07:49 зг    <DIR>          ..
+01/04/2021  03:35 зг             1.244 PortAudioJNI.sln
+01/04/2021  03:35 зг             4.206 PortAudioJNI.vcproj
+01/04/2021  03:35 зг             9.791 PortAudioJNI.vcxproj
+               3 File(s)         15.241 bytes
+
+ Directory of D:\CallerIDApp\portaudio\bindings\java\c\src
+
+09/04/2026  07:49 зг    <DIR>          .
+09/04/2026  07:49 зг    <DIR>          ..
+01/04/2021  03:35 зг             9.843 com_portaudio_BlockingStream.c
+01/04/2021  03:35 зг             3.063 com_portaudio_BlockingStream.h
+01/04/2021  03:35 зг             8.979 com_portaudio_PortAudio.c
+01/04/2021  03:35 зг             5.872 com_portaudio_PortAudio.h
+01/04/2021  03:35 зг             6.342 jpa_tools.c
+01/04/2021  03:35 зг             2.789 jpa_tools.h
+               6 File(s)         36.888 bytes
+
+ Directory of D:\CallerIDApp\portaudio\bindings\java\jportaudio
+
+09/04/2026  07:49 зг    <DIR>          .
+09/04/2026  07:49 зг    <DIR>          ..
+01/04/2021  03:35 зг               347 .classpath
+01/04/2021  03:35 зг               369 .project
+01/04/2021  03:35 зг    <DIR>          jtests
+01/04/2021  03:35 зг    <DIR>          src
+               2 File(s)            716 bytes
+
+ Directory of D:\CallerIDApp\portaudio\bindings\java\jportaudio\jtests
+
+09/04/2026  07:49 зг    <DIR>          .
+09/04/2026  07:49 зг    <DIR>          ..
+01/04/2021  03:35 зг    <DIR>          com
+               0 File(s)              0 bytes
+
+ Directory of D:\CallerIDApp\portaudio\bindings\java\jportaudio\jtests\com
+
+09/04/2026  07:49 зг    <DIR>          .
+09/04/2026  07:49 зг    <DIR>          ..
+09/04/2026  07:49 зг    <DIR>          portaudio
+               0 File(s)              0 bytes
+
+ Directory of D:\CallerIDApp\portaudio\bindings\java\jportaudio\jtests\com\portaudio
+
+09/04/2026  07:49 зг    <DIR>          .
+09/04/2026  07:49 зг    <DIR>          ..
+01/04/2021  03:35 зг             2.432 PlaySine.java
+01/04/2021  03:35 зг            17.767 TestBasic.java
+               2 File(s)         20.199 bytes
+
+ Directory of D:\CallerIDApp\portaudio\bindings\java\jportaudio\src
+
+09/04/2026  07:49 зг    <DIR>          .
+09/04/2026  07:49 зг    <DIR>          ..
+01/04/2021  03:35 зг    <DIR>          com
+               0 File(s)              0 bytes
+
+ Directory of D:\CallerIDApp\portaudio\bindings\java\jportaudio\src\com
+
+09/04/2026  07:49 зг    <DIR>          .
+09/04/2026  07:49 зг    <DIR>          ..
+09/04/2026  07:49 зг    <DIR>          portaudio
+               0 File(s)              0 bytes
+
+ Directory of D:\CallerIDApp\portaudio\bindings\java\jportaudio\src\com\portaudio
+
+09/04/2026  07:49 зг    <DIR>          .
+09/04/2026  07:49 зг    <DIR>          ..
+01/04/2021  03:35 зг             5.769 BlockingStream.java
+01/04/2021  03:35 зг             2.252 DeviceInfo.java
+01/04/2021  03:35 зг             2.087 HostApiInfo.java
+01/04/2021  03:35 зг             8.867 PortAudio.java
+01/04/2021  03:35 зг             2.029 StreamInfo.java
+01/04/2021  03:35 зг             2.073 StreamParameters.java
+               6 File(s)         23.077 bytes
+
+ Directory of D:\CallerIDApp\portaudio\bindings\java\scripts
+
+09/04/2026  07:49 зг    <DIR>          .
+09/04/2026  07:49 зг    <DIR>          ..
+01/04/2021  03:35 зг               189 make_header.bat
+               1 File(s)            189 bytes
+
+ Directory of D:\CallerIDApp\portaudio\build
+
+09/04/2026  07:49 зг    <DIR>          .
+09/04/2026  07:51 зг    <DIR>          ..
+09/04/2026  07:49 зг    <DIR>          msvc
+09/04/2026  07:49 зг    <DIR>          scons
+               0 File(s)              0 bytes
+
+ Directory of D:\CallerIDApp\portaudio\build\msvc
+
+09/04/2026  07:49 зг    <DIR>          .
+09/04/2026  07:49 зг    <DIR>          ..
+01/04/2021  03:35 зг             2.277 portaudio.def
+01/04/2021  03:35 зг             8.771 portaudio.dsp
+01/04/2021  03:35 зг               543 portaudio.dsw
+01/04/2021  03:35 зг             1.770 portaudio.sln
+01/04/2021  03:35 зг            52.523 portaudio.vcproj
+01/04/2021  03:35 зг             4.707 readme.txt
+               6 File(s)         70.591 bytes
+
+ Directory of D:\CallerIDApp\portaudio\build\scons
+
+09/04/2026  07:49 зг    <DIR>          .
+09/04/2026  07:49 зг    <DIR>          ..
+01/04/2021  03:35 зг             1.226 SConscript_common
+01/04/2021  03:35 зг             4.100 SConscript_opts
+               2 File(s)          5.326 bytes
+
+ Directory of D:\CallerIDApp\portaudio\cmake_support
+
+09/04/2026  07:49 зг    <DIR>          .
+09/04/2026  07:51 зг    <DIR>          ..
+01/04/2021  03:35 зг             1.035 cmake_uninstall.cmake.in
+01/04/2021  03:35 зг               993 FindASIOSDK.cmake
+01/04/2021  03:35 зг             1.253 FindJack.cmake
+01/04/2021  03:35 зг               964 options_cmake.h.in
+01/04/2021  03:35 зг               293 portaudio-2.0.pc.in
+01/04/2021  03:35 зг                60 portaudioConfig.cmake.in
+01/04/2021  03:35 зг             2.879 template_portaudio.def
+               7 File(s)          7.477 bytes
+
+ Directory of D:\CallerIDApp\portaudio\doc
+
+09/04/2026  07:49 зг    <DIR>          .
+09/04/2026  07:51 зг    <DIR>          ..
+09/04/2026  07:49 зг    <DIR>          src
+01/04/2021  03:35 зг    <DIR>          utils
+               0 File(s)              0 bytes
+
+ Directory of D:\CallerIDApp\portaudio\doc\src
+
+09/04/2026  07:49 зг    <DIR>          .
+09/04/2026  07:49 зг    <DIR>          ..
+01/04/2021  03:35 зг            18.259 api_overview.dox
+01/04/2021  03:35 зг    <DIR>          images
+01/04/2021  03:35 зг             1.594 license.dox
+01/04/2021  03:35 зг             3.111 mainpage.dox
+01/04/2021  03:35 зг               932 srcguide.dox
+09/04/2026  07:49 зг    <DIR>          tutorial
+               4 File(s)         23.896 bytes
+
+ Directory of D:\CallerIDApp\portaudio\doc\src\images
+
+09/04/2026  07:49 зг    <DIR>          .
+09/04/2026  07:49 зг    <DIR>          ..
+01/04/2021  03:35 зг            20.386 portaudio-external-architecture-diagram.png
+               1 File(s)         20.386 bytes
+
+ Directory of D:\CallerIDApp\portaudio\doc\src\tutorial
+
+09/04/2026  07:49 зг    <DIR>          .
+09/04/2026  07:49 зг    <DIR>          ..
+01/04/2021  03:35 зг             3.428 blocking_read_write.dox
+01/04/2021  03:35 зг             3.410 compile_cmake.dox
+01/04/2021  03:35 зг             4.061 compile_linux.dox
+01/04/2021  03:35 зг             6.774 compile_mac_coreaudio.dox
+01/04/2021  03:35 зг             7.128 compile_windows.dox
+01/04/2021  03:35 зг             4.963 compile_windows_asio_msvc.dox
+01/04/2021  03:35 зг             1.905 compile_windows_mingw.dox
+01/04/2021  03:35 зг               721 exploring.dox
+01/04/2021  03:35 зг               927 initializing_portaudio.dox
+01/04/2021  03:35 зг             2.760 open_default_stream.dox
+01/04/2021  03:35 зг             4.501 querying_devices.dox
+01/04/2021  03:35 зг             2.590 start_stop_abort.dox
+01/04/2021  03:35 зг               545 terminating_portaudio.dox
+01/04/2021  03:35 зг             3.292 tutorial_start.dox
+01/04/2021  03:35 зг             2.452 utility_functions.dox
+01/04/2021  03:35 зг             4.285 writing_a_callback.dox
+              16 File(s)         53.742 bytes
+
+ Directory of D:\CallerIDApp\portaudio\doc\utils
+
+09/04/2026  07:49 зг    <DIR>          .
+09/04/2026  07:49 зг    <DIR>          ..
+01/04/2021  03:35 зг             2.789 checkfiledocs.py
+               1 File(s)          2.789 bytes
+
+ Directory of D:\CallerIDApp\portaudio\examples
+
+09/04/2026  07:49 зг    <DIR>          .
+09/04/2026  07:51 зг    <DIR>          ..
+01/04/2021  03:35 зг             1.369 CMakeLists.txt
+01/04/2021  03:35 зг             5.910 paex_mono_asio_channel_select.c
+01/04/2021  03:35 зг            18.466 paex_ocean_shore.c
+01/04/2021  03:35 зг             9.914 paex_pink.c
+01/04/2021  03:35 зг             7.367 paex_read_write_wire.c
+01/04/2021  03:35 зг            11.737 paex_record.c
+01/04/2021  03:35 зг            15.799 paex_record_file.c
+01/04/2021  03:35 зг             4.966 paex_saw.c
+01/04/2021  03:35 зг             5.996 paex_sine.c
+01/04/2021  03:35 зг             7.937 paex_sine_c++.cpp
+01/04/2021  03:35 зг             7.228 paex_wmme_ac3.c
+01/04/2021  03:35 зг             7.159 paex_wmme_surround.c
+01/04/2021  03:35 зг             5.790 paex_write_sine.c
+01/04/2021  03:35 зг             5.720 paex_write_sine_nonint.c
+01/04/2021  03:35 зг             9.353 pa_devs.c
+01/04/2021  03:35 зг             6.407 pa_fuzz.c
+              16 File(s)        131.118 bytes
+
+ Directory of D:\CallerIDApp\portaudio\include
+
+09/04/2026  07:49 зг    <DIR>          .
+09/04/2026  07:51 зг    <DIR>          ..
+01/04/2021  03:35 зг             5.697 pa_asio.h
+01/04/2021  03:35 зг             2.802 pa_jack.h
+01/04/2021  03:35 зг             3.811 pa_linux_alsa.h
+01/04/2021  03:35 зг             7.538 pa_mac_core.h
+01/04/2021  03:35 зг             3.382 pa_win_ds.h
+01/04/2021  03:35 зг            27.960 pa_win_wasapi.h
+01/04/2021  03:35 зг             9.774 pa_win_waveformat.h
+01/04/2021  03:35 зг             4.853 pa_win_wdmks.h
+01/04/2021  03:35 зг             6.802 pa_win_wmme.h
+01/04/2021  03:35 зг            47.766 portaudio.h
+              10 File(s)        120.385 bytes
+
+ Directory of D:\CallerIDApp\portaudio\pablio
+
+09/04/2026  07:49 зг    <DIR>          .
+09/04/2026  07:51 зг    <DIR>          ..
+01/04/2021  03:35 зг            10.835 pablio.c
+01/04/2021  03:35 зг             1.080 pablio.def
+01/04/2021  03:35 зг             4.022 pablio.h
+01/04/2021  03:35 зг             2.035 README.txt
+01/04/2021  03:35 зг             3.807 test_rw.c
+01/04/2021  03:35 зг             4.569 test_rw_echo.c
+01/04/2021  03:35 зг             4.085 test_w_saw.c
+01/04/2021  03:35 зг             3.956 test_w_saw8.c
+               8 File(s)         34.389 bytes
+
+ Directory of D:\CallerIDApp\portaudio\qa
+
+09/04/2026  07:49 зг    <DIR>          .
+09/04/2026  07:51 зг    <DIR>          ..
+09/04/2026  07:49 зг    <DIR>          loopback
+01/04/2021  03:35 зг            16.306 paqa_devs.c
+01/04/2021  03:35 зг            18.777 paqa_errs.c
+01/04/2021  03:35 зг            18.142 paqa_latency.c
+               3 File(s)         53.225 bytes
+
+ Directory of D:\CallerIDApp\portaudio\qa\loopback
+
+09/04/2026  07:49 зг    <DIR>          .
+09/04/2026  07:49 зг    <DIR>          ..
+01/04/2021  03:35 зг             3.698 README.txt
+09/04/2026  07:49 зг    <DIR>          src
+               1 File(s)          3.698 bytes
+
+ Directory of D:\CallerIDApp\portaudio\qa\loopback\src
+
+09/04/2026  07:49 зг    <DIR>          .
+09/04/2026  07:49 зг    <DIR>          ..
+01/04/2021  03:35 зг            24.530 audio_analyzer.c
+01/04/2021  03:35 зг             6.712 audio_analyzer.h
+01/04/2021  03:35 зг             3.638 biquad_filter.c
+01/04/2021  03:35 зг               899 biquad_filter.h
+01/04/2021  03:35 зг            56.328 paqa.c
+01/04/2021  03:35 зг             5.226 paqa_tools.c
+01/04/2021  03:35 зг             2.052 paqa_tools.h
+01/04/2021  03:35 зг             3.059 qa_tools.h
+01/04/2021  03:35 зг            24.504 test_audio_analyzer.c
+01/04/2021  03:35 зг             1.892 test_audio_analyzer.h
+01/04/2021  03:35 зг             7.504 write_wav.c
+01/04/2021  03:35 зг             3.806 write_wav.h
+              12 File(s)        140.150 bytes
+
+ Directory of D:\CallerIDApp\portaudio\src
+
+09/04/2026  07:49 зг    <DIR>          .
+09/04/2026  07:51 зг    <DIR>          ..
+09/04/2026  07:49 зг    <DIR>          common
+09/04/2026  07:49 зг    <DIR>          hostapi
+09/04/2026  07:49 зг    <DIR>          os
+01/04/2021  03:35 зг             9.449 SConscript
+               1 File(s)          9.449 bytes
+
+ Directory of D:\CallerIDApp\portaudio\src\common
+
+09/04/2026  07:49 зг    <DIR>          .
+09/04/2026  07:49 зг    <DIR>          ..
+01/04/2021  03:35 зг             6.839 pa_allocation.c
+01/04/2021  03:35 зг             3.809 pa_allocation.h
+01/04/2021  03:35 зг            68.889 pa_converters.c
+01/04/2021  03:35 зг            10.160 pa_converters.h
+01/04/2021  03:35 зг             3.818 pa_cpuload.c
+01/04/2021  03:35 зг             2.664 pa_cpuload.h
+01/04/2021  03:35 зг             3.971 pa_debugprint.c
+01/04/2021  03:35 зг             4.905 pa_debugprint.h
+01/04/2021  03:35 зг             7.045 pa_dither.c
+01/04/2021  03:35 зг             3.530 pa_dither.h
+01/04/2021  03:35 зг             5.479 pa_endianness.h
+01/04/2021  03:35 зг            56.522 pa_front.c
+01/04/2021  03:35 зг                65 pa_gitrevision.h
+01/04/2021  03:35 зг            13.229 pa_hostapi.h
+01/04/2021  03:35 зг             6.007 pa_memorybarrier.h
+01/04/2021  03:35 зг            67.764 pa_process.c
+01/04/2021  03:35 зг            31.994 pa_process.h
+01/04/2021  03:35 зг             9.393 pa_ringbuffer.c
+01/04/2021  03:35 зг             8.839 pa_ringbuffer.h
+01/04/2021  03:35 зг             5.311 pa_stream.c
+01/04/2021  03:35 зг             7.232 pa_stream.h
+01/04/2021  03:35 зг             7.230 pa_trace.c
+01/04/2021  03:35 зг             4.104 pa_trace.h
+01/04/2021  03:35 зг             3.796 pa_types.h
+01/04/2021  03:35 зг             5.465 pa_util.h
+              25 File(s)        348.060 bytes
+
+ Directory of D:\CallerIDApp\portaudio\src\hostapi
+
+09/04/2026  07:49 зг    <DIR>          .
+09/04/2026  07:49 зг    <DIR>          ..
+01/04/2021  03:35 зг    <DIR>          alsa
+01/04/2021  03:35 зг    <DIR>          asihpi
+09/04/2026  07:49 зг    <DIR>          asio
+09/04/2026  07:49 зг    <DIR>          coreaudio
+09/04/2026  07:49 зг    <DIR>          dsound
+01/04/2021  03:35 зг    <DIR>          jack
+09/04/2026  07:49 зг    <DIR>          oss
+09/04/2026  07:49 зг    <DIR>          skeleton
+09/04/2026  07:49 зг    <DIR>          wasapi
+09/04/2026  07:49 зг    <DIR>          wdmks
+01/04/2021  03:35 зг    <DIR>          wmme
+               0 File(s)              0 bytes
+
+ Directory of D:\CallerIDApp\portaudio\src\hostapi\alsa
+
+09/04/2026  07:49 зг    <DIR>          .
+09/04/2026  07:49 зг    <DIR>          ..
+01/04/2021  03:35 зг           174.153 pa_linux_alsa.c
+               1 File(s)        174.153 bytes
+
+ Directory of D:\CallerIDApp\portaudio\src\hostapi\asihpi
+
+09/04/2026  07:49 зг    <DIR>          .
+09/04/2026  07:49 зг    <DIR>          ..
+01/04/2021  03:35 зг           117.768 pa_linux_asihpi.c
+               1 File(s)        117.768 bytes
+
+ Directory of D:\CallerIDApp\portaudio\src\hostapi\asio
+
+09/04/2026  07:49 зг    <DIR>          .
+09/04/2026  07:49 зг    <DIR>          ..
+01/04/2021  03:35 зг             4.807 ASIO-README.txt
+01/04/2021  03:35 зг            50.527 Callback_adaptation_.pdf
+01/04/2021  03:35 зг            23.987 iasiothiscallresolver.cpp
+01/04/2021  03:35 зг             9.384 iasiothiscallresolver.h
+01/04/2021  03:35 зг           162.683 pa_asio.cpp
+01/04/2021  03:35 зг            50.778 Pa_ASIO.pdf
+               6 File(s)        302.166 bytes
+
+ Directory of D:\CallerIDApp\portaudio\src\hostapi\coreaudio
+
+09/04/2026  07:49 зг    <DIR>          .
+09/04/2026  07:49 зг    <DIR>          ..
+01/04/2021  03:35 зг             8.941 notes.txt
+01/04/2021  03:35 зг           123.658 pa_mac_core.c
+01/04/2021  03:35 зг            21.756 pa_mac_core_blocking.c
+01/04/2021  03:35 зг             4.299 pa_mac_core_blocking.h
+01/04/2021  03:35 зг             7.169 pa_mac_core_internal.h
+01/04/2021  03:35 зг            29.637 pa_mac_core_utilities.c
+01/04/2021  03:35 зг             9.542 pa_mac_core_utilities.h
+               7 File(s)        205.002 bytes
+
+ Directory of D:\CallerIDApp\portaudio\src\hostapi\dsound
+
+09/04/2026  07:49 зг    <DIR>          .
+09/04/2026  07:49 зг    <DIR>          ..
+01/04/2021  03:35 зг           124.886 pa_win_ds.c
+01/04/2021  03:35 зг             9.998 pa_win_ds_dynlink.c
+01/04/2021  03:35 зг             3.694 pa_win_ds_dynlink.h
+               3 File(s)        138.578 bytes
+
+ Directory of D:\CallerIDApp\portaudio\src\hostapi\jack
+
+09/04/2026  07:49 зг    <DIR>          .
+09/04/2026  07:49 зг    <DIR>          ..
+01/04/2021  03:35 зг            65.670 pa_jack.c
+               1 File(s)         65.670 bytes
+
+ Directory of D:\CallerIDApp\portaudio\src\hostapi\oss
+
+09/04/2026  07:49 зг    <DIR>          .
+09/04/2026  07:49 зг    <DIR>          ..
+01/04/2021  03:35 зг             3.111 low_latency_tip.txt
+01/04/2021  03:35 зг            71.788 pa_unix_oss.c
+01/04/2021  03:35 зг             2.292 recplay.c
+               3 File(s)         77.191 bytes
+
+ Directory of D:\CallerIDApp\portaudio\src\hostapi\skeleton
+
+09/04/2026  07:49 зг    <DIR>          .
+09/04/2026  07:49 зг    <DIR>          ..
+01/04/2021  03:35 зг            28.103 pa_hostapi_skeleton.c
+01/04/2021  03:35 зг               190 README.txt
+               2 File(s)         28.293 bytes
+
+ Directory of D:\CallerIDApp\portaudio\src\hostapi\wasapi
+
+09/04/2026  07:49 зг    <DIR>          .
+09/04/2026  07:49 зг    <DIR>          ..
+09/04/2026  07:49 зг    <DIR>          mingw-include
+01/04/2021  03:35 зг           240.857 pa_win_wasapi.c
+01/04/2021  03:35 зг             1.007 readme.txt
+               2 File(s)        241.864 bytes
+
+ Directory of D:\CallerIDApp\portaudio\src\hostapi\wasapi\mingw-include
+
+09/04/2026  07:49 зг    <DIR>          .
+09/04/2026  07:49 зг    <DIR>          ..
+01/04/2021  03:35 зг            34.842 audioclient.h
+01/04/2021  03:35 зг             1.606 AudioSessionTypes.h
+01/04/2021  03:35 зг            95.009 devicetopology.h
+01/04/2021  03:35 зг            20.749 endpointvolume.h
+01/04/2021  03:35 зг            21.888 functiondiscoverykeys.h
+01/04/2021  03:35 зг               479 functiondiscoverykeys_devpkey.h
+01/04/2021  03:35 зг           118.098 ks.h
+01/04/2021  03:35 зг               830 ksguid.h
+01/04/2021  03:35 зг           172.678 ksmedia.h
+01/04/2021  03:35 зг            16.421 ksproxy.h
+01/04/2021  03:35 зг             5.774 ksuuids.h
+01/04/2021  03:35 зг            27.566 mmdeviceapi.h
+01/04/2021  03:35 зг               440 PropIdl.h
+01/04/2021  03:35 зг               411 propkey.h
+01/04/2021  03:35 зг               837 propkeydef.h
+01/04/2021  03:35 зг           116.683 propsys.h
+01/04/2021  03:35 зг             3.796 rpcsal.h
+01/04/2021  03:35 зг             8.050 sal.h
+01/04/2021  03:35 зг             6.592 sdkddkver.h
+01/04/2021  03:35 зг             8.889 ShTypes.h
+01/04/2021  03:35 зг            78.331 structuredquery.h
+01/04/2021  03:35 зг               698 winapifamily.h
+              22 File(s)        740.667 bytes
+
+ Directory of D:\CallerIDApp\portaudio\src\hostapi\wdmks
+
+09/04/2026  07:49 зг    <DIR>          .
+09/04/2026  07:49 зг    <DIR>          ..
+01/04/2021  03:35 зг           239.759 pa_win_wdmks.c
+01/04/2021  03:35 зг             4.227 readme.txt
+               2 File(s)        243.986 bytes
+
+ Directory of D:\CallerIDApp\portaudio\src\hostapi\wmme
+
+09/04/2026  07:49 зг    <DIR>          .
+09/04/2026  07:49 зг    <DIR>          ..
+01/04/2021  03:35 зг           156.082 pa_win_wmme.c
+               1 File(s)        156.082 bytes
+
+ Directory of D:\CallerIDApp\portaudio\src\os
+
+09/04/2026  07:49 зг    <DIR>          .
+09/04/2026  07:49 зг    <DIR>          ..
+09/04/2026  07:49 зг    <DIR>          unix
+09/04/2026  07:49 зг    <DIR>          win
+               0 File(s)              0 bytes
+
+ Directory of D:\CallerIDApp\portaudio\src\os\unix
+
+09/04/2026  07:49 зг    <DIR>          .
+09/04/2026  07:49 зг    <DIR>          ..
+01/04/2021  03:35 зг             3.294 pa_unix_hostapis.c
+01/04/2021  03:35 зг            20.604 pa_unix_util.c
+01/04/2021  03:35 зг             7.877 pa_unix_util.h
+               3 File(s)         31.775 bytes
+
+ Directory of D:\CallerIDApp\portaudio\src\os\win
+
+09/04/2026  07:49 зг    <DIR>          .
+09/04/2026  07:49 зг    <DIR>          ..
+01/04/2021  03:35 зг             5.295 pa_win_coinitialize.c
+01/04/2021  03:35 зг             3.482 pa_win_coinitialize.h
+01/04/2021  03:35 зг             3.205 pa_win_hostapis.c
+01/04/2021  03:35 зг             4.290 pa_win_util.c
+01/04/2021  03:35 зг             6.584 pa_win_waveformat.c
+01/04/2021  03:35 зг            11.495 pa_win_wdmks_utils.c
+01/04/2021  03:35 зг             2.436 pa_win_wdmks_utils.h
+01/04/2021  03:35 зг            39.866 pa_x86_plain_converters.c
+01/04/2021  03:35 зг             2.154 pa_x86_plain_converters.h
+               9 File(s)         78.807 bytes
+
+ Directory of D:\CallerIDApp\portaudio\test
+
+09/04/2026  07:49 зг    <DIR>          .
+09/04/2026  07:51 зг    <DIR>          ..
+01/04/2021  03:35 зг               311 CMakeLists.txt
+01/04/2021  03:35 зг             7.087 patest1.c
+01/04/2021  03:35 зг             7.294 patest_buffer.c
+01/04/2021  03:35 зг             7.672 patest_callbackstop.c
+01/04/2021  03:35 зг             6.733 patest_clip.c
+01/04/2021  03:35 зг            14.871 patest_converters.c
+01/04/2021  03:35 зг             6.972 patest_dither.c
+01/04/2021  03:35 зг            18.216 patest_dsound_find_best_latency_params.c
+01/04/2021  03:35 зг             6.197 patest_dsound_low_level_latency_params.c
+01/04/2021  03:35 зг             7.066 patest_dsound_surround.c
+01/04/2021  03:35 зг             5.730 patest_hang.c
+01/04/2021  03:35 зг             8.365 patest_in_overflow.c
+01/04/2021  03:35 зг            10.887 patest_jack_wasapi.c
+01/04/2021  03:35 зг             6.820 patest_latency.c
+01/04/2021  03:35 зг             6.641 patest_leftright.c
+01/04/2021  03:35 зг             5.508 patest_longsine.c
+01/04/2021  03:35 зг             7.346 patest_many.c
+01/04/2021  03:35 зг             7.573 patest_maxsines.c
+01/04/2021  03:35 зг             5.340 patest_mono.c
+01/04/2021  03:35 зг             7.576 patest_multi_sine.c
+01/04/2021  03:35 зг             8.306 patest_out_underflow.c
+01/04/2021  03:35 зг             7.618 patest_prime.c
+01/04/2021  03:35 зг             8.113 patest_read_record.c
+01/04/2021  03:35 зг             3.318 patest_ringmix.c
+01/04/2021  03:35 зг             7.246 patest_sine8.c
+01/04/2021  03:35 зг             6.520 patest_sine_channelmaps.c
+01/04/2021  03:35 зг             7.149 patest_sine_formats.c
+01/04/2021  03:35 зг             6.384 patest_sine_srate.c
+01/04/2021  03:35 зг             7.155 patest_sine_time.c
+01/04/2021  03:35 зг             5.892 patest_start_stop.c
+01/04/2021  03:35 зг            10.812 patest_stop.c
+01/04/2021  03:35 зг            15.698 patest_stop_playout.c
+01/04/2021  03:35 зг            10.155 patest_suggested_vs_streaminfo_latency.c
+01/04/2021  03:35 зг             5.330 patest_suggested_vs_streaminfo_latency.py
+01/04/2021  03:35 зг             9.869 patest_sync.c
+01/04/2021  03:35 зг             6.284 patest_timing.c
+01/04/2021  03:35 зг             6.681 patest_toomanysines.c
+01/04/2021  03:35 зг             6.239 patest_two_rates.c
+01/04/2021  03:35 зг             5.979 patest_underflow.c
+01/04/2021  03:35 зг             8.131 patest_unplug.c
+01/04/2021  03:35 зг            11.807 patest_wire.c
+01/04/2021  03:35 зг            18.692 patest_wmme_find_best_latency_params.c
+01/04/2021  03:35 зг             6.475 patest_wmme_low_level_latency_params.c
+01/04/2021  03:35 зг             5.867 patest_write_stop.c
+01/04/2021  03:35 зг             6.042 patest_write_stop_hang_illegal.c
+01/04/2021  03:35 зг             7.240 pa_minlat.c
+01/04/2021  03:35 зг             1.524 README.txt
+              47 File(s)        364.731 bytes
+
+     Total Files Listed:
+             356 File(s)      6.912.425 bytes
+             200 Dir(s)  1.143.496.556.544 bytes free

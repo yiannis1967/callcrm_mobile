@@ -1,0 +1,89 @@
+﻿<Lexicon>
+  <!-- Today (“σήμερα”) -->
+  <TodayTokens>
+    <Token>σημερα</Token>
+    <Token>today</Token>
+    <Token>τσημερα</Token>
+    <!-- STT error cases -->
+    <Token>σιμερα</Token>
+  </TodayTokens>
+  <!-- Tomorrow (“αύριο”) -->
+  <TomorrowTokens>
+    <Token>αυριο</Token>
+    <Token>avrion</Token>
+    <!-- phonetic STT variant -->
+    <Token>aurio</Token>
+  </TomorrowTokens>
+  <!-- Relative-day expressions (“μεθαύριο”, “σε 2 μέρες”, etc.) -->
+  <RelativeTokens>
+    <Token>μεθαυριο</Token>
+    <Token>μεθαβριο</Token>
+    <!-- STT occasional b/v confusion -->
+    <Token>διακαιμενο</Token>
+    <!-- example of weird STT noise -->
+    <Token>σε</Token>
+    <!-- used with “σε 2 μερες” -->
+    <Token>μερες</Token>
+    <Token>μερα</Token>
+    <Token>βδομαδα</Token>
+    <Token>εβδομαδα</Token>
+    <Token>εββομαδα</Token>
+    <Token>επομενη</Token>
+    <Token>επομενω</Token>
+  </RelativeTokens>
+  <!-- Weekdays (ISO: Monday=1, Sunday=7) -->
+  <Weekdays>
+    <Weekday index="1">
+      <Token>δευτερα</Token>
+      <Token>δευτερας</Token>
+      <Token>δευτερασ</Token>
+      <Token>monday</Token>
+    </Weekday>
+    <Weekday index="2">
+      <Token>τριτη</Token>
+      <Token>τριτης</Token>
+      <Token>τριτησ</Token>
+      <Token>tuesday</Token>
+    </Weekday>
+    <Weekday index="3">
+      <Token>τεταρτη</Token>
+      <Token>τεταρτης</Token>
+      <Token>τεταρτησ</Token>
+      <Token>wednesday</Token>
+    </Weekday>
+    <Weekday index="4">
+      <Token>πεμπτη</Token>
+      <Token>πεμπτης</Token>
+      <Token>πεμπτησ</Token>
+      <Token>thursday</Token>
+    </Weekday>
+    <Weekday index="5">
+      <Token>παρασκευη</Token>
+      <Token>παρασκευης</Token>
+      <Token>παρασκευησ</Token>
+      <Token>friday</Token>
+    </Weekday>
+    <Weekday index="6">
+      <Token>σαββατο</Token>
+      <Token>σαββατου</Token>
+      <Token>σαββατοσ</Token>
+      <Token>saturday</Token>
+    </Weekday>
+    <Weekday index="7">
+      <Token>κυριακη</Token>
+      <Token>κυριακης</Token>
+      <Token>κυριακησ</Token>
+      <Token>sunday</Token>
+    </Weekday>
+  </Weekdays>
+  <!-- Optional: phrases that initiate booking but DO NOT imply a date -->
+  <BookingIntentTokens>
+    <Token>πρωτο</Token>
+    <Token>διαθεσιμο</Token>
+    <Token>ραντεβου</Token>
+    <Token>διαθεσημο</Token>
+    <Token>ραντεβο</Token>
+    <Token>book</Token>
+    <Token>appointment</Token>
+  </BookingIntentTokens>
+</Lexicon>

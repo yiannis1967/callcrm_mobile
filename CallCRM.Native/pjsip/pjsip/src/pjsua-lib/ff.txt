@@ -1,0 +1,11 @@
+D:\CallerIDApp\CallCRM.Native\pjsip\pjsip\src\pjsua-lib\ff.txt
+D:\CallerIDApp\CallCRM.Native\pjsip\pjsip\src\pjsua-lib\pjsua_acc.c
+D:\CallerIDApp\CallCRM.Native\pjsip\pjsip\src\pjsua-lib\pjsua_aud.c
+D:\CallerIDApp\CallCRM.Native\pjsip\pjsip\src\pjsua-lib\pjsua_call.c
+D:\CallerIDApp\CallCRM.Native\pjsip\pjsip\src\pjsua-lib\pjsua_core.c
+D:\CallerIDApp\CallCRM.Native\pjsip\pjsip\src\pjsua-lib\pjsua_dump.c
+D:\CallerIDApp\CallCRM.Native\pjsip\pjsip\src\pjsua-lib\pjsua_im.c
+D:\CallerIDApp\CallCRM.Native\pjsip\pjsip\src\pjsua-lib\pjsua_media.c
+D:\CallerIDApp\CallCRM.Native\pjsip\pjsip\src\pjsua-lib\pjsua_pres.c
+D:\CallerIDApp\CallCRM.Native\pjsip\pjsip\src\pjsua-lib\pjsua_txt.c
+D:\CallerIDApp\CallCRM.Native\pjsip\pjsip\src\pjsua-lib\pjsua_vid.c

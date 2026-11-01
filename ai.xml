@@ -1,0 +1,7 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<AzureAI>
+  <Endpoint>https://arionaiagent.openai.azure.com/</Endpoint>
+  <DeploymentName>gpt4o-mini</DeploymentName>
+  <ApiVersion>2024-10-01-preview</ApiVersion>
+  <ApiKey>6hLogUQPyeFQdKORwDnDSLfXUiTQ45v5e7aDI9uwPDasTtAjFVV9JQQJ99BHAC5RqLJXJ3w3AAABACOGqoJ2</ApiKey>
+</AzureAI>
