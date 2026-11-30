@@ -71,6 +71,10 @@
     <Compile Include="Migrations\Azure\202512151030220_InitialCreate.Designer.cs">
       <DependentUpon>202512151030220_InitialCreate.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\Azure\202611131336584_FixDueDateValues.cs" />
+    <Compile Include="Migrations\Azure\202611131336584_FixDueDateValues.Designer.cs">
+      <DependentUpon>202611131336584_FixDueDateValues.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Azure\Configuration.cs" />
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="PhoneNumber.cs" />
@@ -93,6 +97,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\Azure\202512151030220_InitialCreate.resx">
       <DependentUpon>202512151030220_InitialCreate.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\Azure\202611131336584_FixDueDateValues.resx">
+      <DependentUpon>202611131336584_FixDueDateValues.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>

@@ -325,6 +325,17 @@ else
 
 fi
 
+if test "x${NDK_CC}" = "x"; then
+  NDK_CC="${ANDROID_NDK_ROOT}/toolchains/llvm/prebuilt/windows-x86_64/bin/aarch64-linux-android29-clang"
+fi
+
+if test "x${NDK_CXX}" = "x"; then
+  NDK_CXX="${ANDROID_NDK_ROOT}/toolchains/llvm/prebuilt/windows-x86_64/bin/aarch64-linux-android29-clang++"
+fi
+
+CC="${NDK_CC}"
+CXX="${NDK_CXX}"
+
 if test "x${CC}" = "x" || test ! -e ${CC}; then
   echo "$F error: compiler not found, please check environment settings (TARGET_ABI, etc)"
   exit 1

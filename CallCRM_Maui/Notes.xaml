@@ -1,0 +1,355 @@
+﻿<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="CallCRM_Maui.NotesPage"
+    Title="{Binding NotesTitle}">
+
+    <Grid Padding="15">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+
+        <Border StrokeThickness="0"
+                StrokeShape="RoundRectangle 12"
+                BackgroundColor="White"
+                Padding="12">
+
+            <Border.Shadow>
+                <Shadow Opacity="0.15"
+                        Radius="15"/>
+            </Border.Shadow>
+
+            <VerticalStackLayout>
+
+                <Label Text="{Binding NotesTitle}"
+                       FontSize="22"
+                       FontAttributes="Bold"/>
+
+            </VerticalStackLayout>
+
+        </Border>
+
+        <!-- Editor -->
+
+        <Border Grid.Row="1"
+                Margin="0,5,0,0"
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 12"
+                BackgroundColor="White"
+                Padding="15">
+
+            <Border.Shadow>
+                <Shadow Opacity="0.15"
+                        Radius="15"/>
+            </Border.Shadow>
+
+            <Grid>
+
+                <Editor x:Name="CommentsBox"
+                        AutoSize="TextChanges"
+                        FontSize="14" TextChanged="CommentsBox_TextChanged"/>
+
+                <!-- Mention popup alternative -->
+
+                <Border x:Name="PopupFrame"
+                        IsVisible="False"
+                        BackgroundColor="White"
+                        Stroke="#E5E7EB"
+                        StrokeShape="RoundRectangle 12"
+                        Padding="10">
+
+                    <VerticalStackLayout>
+
+                        <Label x:Name="FilterTextCtrl"
+                               FontAttributes="Bold"/>
+
+                        <CollectionView x:Name="TagsListBox"
+                                        ItemsSource="{Binding FilteredTags}">
+
+                            <CollectionView.ItemTemplate>
+
+                                <DataTemplate>
+
+                                    <HorizontalStackLayout Padding="6">
+
+                                        <Label Text="@"
+                                               TextColor="#2563EB"
+                                               FontAttributes="Bold"/>
+
+                                        <Label Text="{Binding Name}"
+                                               Margin="5,0,0,0"/>
+
+                                    </HorizontalStackLayout>
+
+                                </DataTemplate>
+
+                            </CollectionView.ItemTemplate>
+
+                        </CollectionView>
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+            </Grid>
+
+        </Border>
+
+        <!-- Buttons -->
+
+        <Grid Grid.Row="2"
+              Margin="0,12,0,0">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <Button Grid.Column="1"
+                    x:Name="TaskButton"
+                    WidthRequest="180"
+                    Text="{Binding CalendarEventsText}"
+                    Clicked="TaskButton_Clicked"/>
+
+            <Button Grid.Column="2"
+                    WidthRequest="140"
+                    Text="{Binding NotesSave}"
+                    Clicked="Save_Clicked"
+                    BackgroundColor="#2563EB"
+                    TextColor="White"/>
+
+        </Grid>
+
+        <!-- Hidden date controls -->
+
+        <VerticalStackLayout IsVisible="False">
+
+            <DatePicker Date="{Binding EventDate}" />
+
+            <TimePicker Time="{Binding EventTime}" />
+
+        </VerticalStackLayout>
+
+    </Grid>
+
+</ContentPage>
+    <!--<Window x:Class="CallerIDClient.NotesDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
+        xmlns:local="clr-namespace:CallerIDClient"
+        xmlns:resx="clr-namespace:CallerIDClient.Properties"
+        mc:Ignorable="d"
+        Title="{x:Static resx:Resource.NotesTitle}"
+        Width="550"
+        Height="320"
+        ResizeMode="CanResize"
+        MinHeight="250"
+        MinWidth="450"
+        WindowStartupLocation="CenterOwner"
+        Background="#F5F7FA">
+
+    <Grid Margin="15">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        --><!-- Header --><!--
+
+        <Border Background="White"
+                CornerRadius="12"
+                Padding="12"
+                Margin="0,0,0,5">
+
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="15"
+                                  ShadowDepth="0"
+                                  Opacity="0.08"/>
+            </Border.Effect>
+
+            <StackPanel>
+                <TextBlock Text="{x:Static resx:Resource.NotesTitle}" FontSize="22" FontWeight="SemiBold" Foreground="#111827"/>
+                <TextBlock Text="Add notes, mentions and follow-up actions" Margin="0,5,0,0" Foreground="#6B7280" FontSize="13" Visibility="Collapsed"/>
+            </StackPanel>
+
+        </Border>
+
+        --><!-- Editor --><!--
+
+        <Border Grid.Row="1"
+                Background="White"
+                CornerRadius="12"
+                Padding="15">
+
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="15"
+                                  ShadowDepth="0"
+                                  Opacity="0.08"/>
+            </Border.Effect>
+
+            <Grid>
+
+                <TextBox x:Name="CommentsBox"
+                         FontSize="14"
+                         BorderThickness="0"
+                         Background="Transparent"
+                         TextWrapping="Wrap"
+                         AcceptsReturn="True"
+                         VerticalScrollBarVisibility="Auto"
+                         VerticalContentAlignment="Top"/>
+
+                --><!-- Mentions Popup --><!--
+
+                <Popup x:Name="PopupFrame"
+                       Placement="Center"
+                       StaysOpen="False">
+
+                    <Border Background="White"
+                            BorderBrush="#E5E7EB"
+                            BorderThickness="1"
+                            CornerRadius="12"
+                            Padding="10">
+
+                        <Border.Effect>
+                            <DropShadowEffect BlurRadius="20"
+                                              ShadowDepth="0"
+                                              Opacity="0.15"/>
+                        </Border.Effect>
+
+                        <Grid Width="320"
+                              Height="220">
+
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="10"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <TextBlock x:Name="FilterTextCtrl"
+                                       FontWeight="SemiBold"
+                                       Foreground="#374151"/>
+
+                            <ScrollViewer Grid.Row="2">
+
+                                <ItemsControl x:Name="TagsListBox"
+                                              ItemsSource="{Binding FilteredTags}">
+
+                                    <ItemsControl.ItemTemplate>
+
+                                        <DataTemplate>
+
+                                            <Border Padding="6"
+                                                    Margin="2"
+                                                    CornerRadius="6">
+
+                                                <Border.Style>
+
+                                                    <Style TargetType="Border">
+
+                                                        <Setter Property="Background"
+                                                                Value="Transparent"/>
+
+                                                        <Style.Triggers>
+
+                                                            <DataTrigger Binding="{Binding IsSelected}"
+                                                                         Value="True">
+
+                                                                <Setter Property="Background"
+                                                                        Value="#DCFCE7"/>
+
+                                                            </DataTrigger>
+
+                                                        </Style.Triggers>
+
+                                                    </Style>
+
+                                                </Border.Style>
+
+                                                <StackPanel Orientation="Horizontal">
+
+                                                    <TextBlock Text="@"
+                                                               Foreground="#2563EB"
+                                                               FontWeight="Bold"/>
+
+                                                    <TextBlock Text="{Binding Name}"
+                                                               Margin="5,0,0,0"
+                                                               FontWeight="{Binding FontWeight}"/>
+
+                                                </StackPanel>
+
+                                            </Border>
+
+                                        </DataTemplate>
+
+                                    </ItemsControl.ItemTemplate>
+
+                                </ItemsControl>
+
+                            </ScrollViewer>
+
+                        </Grid>
+
+                    </Border>
+
+                </Popup>
+
+            </Grid>
+
+        </Border>
+
+        --><!-- Bottom Buttons --><!--
+
+        <Grid Grid.Row="2"
+              Margin="0,12,0,0">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <Button Grid.Column="1"
+                    x:Name="TaskButton"
+                    Width="180"
+                    Height="40"
+                    Margin="0,0,10,0"
+                    Content="{x:Static resx:Resource.CalendarEventsText}"
+                    
+                    Click="TaskButton_Click"/>
+
+            <Button Grid.Column="2"
+                    Width="140"
+                    Height="40"
+                    Content="{x:Static resx:Resource.NotesSave}"
+                    Click="Button_Click"
+                    Background="#2563EB"
+                    Foreground="White"
+                    FontWeight="SemiBold"
+                    BorderThickness="0"/>
+
+        </Grid>
+
+        --><!-- Hidden DateTimePicker --><!--
+
+        <xctk:DateTimePicker Visibility="Collapsed"
+                             Background="White"
+                             Format="Custom"
+                             FormatString="dd/MM/yy HH:mm"
+                             TimeFormat="Custom"
+                             TimeFormatString="HH:mm"
+                             Text="{Binding EventDateTime}"/>
+
+    </Grid>
+
+</Window>-->

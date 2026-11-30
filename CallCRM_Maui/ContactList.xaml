@@ -1,0 +1,268 @@
+﻿<ContentPage
+    x:Class="CallCRM_Maui.ContactList"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="{Binding SelectContactTitle}"
+    BackgroundColor="#F5F7FA">
+
+    <Grid Padding="15">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+
+        <Border Grid.Row="0"
+                BackgroundColor="White"
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 12"
+                Padding="20"
+                Margin="0,0,0,10">
+
+            <VerticalStackLayout>
+
+                <Label Text="{Binding SelectContactTitle}"
+                       FontSize="22"
+                       FontAttributes="Bold"
+                       TextColor="#111827" />
+
+                <Label Text="{Binding SelectContactFromList}"
+                       Margin="0,5,0,0"
+                       FontSize="13"
+                       TextColor="#6B7280" />
+
+            </VerticalStackLayout>
+
+        </Border>
+
+        <!-- Contacts -->
+
+        <CollectionView Grid.Row="1"
+                        ItemsSource="{Binding Contacts}"
+                        SelectionMode="Single"
+                        SelectedItem="{Binding SelectedContact}"
+                        SelectionChanged="CollectionView_SelectionChanged">
+
+            <CollectionView.ItemTemplate>
+
+                <DataTemplate>
+
+                    <Border Margin="2"
+                            Padding="10"
+                            BackgroundColor="White"
+                            Stroke="#E5E7EB"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 8">
+
+                        <Grid ColumnDefinitions="40,*">
+
+                            <Border Grid.Column="0"
+                                    WidthRequest="32"
+                                    HeightRequest="32"
+                                    BackgroundColor="#2563EB"
+                                    StrokeShape="RoundRectangle 16"
+                                    VerticalOptions="Center">
+
+                                <Label Text="👤"
+                                       FontSize="16"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"
+                                       TextColor="White"/>
+                            </Border>
+
+                            <Label Grid.Column="1"
+                                   Text="{Binding Name}"
+                                   VerticalOptions="Center"
+                                   FontSize="14"
+                                   FontAttributes="Bold"
+                                   TextColor="#111827"/>
+
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Tapped="ContactTapped"/>
+                            </Grid.GestureRecognizers>
+
+                        </Grid>
+
+                    </Border>
+
+                </DataTemplate>
+
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+    </Grid>
+
+</ContentPage>
+    <!--<Window x:Class="CallerIDClient.ContactList"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:CallerIDClient"
+        xmlns:resx="clr-namespace:CallerIDClient.Properties"
+        mc:Ignorable="d"
+        Title="{x:Static resx:Resource.SelectContactTitle}"
+        Width="700"
+        Height="550"
+        WindowStartupLocation="CenterOwner"
+        Background="#F5F7FA">
+
+    <Grid Margin="15">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        --><!-- Header --><!--
+
+        <Border Grid.Row="0"
+                Background="White"
+                CornerRadius="12"
+                Padding="20"
+                Margin="0,0,0,10">
+
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="15"
+                                  ShadowDepth="0"
+                                  Opacity="0.08"/>
+            </Border.Effect>
+
+            <StackPanel>
+
+                <TextBlock Text="{x:Static resx:Resource.SelectContactTitle}"
+                           FontSize="22"
+                           FontWeight="SemiBold"
+                           Foreground="#111827"/>
+
+                <TextBlock Text="{x:Static resx:Resource.SelectContactFromList}"
+                           Margin="0,5,0,0"
+                           Foreground="#6B7280"
+                           FontSize="13"/>
+
+            </StackPanel>
+
+        </Border>
+
+        --><!-- Contacts --><!--
+
+        <ListBox Grid.Row="1"
+                 SelectedValue="{Binding SelectedContact, Mode=TwoWay}"
+                 ItemsSource="{Binding Contacts}"
+                 Background="Transparent"
+                 BorderThickness="0">
+
+            <ListBox.ItemContainerStyle>
+
+                <Style TargetType="ListBoxItem">
+
+                    <Setter Property="Margin"
+                            Value="2"/>
+
+                    <Setter Property="Padding"
+                            Value="8"/>
+
+                    <Setter Property="Template">
+
+                        <Setter.Value>
+
+                            <ControlTemplate TargetType="ListBoxItem">
+
+                                <Border x:Name="Card"
+                                        Background="White"
+                                        BorderBrush="#E5E7EB"
+                                        BorderThickness="1"
+                                        CornerRadius="8"
+                                        Padding="10">
+
+                                    <ContentPresenter/>
+
+                                </Border>
+
+                                <ControlTemplate.Triggers>
+
+                                    <Trigger Property="IsMouseOver"
+                                             Value="True">
+
+                                        <Setter TargetName="Card"
+                                                Property="Background"
+                                                Value="#F8FAFC"/>
+
+                                    </Trigger>
+
+                                    <Trigger Property="IsSelected"
+                                             Value="True">
+
+                                        <Setter TargetName="Card"
+                                                Property="BorderBrush"
+                                                Value="#2563EB"/>
+
+                                        <Setter TargetName="Card"
+                                                Property="BorderThickness"
+                                                Value="2"/>
+
+                                    </Trigger>
+
+                                </ControlTemplate.Triggers>
+
+                            </ControlTemplate>
+
+                        </Setter.Value>
+
+                    </Setter>
+
+                </Style>
+
+            </ListBox.ItemContainerStyle>
+
+            <ListBox.ItemTemplate>
+
+                <DataTemplate>
+
+                    <Grid MouseDown="Grid_MouseDown">
+
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="40"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        --><!-- Contact avatar --><!--
+
+                        <Border Width="32"
+                                Height="32"
+                                CornerRadius="16"
+                                Background="#2563EB"
+                                VerticalAlignment="Center">
+
+                            <TextBlock Text="👤"
+                                       FontSize="16"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       Foreground="White"/>
+
+                        </Border>
+
+                        --><!-- Contact name --><!--
+
+                        <TextBlock Grid.Column="1"
+                                   Text="{Binding Name}"
+                                   VerticalAlignment="Center"
+                                   FontSize="14"
+                                   FontWeight="SemiBold"
+                                   Foreground="#111827"/>
+
+                    </Grid>
+
+                </DataTemplate>
+
+            </ListBox.ItemTemplate>
+
+        </ListBox>
+
+    </Grid>
+
+</Window>-->

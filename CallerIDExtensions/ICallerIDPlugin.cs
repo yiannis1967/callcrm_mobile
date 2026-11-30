@@ -18,7 +18,7 @@ namespace CallerIDExtensions
 
         void Initialize(string settingsJson);
 
-        bool CreateEvent(Window ownerWindow, DateTime dateTime, ref string identity, string contactName, CallerData callerData, ref string eventID, ref DateTime actualDate);
+        bool CreateEvent(DateTime dateTime, ref string identity, string contactName, CallerData callerData, ref string eventID, ref DateTime actualDate);
         Task<bool> DeleteEvent(int eventID);
 
         string GetSettingsProperty(string key);

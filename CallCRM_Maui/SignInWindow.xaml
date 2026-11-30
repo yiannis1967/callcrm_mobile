@@ -1,0 +1,351 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    x:Class="CallCRM_Maui.SignInWindow"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+        xmlns:resx="clr-namespace:CallCRM_Maui.Properties"
+    Title="{x:Static resx:Resource.UserAuthenticationTitle}"
+    >
+
+    <Grid Padding="25">
+
+        <Border
+            BackgroundColor="White"
+            StrokeThickness="0"
+            Padding="30">
+
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="16" />
+            </Border.StrokeShape>
+
+            <Border.Shadow>
+                <Shadow
+                    Brush="Black"
+                    Offset="0,0"
+                    Radius="20"
+                    Opacity="0.10" />
+            </Border.Shadow>
+
+            <Grid>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="30"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="15"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="15"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="30"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <!-- Sign In Title -->
+
+                <Label
+                    Grid.Row="0"
+                    IsVisible="{Binding IsSignInVisible}"
+                    Text="{x:Static resx:Resource.SignInMenuHeader}"
+                    FontSize="28"
+                    FontAttributes="Bold"
+                    HorizontalOptions="Center"
+                    TextColor="#111827" />
+
+                <!-- Sign Up Title -->
+
+                <Label
+                    Grid.Row="0"
+                    IsVisible="{Binding IsSignUpVisible}"
+                    Text="{x:Static resx:Resource.SignUpMenuHeader}"
+                    FontSize="28"
+                    FontAttributes="Bold"
+                    HorizontalOptions="Center"
+                    TextColor="#111827" />
+
+                <!-- Username -->
+
+                <VerticalStackLayout Grid.Row="2">
+
+                    <Label
+                        Text="{x:Static resx:Resource.User}"
+                        FontAttributes="Bold"
+                        Margin="0,0,0,5" />
+
+                    <Entry
+                        Text="{Binding UserName}"
+                        HeightRequest="38"
+                        BackgroundColor="White" />
+
+                </VerticalStackLayout>
+
+                <!-- Password -->
+
+                <VerticalStackLayout Grid.Row="4">
+
+                    <Label
+                        Text="{x:Static resx:Resource.password}"
+                        FontAttributes="Bold"
+                        Margin="0,0,0,5" />
+
+                    <Entry
+                        x:Name="PasswordEntry"
+                        IsPassword="True"
+                        Text="{Binding Password}"
+                        HeightRequest="38" />
+
+                </VerticalStackLayout>
+
+                <!-- Confirm Password -->
+
+                <VerticalStackLayout
+                    Grid.Row="6"
+                    IsVisible="{Binding IsSignUpVisible}">
+
+                    <Label
+                        Text="{x:Static resx:Resource.passwordRetype}"
+                        FontAttributes="Bold"
+                        Margin="0,0,0,5" />
+
+                    <Entry
+                        x:Name="ConfirmPasswordEntry"
+                        IsPassword="True"
+                        Text="{Binding ConfirmPassword}"
+                        HeightRequest="38" />
+
+                </VerticalStackLayout>
+
+                <!-- Sign Up Link -->
+
+                <Button
+                    Grid.Row="8"
+                    IsVisible="{Binding IsSignInVisible}"
+                    Command="{Binding SignUpViewCommand}"
+                    Text="{x:Static resx:Resource.SignUpMenuHeader}"
+                    HorizontalOptions="Center"
+                    BackgroundColor="Transparent"
+                    TextColor="#2563EB" />
+
+                <!-- Sign In Button -->
+
+                <Button
+                    Grid.Row="9"
+                    IsVisible="{Binding IsSignInVisible}"
+                    Command="{Binding SignInCommand}"
+                    Text="{x:Static resx:Resource.SignInMenuHeader}"
+                    WidthRequest="180"
+                    HeightRequest="42"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Start"
+                    BackgroundColor="#2563EB"
+                    TextColor="White"
+                    CornerRadius="10"
+                    FontAttributes="Bold" />
+
+                <!-- Sign Up Button -->
+
+                <Button
+                    Grid.Row="9"
+                    IsVisible="{Binding IsSignUpVisible}"
+                    Command="{Binding SignUpCommand}"
+                    Text="{x:Static resx:Resource.SignUpMenuHeader}"
+                    WidthRequest="180"
+                    HeightRequest="42"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Start"
+                    BackgroundColor="#16A34A"
+                    TextColor="White"
+                    CornerRadius="10"
+                    FontAttributes="Bold" />
+
+            </Grid>
+
+        </Border>
+
+    </Grid>
+
+</ContentPage>
+    <!--<Window x:Class="CallerIDClient.SignInWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:CallerIDClient"
+        xmlns:resx="clr-namespace:CallerIDClient.Properties"
+        mc:Ignorable="d"
+        Title="{x:Static resx:Resource.UserAuthenticationTitle}"
+        Width="450"
+        Height="500"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen"
+        Background="#F5F7FA">
+
+    <Grid>
+
+        <Border Margin="25"
+                Background="White"
+                CornerRadius="16"
+                Padding="30">
+
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="20"
+                                  ShadowDepth="0"
+                                  Opacity="0.10"/>
+            </Border.Effect>
+
+            <Grid>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="30"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="15"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="15"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="30"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                --><!-- Sign In Title --><!--
+
+                <TextBlock Visibility="{Binding SignInVisibility}"
+                           Grid.Row="0"
+                           Text="{x:Static resx:Resource.SignInMenuHeader}"
+                           FontSize="28"
+                           FontWeight="SemiBold"
+                           HorizontalAlignment="Center"
+                           Foreground="#111827"/>
+
+                --><!-- Sign Up Title --><!--
+
+                <TextBlock Visibility="{Binding SignUpVisibility}"
+                           Grid.Row="0"
+                           Text="{x:Static resx:Resource.SignUpMenuHeader}"
+                           FontSize="28"
+                           FontWeight="SemiBold"
+                           HorizontalAlignment="Center"
+                           Foreground="#111827"/>
+
+                --><!-- User --><!--
+
+                <StackPanel Grid.Row="2">
+
+                    <TextBlock Text="{x:Static resx:Resource.User}"
+                               FontWeight="SemiBold"
+                               Margin="0,0,0,5"/>
+
+                    <TextBox Text="{Binding UserName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                             Height="38"
+                             Padding="10"/>
+
+                </StackPanel>
+
+                --><!-- Password --><!--
+
+                <StackPanel Grid.Row="4">
+
+                    <TextBlock Text="{x:Static resx:Resource.password}"
+                               FontWeight="SemiBold"
+                               Margin="0,0,0,5"/>
+
+                    <PasswordBox x:Name="PasswordBox"
+                                 PasswordChanged="PasswordBox_PasswordChanged"
+                                 Height="38"
+                                 Padding="10"/>
+
+                </StackPanel>
+
+                --><!-- Confirm Password --><!--
+
+                <StackPanel Grid.Row="6"
+                            Visibility="{Binding SignUpVisibility}">
+
+                    <TextBlock Text="{x:Static resx:Resource.passwordRetype}"
+                               FontWeight="SemiBold"
+                               Margin="0,0,0,5"/>
+
+                    <PasswordBox x:Name="ConfirmPasswordBox"
+                                 PasswordChanged="ConfirmPasswordBox_PasswordChanged"
+                                 Height="38"
+                                 Padding="10"/>
+
+                </StackPanel>
+
+                --><!-- Sign Up Link --><!--
+
+                <TextBlock Visibility="{Binding SignInVisibility}"
+                           Grid.Row="8"
+                           HorizontalAlignment="Center">
+
+                    <Hyperlink Command="{Binding SignUpViewCommand}">
+                        <Run Text="{x:Static resx:Resource.SignUpMenuHeader}"/>
+                    </Hyperlink>
+
+                </TextBlock>
+
+                --><!-- Sign In Button --><!--
+
+                <Button Visibility="{Binding SignInVisibility}"
+                        Grid.Row="9"
+                        Width="180"
+                        Height="42"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Top"
+                        Command="{Binding SignInCommand}"
+                        Content="{x:Static resx:Resource.SignInMenuHeader}"
+                        Background="#2563EB"
+                        Foreground="White"
+                        BorderThickness="0"
+                        FontWeight="SemiBold">
+
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border Background="{TemplateBinding Background}"
+                                    CornerRadius="10">
+                                <ContentPresenter HorizontalAlignment="Center"
+                                                  VerticalAlignment="Center"/>
+                            </Border>
+                        </ControlTemplate>
+                    </Button.Template>
+
+                </Button>
+
+                --><!-- Sign Up Button --><!--
+
+                <Button Visibility="{Binding SignUpVisibility}"
+                        Grid.Row="9"
+                        Width="180"
+                        Height="42"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Top"
+                        Command="{Binding SignUpCommand}"
+                        Content="{x:Static resx:Resource.SignUpMenuHeader}"
+                        Background="#16A34A"
+                        Foreground="White"
+                        BorderThickness="0"
+                        FontWeight="SemiBold">
+
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border Background="{TemplateBinding Background}"
+                                    CornerRadius="10">
+                                <ContentPresenter HorizontalAlignment="Center"
+                                                  VerticalAlignment="Center"/>
+                            </Border>
+                        </ControlTemplate>
+                    </Button.Template>
+
+                </Button>
+
+            </Grid>
+
+        </Border>
+
+    </Grid>
+
+</Window>-->
+    
+    

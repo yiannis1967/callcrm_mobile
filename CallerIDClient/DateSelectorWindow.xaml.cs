@@ -460,7 +460,7 @@ namespace CallerIDClient
 
                 string eventID = CalendarEvent?.EventID;
                 DateTime actualDate = DateTime.MinValue;
-                if (App.CallerIDPlugin?.CreateEvent(this, timeSlot.DateTime, ref identity, Contact.Name, CallerData, ref eventID, ref actualDate) == false)
+                if (App.CallerIDPlugin?.CreateEvent(timeSlot.DateTime, ref identity, Contact.Name, CallerData, ref eventID, ref actualDate) == false)
                 {
                     MessageBox.Show(Properties.Resource.NoAvailabilityFromPluginText, Properties.Resource.NoAvailabilityTitle, MessageBoxButton.OK, MessageBoxImage.Information);
                     return;

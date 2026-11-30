@@ -275,7 +275,7 @@ namespace AutovisionExtension
         //    throw new NotImplementedException();
         //}
 
-        public  bool CreateEvent(Window ownerWindow, DateTime dateTime, ref string identity, string contactName, CallerData callerData, ref string eventID, ref DateTime actualDate)
+        public  bool CreateEvent(DateTime dateTime, ref string identity, string contactName, CallerData callerData, ref string eventID, ref DateTime actualDate)
         {
 
             if (!Settings.AutoVisionAppoitmentsEnable)
@@ -358,8 +358,8 @@ namespace AutovisionExtension
 
 
 
-            calendarEventWindow.Owner = ownerWindow;
-            calendarEventWindow.WindowStartupLocation = System.Windows.WindowStartupLocation.CenterOwner;
+            //calendarEventWindow.Owner = ownerWindow;
+            //calendarEventWindow.WindowStartupLocation = System.Windows.WindowStartupLocation.CenterOwner;
 
             calendarEventWindow.Vehicles = customer.vehicles;
             calendarEventWindow.SelectedVehicle = vehicle;

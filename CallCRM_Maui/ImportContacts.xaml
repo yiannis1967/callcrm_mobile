@@ -1,0 +1,221 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+    <ContentPage
+    x:Class="CallCRM_Maui.ImportContacts"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:resx="clr-namespace:CallCRM_Maui.Properties"
+    
+    Title="{x:Static resx:Resource.SipSettingsImportFile}">
+
+    <Grid Padding="15">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+
+        <Border Grid.Row="0"
+                BackgroundColor="White"
+                StrokeThickness="0"
+                Padding="15"
+                >
+
+            <!--<Border.Effect>
+                <DropShadowEffect BlurRadius="12"
+                                  ShadowDepth="0"
+                                  Opacity="0.08"/>
+            </Border.Effect>-->
+
+            <VerticalStackLayout>
+                <Label Text="{x:Static resx:Resource.SipSettingsImportFile}" FontSize="22" FontAttributes="Bold" TextColor="#111827"/>
+                <Label Text="{x:Static resx:Resource.SelectExcelFileText}" Margin="0,5,0,0" TextColor="#6B7280"/>
+            </VerticalStackLayout>
+
+        </Border>
+
+        <!-- Main Content -->
+
+        <Border Grid.Row="1" BackgroundColor="White" Padding="20">
+
+            <!--<Border.Effect>
+                <DropShadowEffect BlurRadius="12"
+                                  ShadowDepth="0"
+                                  Opacity="0.08"/>
+            </Border.Effect>-->
+
+            <Grid>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="15"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- File -->
+
+                <Grid Grid.Row="0">
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="120"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Label Text="{x:Static resx:Resource.ImportContactsFile}"
+                               VerticalOptions="Center"
+                               FontAttributes="Bold"
+                               TextColor="#374151"/>
+
+                    <Entry Grid.Column="1"
+                            Text="{Binding FileName}"
+                            HeightRequest="36"
+                            
+                            VerticalOptions="Center"/>
+
+                    <Button Grid.Column="2"
+                            Width="40"
+                            Height="36"
+                            Margin="10,0,0,0"
+                            Clicked="ChooseFile_Click"
+                            Text="..."
+                            FontAttributes="Bold"/>
+
+                </Grid>
+
+                <!-- Phone -->
+
+                <Grid Grid.Row="2" Margin="0,10,0,0">
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="120"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Label Text="{x:Static resx:Resource.PhoneNumberLabel}"
+                               VerticalOptions="Center"
+                               FontAttributes="Bold"/>
+
+                    <Picker Grid.Column="1"
+                              HeightRequest="36"
+                              x:Name="ContactPhone"/>
+
+                </Grid>
+
+                <!-- Name -->
+
+                <Grid Grid.Row="3" Margin="0,10,0,0">
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="120"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Label Text="{x:Static resx:Resource.ImportContacsName}"
+                            VerticalOptions="Center"
+                            FontAttributes="Bold"/>
+
+                    <Picker Grid.Column="1"
+                              HeightRequest="36"
+                              x:Name="ContactName"/>
+
+                </Grid>
+
+                <!-- Address -->
+
+                <Grid Grid.Row="4" Margin="0,10,0,0">
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="120"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Label Text="{x:Static resx:Resource.BusinessAddress}"
+                               VerticalOptions="Center"
+                               FontAttributes="Bold"/>
+
+                    <Picker Grid.Column="1"
+                              HeightRequest="36"
+                              x:Name="ContactAddress"/>
+
+                </Grid>
+
+                <!-- Company -->
+
+                <Grid Grid.Row="5" Margin="0,10,0,0">
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="120"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Label Text="{x:Static resx:Resource.SipPhoneCompany}"
+                               VerticalOptions="Center"
+                               FontAttributes="Bold"/>
+
+                    <Picker Grid.Column="1"
+                              HeightRequest="36"
+                              x:Name="ContactCompany"/>
+
+                </Grid>
+
+                <!-- Email -->
+
+                <Grid Grid.Row="6" Margin="0,10,0,0">
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="120"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Label Text="{x:Static resx:Resource.SipPhoneEmal}"
+                            VerticalOptions="Center"
+                            FontAttributes="Bold"/>
+
+                    <Picker Grid.Column="1"
+                              HeightRequest="36"
+                              x:Name="ContactEmail"/>
+
+                </Grid>
+
+            </Grid>
+
+        </Border>
+
+        <!-- Bottom Buttons -->
+
+        <Grid Grid.Row="2"
+              Margin="0,15,0,0">
+
+            <Button x:Name="Import"
+                    Width="180"
+                    HeightRequest="42"
+                    HorizontalOptions="End"
+                    Clicked="Import_Click"
+                    Text="{x:Static resx:Resource.ImporrtContactsImportButton}"
+                    BackgroundColor="#2563EB"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    >
+
+                <!--<Button.Template>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" >
+                            <ContentPresenter HorizontalOptions="Center" VerticalOptions="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Button.Template>-->
+
+            </Button>
+
+        </Grid>
+
+    </Grid>
+
+</ContentPage>

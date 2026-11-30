@@ -617,7 +617,7 @@ namespace CallerIDClient
                     try
                     {
                         (App.Current as App).KeepLogFile("[BOOKINGCONFIRMED] Before CreateEvent");
-                        result = App.CallerIDPlugin?.CreateEvent(this, bookingDate, ref identity, Contact?.Name, CallerData, ref eventId, ref actualDate) ?? false;
+                        result = App.CallerIDPlugin?.CreateEvent(bookingDate, ref identity, Contact?.Name, CallerData, ref eventId, ref actualDate) ?? false;
 
                         (App.Current as App).KeepLogFile($"[BOOKINGCONFIRMED] After CreateEvent with result {result}");
 

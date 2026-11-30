@@ -221,7 +221,7 @@
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
 
-                            <Image Grid.Column="0" Width="24" Height="24" VerticalAlignment="Center" Visibility="{Binding ΑnsweredImageVisibility}" Source="answer-call.ico"/>
+                            <Image Grid.Column="0" Width="24" Height="24" VerticalAlignment="Center"  Visibility="{Binding ΑnsweredImageVisibility}" Source="answer-call.ico"/>
 
                             <Image Grid.Column="0" Width="24" Height="24" VerticalAlignment="Center" Visibility="{Binding IncommingImageVisibility}" Source="missed-call.ico"/>
 

@@ -1,0 +1,224 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    x:Class="CallCRM_Maui.PhoneKeyboard"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:CallCRM_Maui"
+    xmlns:resx="clr-namespace:CallCRM_Maui.Properties">
+
+    <ContentView.Resources>
+     
+        <Style x:Key="KeypadButtonTextBlockStyle" TargetType="Label">
+            <Setter Property="FontSize" Value="8"/>
+            <Setter Property="TextColor" Value="#6B7280"/>
+            <Setter Property="HorizontalTextAlignment" Value="Center"/>
+        </Style>
+        <Style x:Key="CallingNumberStyle" TargetType="Entry">
+            <Setter Property="FontSize" Value="32"/>
+            <Setter Property="FontAttributes" Value="Bold"/>
+            <Setter Property="IsReadOnly" Value="True"/>
+            <Setter Property="HorizontalTextAlignment" Value="Center"/>
+            <Setter Property="BackgroundColor" Value="Transparent"/>
+            <Setter Property="TextColor" Value="#111827"/>
+        </Style>
+        <Style x:Key="KeypadButtonStyle" TargetType="Button">
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="FontAttributes" Value="Bold"/>
+            <Setter Property="TextColor" Value="#111827"/>
+            <Setter Property="BackgroundColor" Value="White"/>
+            
+            <Setter Property="Margin" Value="2"/>
+            
+
+           
+
+        </Style>
+  
+  
+    </ContentView.Resources>
+
+    <Grid Margin="0" BackgroundColor="#F5F7FA">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            
+        </Grid.RowDefinitions>
+        <!--<Entry Style="{StaticResource CallingNumberStyle}" WidthRequest="285" HeightRequest="60" Margin="0,0,0,10" HorizontalOptions="Stretch" Text="{Binding TypedCallNumber}" FontSize="20"/>-->
+        <Entry Style="{StaticResource CallingNumberStyle}"
+         WidthRequest="250"
+         HeightRequest="40"
+         Margin="0,0,0,4"
+         HorizontalOptions="Center"
+         Text="{Binding TypedCallNumber}"/>
+        <!--<Grid Grid.Row="1" x:Name="_keypadGrid" Margin="8,8,8,8" MinHeight="230" HorizontalOptions="Center" WidthRequest="285"  Panel.ZIndex="11">-->
+        <Grid Grid.Row="1"
+      x:Name="_keypadGrid"
+      Margin="4"
+      HeightRequest="200"
+      HorizontalOptions="Center"
+      WidthRequest="250"
+      ZIndex="11">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+
+
+
+            </Grid.RowDefinitions>
+            
+            <Border Stroke="#E5E7EB" StrokeThickness="1" Background="White" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3" Grid.RowSpan="5"/>
+
+
+            <Button Style="{StaticResource KeypadButtonStyle}" x:Name="m_keypad1Button"  Clicked="KeyPadButton_Click" Grid.Row="0" Grid.Column="0" HorizontalOptions="Fill" Text="1">
+                <!--<VerticalStackLayout HorizontalOptions="Center"  >
+                    --><!--<Label Content="1" />--><!--
+                    <Label Text="1" FontSize="22" FontAttributes="Bold" Width="32" HeightRequest="32" HorizontalTextAlignment="Center" VerticalOptions="Top" HorizontalOptions="Center"/>
+                    <Label Text=" " Style="{StaticResource KeypadButtonTextBlockStyle}"  />
+                </VerticalStackLayout>-->
+            </Button>
+            <Button Style="{StaticResource KeypadButtonStyle}" x:Name="m_keypad2Button"  Clicked="KeyPadButton_Click" Grid.Row="0" Grid.Column="1" HorizontalOptions="Fill" Text="2">
+                <!--<VerticalStackLayout HorizontalOptions="Center" >
+                    --><!--<Label Content="2"/>--><!--
+                    <Label Text="2" FontSize="22" FontAttributes="Bold" Width="32" HeightRequest="32" HorizontalTextAlignment="Center" VerticalOptions="Top" HorizontalOptions="Center"/>
+                    <Label Text="ABC" Style="{StaticResource KeypadButtonTextBlockStyle}"  />
+                </VerticalStackLayout>-->
+            </Button>
+            <Button Style="{StaticResource KeypadButtonStyle}" x:Name="m_keypad3Button" Clicked="KeyPadButton_Click" Grid.Row="0" Grid.Column="2" HorizontalOptions="Fill" Text="3">
+                <!--<VerticalStackLayout  HorizontalOptions="Center"  >
+                    --><!--<Label Content="3" />--><!--
+                    <Label Text="3" FontSize="22" FontAttributes="Bold" Width="32" HeightRequest="32" HorizontalTextAlignment="Center" VerticalOptions="Top" HorizontalOptions="Center"/>
+                    <Label Text="DEF" Style="{StaticResource KeypadButtonTextBlockStyle}"  />
+                </VerticalStackLayout>-->
+            </Button>
+            <Button Style="{StaticResource KeypadButtonStyle}" x:Name="m_keypad4Button"  Clicked="KeyPadButton_Click" Grid.Row="1" Grid.Column="0" HorizontalOptions="Fill" Text="4">
+                <!--<VerticalStackLayout HorizontalOptions="Center"  >
+                    --><!--<Label Content="4" />--><!--
+                    <Label Text="4" FontSize="22" FontAttributes="Bold" WidthRequest="32" HeightRequest="32" HorizontalTextAlignment="Center" VerticalOptions="Top" HorizontalOptions="Center"/>
+                    <Label Text="GHI" Style="{StaticResource KeypadButtonTextBlockStyle}"  />
+                </VerticalStackLayout>-->
+            </Button>
+            <Button Style="{StaticResource KeypadButtonStyle}" x:Name="m_keypad5Button"  Clicked="KeyPadButton_Click" Grid.Row="1" Grid.Column="1" HorizontalOptions="Fill" Text="5">
+                <!--<VerticalStackLayout HorizontalOptions="Center"  >
+                    --><!--<Label Content="5" />--><!--
+                    <Label Text="5" FontSize="22" FontAttributes="Bold" WidthRequest="32" HeightRequest="32" HorizontalTextAlignment="Center" VerticalOptions="Top" HorizontalOptions="Center"/>
+                    <Label Text="JKL" Style="{StaticResource KeypadButtonTextBlockStyle}"  />
+                </VerticalStackLayout>-->
+            </Button>
+            <Button Style="{StaticResource KeypadButtonStyle}" x:Name="m_keypad6Button"  Clicked="KeyPadButton_Click" Grid.Row="1" Grid.Column="2" HorizontalOptions="Fill" Text="6">
+                <!--<VerticalStackLayout HorizontalOptions="Center"  >
+                    --><!--<Label Content="6" />--><!--
+                    <Label Text="6" FontSize="22" FontAttributes="Bold" WidthRequest="32" HeightRequest="32" HorizontalTextAlignment="Center" VerticalOptions="Top" HorizontalOptions="Center"/>
+                    <Label Text="MNO" Style="{StaticResource KeypadButtonTextBlockStyle}"  />
+                </VerticalStackLayout>-->
+            </Button>
+            <Button Style="{StaticResource KeypadButtonStyle}" x:Name="m_keypad7Button"  Clicked="KeyPadButton_Click" Grid.Row="2" Grid.Column="0" HorizontalOptions="Fill" Text="7">
+                <!--<VerticalStackLayout HorizontalOptions="Center"  >
+                    --><!--<Label Content="7" />--><!--
+                    <Label Text="7" FontSize="22" FontAttributes="Bold" WidthRequest="32" HeightRequest="32" HorizontalTextAlignment="Center" VerticalOptions="Top" HorizontalOptions="Center"/>
+                    <Label Text="PQRS" Style="{StaticResource KeypadButtonTextBlockStyle}"  />
+                </VerticalStackLayout>-->
+            </Button>
+            <Button Style="{StaticResource KeypadButtonStyle}" x:Name="m_keypad8Button" Clicked="KeyPadButton_Click" Grid.Row="2" Grid.Column="1" HorizontalOptions="Fill" Text="8">
+                <!--<VerticalStackLayout HorizontalOptions="Center"  >
+                    --><!--<Label Content="8" />--><!--
+                    <Label Text="8" FontSize="22" FontAttributes="Bold" WidthRequest="32" HeightRequest="32" HorizontalTextAlignment="Center" VerticalOptions="Top" HorizontalOptions="Center"/>
+                    <Label Text="TUV" Style="{StaticResource KeypadButtonTextBlockStyle}"  />
+                </VerticalStackLayout>-->
+            </Button>
+            <Button Style="{StaticResource KeypadButtonStyle}" x:Name="m_keypad9Button" Clicked="KeyPadButton_Click" Grid.Row="2" Grid.Column="2" HorizontalOptions="Fill" Text="9">
+                <!--<VerticalStackLayout HorizontalOptions="Center"  >
+                    <Label Text="9" FontSize="22" FontAttributes="Bold" WidthRequest="32" HeightRequest="32" HorizontalTextAlignment="Center" VerticalOptions="Top" HorizontalOptions="Center"/>
+                    <Label Text="WXYZ" Style="{StaticResource KeypadButtonTextBlockStyle}"  />
+                </VerticalStackLayout>-->
+            </Button>
+            <Button Style="{StaticResource KeypadButtonStyle}" x:Name="m_keypadStarButton"  Clicked="KeyPadButton_Click" Grid.Row="3" Grid.Column="0" HorizontalOptions="Fill" Text="*">
+                <!--<VerticalStackLayout HorizontalOptions="Center"  >
+                    
+                    <Label Text="*" FontSize="22" FontAttributes="Bold" WidthRequest="32" HeightRequest="32" HorizontalTextAlignment="Center" VerticalOptions="Top" HorizontalOptions="Center"/>
+                    <Label Text=" " Style="{StaticResource KeypadButtonTextBlockStyle}"  />
+                </VerticalStackLayout>-->
+            </Button>
+            <Button Style="{StaticResource KeypadButtonStyle}" x:Name="m_keypad0Button"  Clicked="KeyPadButton_Click" Grid.Row="3" Grid.Column="1" HorizontalOptions="Fill" Text="0">
+                <!--<VerticalStackLayout HorizontalOptions="Center"  >
+                    --><!--<Label Content="0" />--><!--
+                    <Label Text="0" FontSize="22" FontAttributes="Bold" WidthRequest="32" HeightRequest="32" HorizontalTextAlignment="Center" VerticalOptions="Top" HorizontalOptions="Center"/>
+                    <Label Text=" " Style="{StaticResource KeypadButtonTextBlockStyle}"  />
+
+                </VerticalStackLayout>-->
+            </Button>
+            <Button Style="{StaticResource KeypadButtonStyle}" x:Name="m_keypadHashButton" Clicked="KeyPadButton_Click" Grid.Row="3" Grid.Column="2" HorizontalOptions="Fill" Text="#">
+                <!--<VerticalStackLayout HorizontalOptions="Center"  >
+                    --><!--<Label Content="#" />--><!--
+                    <Label Text="#" FontSize="22" FontAttributes="Bold" WidthRequest="32" HeightRequest="32" HorizontalTextAlignment="Center" VerticalOptions="Top" HorizontalOptions="Center"/>
+                    <Label Text=" " Style="{StaticResource KeypadButtonTextBlockStyle}"  />
+
+                </VerticalStackLayout>-->
+            </Button>
+
+            <Button Style="{StaticResource KeypadButtonStyle}" IsVisible="{Binding HoldVisible}" Clicked="KeyPadButton_Click" Grid.Row="4" Grid.Column="0" HorizontalOptions="Fill" Text="R" >
+                <!--<VerticalStackLayout HorizontalOptions="Center"  >
+                    --><!--<Label Content="R" />--><!--
+                    <Label Text="R" FontSize="22" FontAttributes="Bold" WidthRequest="32" HeightRequest="32" HorizontalTextAlignment="Center" VerticalOptions="Top" HorizontalOptions="Center"/>
+                    <Label Text=" " Style="{StaticResource KeypadButtonTextBlockStyle}"  />
+
+                </VerticalStackLayout>-->
+            </Button>
+
+            <Button Style="{StaticResource KeypadButtonStyle}"  Clicked="KeyPadButton_Click" Grid.Row="4" Grid.Column="2" HorizontalOptions="Fill" Text="C" >
+                <!--<VerticalStackLayout HorizontalOptions="Center" Opacity="0.5"  >
+                    --><!--<Label Content="C" HorizontalContentAlignment="Center"/>--><!--
+                    <Label Text="C" FontSize="22" FontAttributes="Bold" WidthRequest="32" HeightRequest="32" HorizontalTextAlignment="Center" VerticalOptions="Top" HorizontalOptions="Center"/>
+                    --><!--<Label Text="⌫"                       FontSize="24"                       HorizontalOptions="Center"/>--><!--
+                    <Label Text=" " Style="{StaticResource KeypadButtonTextBlockStyle}"  />
+
+                </VerticalStackLayout>-->
+            </Button>
+
+            <Button FontSize="16" IsVisible="{Binding OKVisible}" Clicked="PoneEntered_Click" Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" HorizontalOptions="Fill"
+                VerticalOptions="Fill" BackgroundColor="#16A34A" TextColor="White" FontAttributes="Bold" Text="{x:Static resx:Resource.SipPhoneCall}" ImageSource="call.png" ContentLayout="Left,10"/>
+            
+            <!--<Button FontSize="16"  
+                    IsVisible="{Binding OKVisibility}"  
+                    Clicked="PoneEntered_Click" 
+                    Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" 
+                    HorizontalOptions="Fill" VerticalOptions="Fill"  
+                    BackgroundColor="#16A34A"
+                       TextColor="White"
+                        
+                        FontAttributes="Bold"
+>
+                <Border CornerRadius="12" Background="#16A34A" >
+                    <HorizontalStackLayout HorizontalOptions="Center" VerticalOptions="Center" >
+
+                        <Image Source="icons/call.png" WidthRequest="18" HeightRequest="18" Margin="4"/>
+                        <Label Text="{x:Static resx:Resource.SipPhoneCall}" VerticalOptions="Center" Margin="4" FontFamily="Arial" FontSize="12" />
+
+                    </HorizontalStackLayout>
+                </Border>
+
+            </Button>-->
+
+
+        </Grid>
+        <Grid Grid.Row="2"   >
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+           
+
+           
+
+        </Grid>
+
+
+    </Grid>
+</ContentView>

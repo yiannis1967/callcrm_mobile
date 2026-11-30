@@ -433,14 +433,14 @@ namespace CallerIDClient
             //MessageBox.Show("Start 1145");
 
 
-
+            await InitializeDatabase();
             if (!await EnsureAppReady())
             {
                 Shutdown();
                 return;
             }
 
-            await InitializeDatabase();
+            //await InitializeDatabase();
 
             BubbleIcon = new System.Windows.Forms.NotifyIcon();
             BubbleIcon.Visible = false; // IMPORTANT: user does NOT see it
@@ -907,19 +907,25 @@ namespace CallerIDClient
         {
             try
             {
-                using (var conn = new SqlConnection(
-                    $"Server={SipClientSettings.Current.DataServer}\\{SipClientSettings.Current.DatabaseInstance};" +
-                    $"User Id={SipClientSettings.Current.user};Password={SipClientSettings.Current.DatabasePassword};"))
+                var conn = new SqlConnection();
+                if (SipClientSettings.Current.DataServer.IndexOf("cloud") == -1)
                 {
-                    await conn.OpenAsync();
+                    conn.ConnectionString =
+                        $"Server={SipClientSettings.Current.DataServer}\\{SipClientSettings.Current.DatabaseInstance};" +
+                        $"User Id={SipClientSettings.Current.user};Password={SipClientSettings.Current.DatabasePassword};";
                 }
-
+                else
+                {
+                    conn.ConnectionString = $"Data Source={Azure_EF6CodeConfig.SQLServer};Initial Catalog={Azure_EF6CodeConfig.SqlDatabaseName};User ID={Azure_EF6CodeConfig.SQLServerUserName};Password={Azure_EF6CodeConfig.SQLServerPassword};";
+                }
+                await conn.OpenAsync();
                 return true;
             }
             catch
             {
                 return false;
             }
+
         }
 
         string[] scopes = new string[] { "User.Read", "MailboxSettings.Read", "Calendars.ReadWrite" };
@@ -1400,12 +1406,12 @@ namespace CallerIDClient
 
 
 
-        string FormatPhoneNumber(string phone)
-        {
-            if (!string.IsNullOrEmpty(SipClientSettings.Current.DigitToOmmit))
-                return phone.Replace(SipClientSettings.Current.DigitToOmmit, "").Trim();
-            return phone;
-        }
+        //string FormatPhoneNumber(string phone)
+        //{
+        //    if (!string.IsNullOrEmpty(SipClientSettings.Current.DigitToOmmit))
+        //        return phone.Replace(SipClientSettings.Current.DigitToOmmit, "").Trim();
+        //    return phone;
+        //}
         public ICall _activeCall;
         private void SIPPhone_IncomingCall(ICall call)
         {
@@ -2033,239 +2039,239 @@ namespace CallerIDClient
 
 
 
-        private string GetLocalSubnet()
-        {
-            string localIP = "";
-            foreach (var ni in System.Net.NetworkInformation.NetworkInterface.GetAllNetworkInterfaces())
-            {
-                if (ni.OperationalStatus == OperationalStatus.Up)
-                {
-                    foreach (var ua in ni.GetIPProperties().UnicastAddresses)
-                    {
-                        if (ua.Address.AddressFamily == System.Net.Sockets.AddressFamily.InterNetwork)
-                        {
-                            localIP = ua.Address.ToString();
-                            break;
-                        }
-                    }
-                }
-            }
-            if (string.IsNullOrEmpty(localIP)) throw new Exception("Cannot detect local IP.");
-            var parts = localIP.Split('.');
-            return $"{parts[0]}.{parts[1]}.{parts[2]}"; // e.g., 192.168.1
-        }
+        //private string GetLocalSubnet()
+        //{
+        //    string localIP = "";
+        //    foreach (var ni in System.Net.NetworkInformation.NetworkInterface.GetAllNetworkInterfaces())
+        //    {
+        //        if (ni.OperationalStatus == OperationalStatus.Up)
+        //        {
+        //            foreach (var ua in ni.GetIPProperties().UnicastAddresses)
+        //            {
+        //                if (ua.Address.AddressFamily == System.Net.Sockets.AddressFamily.InterNetwork)
+        //                {
+        //                    localIP = ua.Address.ToString();
+        //                    break;
+        //                }
+        //            }
+        //        }
+        //    }
+        //    if (string.IsNullOrEmpty(localIP)) throw new Exception("Cannot detect local IP.");
+        //    var parts = localIP.Split('.');
+        //    return $"{parts[0]}.{parts[1]}.{parts[2]}"; // e.g., 192.168.1
+        //}
 
 
 
-        public int InstallSql()
-        {
+        //public int InstallSql()
+        //{
 
-            string instanceName = "callcrm";
+        //    string instanceName = "callcrm";
 
-            //if (IsSqlInstanceInstalled("callcrm"))
-            //{
-            //    Console.WriteLine("SQL Server instance 'callcrm' is already installed.");
-            //    return 1;
-            //}
-
-
-
-            //string localSubnet = GetLocalSubnet(); // Detect subnet dynamically
-            //var servers = ScanSubnet(localSubnet, 1, 254); // Scan full range
-
-
-            //if (IsSqlServerReachable(servers, instanceName))
-            //{
-            //    Console.WriteLine($"SQL Server instance '{instanceName}' found on network. Skipping installation.");
-            //    return 0;
-            //}
+        //    //if (IsSqlInstanceInstalled("callcrm"))
+        //    //{
+        //    //    Console.WriteLine("SQL Server instance 'callcrm' is already installed.");
+        //    //    return 1;
+        //    //}
 
 
 
+        //    //string localSubnet = GetLocalSubnet(); // Detect subnet dynamically
+        //    //var servers = ScanSubnet(localSubnet, 1, 254); // Scan full range
 
 
-            string bootstrapperUrl = "https://download.microsoft.com/download/5/1/4/5145fe04-4d30-4b85-b0d1-39533663a2f1/SQL2022-SSEI-Expr.exe";
-
-            string localappdata = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData) + @"\arionsoftware";
-            MessageBox.Show("Local App Data Path: " + localappdata);
-
-            string bootstrapperPath = Path.Combine(localappdata, "SQL2022-SSEI-Expr.exe");
-            MessageBox.Show("Bootstrapper Path: " + bootstrapperPath);
-            string mediaPath = Path.Combine(localappdata, "SQL2022Media");
-            MessageBox.Show("Media Path: " + mediaPath);
-            //mediaPath = @"c:\sql2022";
-            //bootstrapperPath = Path.Combine(mediaPath, "SQL2022-SSEI-Expr.exe");
-            MessageBox.Show("Bootstrapper Path (Media): " + bootstrapperPath);
-            Directory.CreateDirectory(mediaPath);
+        //    //if (IsSqlServerReachable(servers, instanceName))
+        //    //{
+        //    //    Console.WriteLine($"SQL Server instance '{instanceName}' found on network. Skipping installation.");
+        //    //    return 0;
+        //    //}
 
 
 
-            try
-            {
-                // Step 1: Download bootstrapper
-
-                KeepLogFile("Downloading SQL Server Express bootstrapper...");
-                using (WebClient client = new WebClient())
-                {
-                    client.DownloadFile(bootstrapperUrl, bootstrapperPath);
-                }
-                MessageBox.Show("Bootstrapper downloaded: " + bootstrapperPath);
 
 
-                // Step 2: Download CAB media silently
-                KeepLogFile("Downloading full CAB media...");
+        //    string bootstrapperUrl = "https://download.microsoft.com/download/5/1/4/5145fe04-4d30-4b85-b0d1-39533663a2f1/SQL2022-SSEI-Expr.exe";
 
-                string downloadArgs = $"/ACTION=DownloadMedia /MEDIATYPE=CAB /MEDIAPATH=\"{mediaPath}\" ";
-                ProcessStartInfo downloadInfo = new ProcessStartInfo
-                {
-                    FileName = bootstrapperPath,
-                    Arguments = downloadArgs,
-                    Verb = "runas", // Elevation required
-                    UseShellExecute = true, // Required for Verb
-                    CreateNoWindow = true
-                };
+        //    string localappdata = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData) + @"\arionsoftware";
+        //    MessageBox.Show("Local App Data Path: " + localappdata);
 
-                using (Process downloadProcess = Process.Start(downloadInfo))
-                {
-                    downloadProcess.WaitForExit();
-
-                    KeepLogFile("Media download finished with exit code: " + downloadProcess.ExitCode);
-                }
-
-                // Validate CAB download
-                string setupExe = Path.Combine(mediaPath + @"\expressadv_enu", "setup.exe");
-                if (!File.Exists(setupExe))
-                {
-
-                    KeepLogFile("Download failed: setup.exe not found in media path.");
-                    return -1;
-                }
-
-                // Step 3: Run setup.exe silently
-                string installArgs = $"/Q /ACTION=Install /FEATURES=SQL /INSTANCENAME={instanceName} " +
-                                     "/SECURITYMODE=SQL /SAPWD=arionsapwd " +
-                                     "/SQLSVCACCOUNT=\"NT AUTHORITY\\NETWORK SERVICE\" " +
-                                     "/SQLSYSADMINACCOUNTS=\"" + Environment.UserName + "\" " +
-                                     "/IACCEPTSQLSERVERLICENSETERMS";
-                KeepLogFile("Starting silent installation...");
-
-                ProcessStartInfo installInfo = new ProcessStartInfo
-                {
-                    FileName = setupExe,
-                    Arguments = installArgs,
-                    Verb = "runas", // Elevation required
-                    UseShellExecute = true,
-                    CreateNoWindow = true
-                };
-
-                using (Process installProcess = Process.Start(installInfo))
-                {
-                    installProcess.WaitForExit();
-
-                    KeepLogFile("Installation finished with exit code: " + installProcess.ExitCode);
-                }
-                AddFirewallRule("SQL Server", 1433);
-            }
-            catch (Exception ex)
-            {
-
-                KeepLogFile("Error: " + ex.Message);
-            }
-            finally
-            {
-                if (File.Exists(bootstrapperPath)) File.Delete(bootstrapperPath);
-            }
-
-
-            return 1;
-        }
+        //    string bootstrapperPath = Path.Combine(localappdata, "SQL2022-SSEI-Expr.exe");
+        //    MessageBox.Show("Bootstrapper Path: " + bootstrapperPath);
+        //    string mediaPath = Path.Combine(localappdata, "SQL2022Media");
+        //    MessageBox.Show("Media Path: " + mediaPath);
+        //    //mediaPath = @"c:\sql2022";
+        //    //bootstrapperPath = Path.Combine(mediaPath, "SQL2022-SSEI-Expr.exe");
+        //    MessageBox.Show("Bootstrapper Path (Media): " + bootstrapperPath);
+        //    Directory.CreateDirectory(mediaPath);
 
 
 
-        private bool IsSqlInstanceInstalled(string instanceName)
-        {
-            string keyPath = @"SOFTWARE\Microsoft\Microsoft SQL Server\Instance Names\SQL";
-            using (RegistryKey key = Registry.LocalMachine.OpenSubKey(keyPath))
-            {
-                if (key != null)
-                {
-                    foreach (string name in key.GetValueNames())
-                    {
-                        if (name.Equals(instanceName, StringComparison.OrdinalIgnoreCase))
-                            return true;
-                    }
-                }
-            }
-            return false;
-        }
+        //    try
+        //    {
+        //        // Step 1: Download bootstrapper
+
+        //        KeepLogFile("Downloading SQL Server Express bootstrapper...");
+        //        using (WebClient client = new WebClient())
+        //        {
+        //            client.DownloadFile(bootstrapperUrl, bootstrapperPath);
+        //        }
+        //        MessageBox.Show("Bootstrapper downloaded: " + bootstrapperPath);
+
+
+        //        // Step 2: Download CAB media silently
+        //        KeepLogFile("Downloading full CAB media...");
+
+        //        string downloadArgs = $"/ACTION=DownloadMedia /MEDIATYPE=CAB /MEDIAPATH=\"{mediaPath}\" ";
+        //        ProcessStartInfo downloadInfo = new ProcessStartInfo
+        //        {
+        //            FileName = bootstrapperPath,
+        //            Arguments = downloadArgs,
+        //            Verb = "runas", // Elevation required
+        //            UseShellExecute = true, // Required for Verb
+        //            CreateNoWindow = true
+        //        };
+
+        //        using (Process downloadProcess = Process.Start(downloadInfo))
+        //        {
+        //            downloadProcess.WaitForExit();
+
+        //            KeepLogFile("Media download finished with exit code: " + downloadProcess.ExitCode);
+        //        }
+
+        //        // Validate CAB download
+        //        string setupExe = Path.Combine(mediaPath + @"\expressadv_enu", "setup.exe");
+        //        if (!File.Exists(setupExe))
+        //        {
+
+        //            KeepLogFile("Download failed: setup.exe not found in media path.");
+        //            return -1;
+        //        }
+
+        //        // Step 3: Run setup.exe silently
+        //        string installArgs = $"/Q /ACTION=Install /FEATURES=SQL /INSTANCENAME={instanceName} " +
+        //                             "/SECURITYMODE=SQL /SAPWD=arionsapwd " +
+        //                             "/SQLSVCACCOUNT=\"NT AUTHORITY\\NETWORK SERVICE\" " +
+        //                             "/SQLSYSADMINACCOUNTS=\"" + Environment.UserName + "\" " +
+        //                             "/IACCEPTSQLSERVERLICENSETERMS";
+        //        KeepLogFile("Starting silent installation...");
+
+        //        ProcessStartInfo installInfo = new ProcessStartInfo
+        //        {
+        //            FileName = setupExe,
+        //            Arguments = installArgs,
+        //            Verb = "runas", // Elevation required
+        //            UseShellExecute = true,
+        //            CreateNoWindow = true
+        //        };
+
+        //        using (Process installProcess = Process.Start(installInfo))
+        //        {
+        //            installProcess.WaitForExit();
+
+        //            KeepLogFile("Installation finished with exit code: " + installProcess.ExitCode);
+        //        }
+        //        AddFirewallRule("SQL Server", 1433);
+        //    }
+        //    catch (Exception ex)
+        //    {
+
+        //        KeepLogFile("Error: " + ex.Message);
+        //    }
+        //    finally
+        //    {
+        //        if (File.Exists(bootstrapperPath)) File.Delete(bootstrapperPath);
+        //    }
+
+
+        //    return 1;
+        //}
+
+
+
+        //private bool IsSqlInstanceInstalled(string instanceName)
+        //{
+        //    string keyPath = @"SOFTWARE\Microsoft\Microsoft SQL Server\Instance Names\SQL";
+        //    using (RegistryKey key = Registry.LocalMachine.OpenSubKey(keyPath))
+        //    {
+        //        if (key != null)
+        //        {
+        //            foreach (string name in key.GetValueNames())
+        //            {
+        //                if (name.Equals(instanceName, StringComparison.OrdinalIgnoreCase))
+        //                    return true;
+        //            }
+        //        }
+        //    }
+        //    return false;
+        //}
 
 
         // Scan subnet for reachable hosts
-        private List<string> ScanSubnet(string baseIp, int start, int end)
-        {
+        //private List<string> ScanSubnet(string baseIp, int start, int end)
+        //{
 
-            var servers = new ConcurrentBag<string>();
-            Parallel.For(start, end + 1, i =>
-            {
-                string ip = $"{baseIp}.{i}";
-                if (PingHost(ip)) servers.Add(ip);
-            });
-            return servers.ToList();
+        //    var servers = new ConcurrentBag<string>();
+        //    Parallel.For(start, end + 1, i =>
+        //    {
+        //        string ip = $"{baseIp}.{i}";
+        //        if (PingHost(ip)) servers.Add(ip);
+        //    });
+        //    return servers.ToList();
 
-        }
+        //}
 
-        private bool PingHost(string ip)
-        {
-            try
-            {
-                using (var ping = new Ping())
-                {
-                    var reply = ping.Send(ip, 100);
-                    return reply.Status == IPStatus.Success;
-                }
-            }
-            catch { return false; }
-        }
+        //private bool PingHost(string ip)
+        //{
+        //    try
+        //    {
+        //        using (var ping = new Ping())
+        //        {
+        //            var reply = ping.Send(ip, 100);
+        //            return reply.Status == IPStatus.Success;
+        //        }
+        //    }
+        //    catch { return false; }
+        //}
 
         // Check if SQL Server is reachable on any host
-        private bool IsSqlServerReachable(List<string> servers, string instance)
-        {
-            foreach (var server in servers)
-            {
-                string connectionString = $"Server={server}\\{instance};Integrated Security=True;Connection Timeout=3;";
-                try
-                {
-                    using (SqlConnection conn = new SqlConnection(connectionString))
-                    {
-                        conn.Open();
-                        KeepLogFile($"SQL Server found at {server}\\{instance}");
-                        return true;
-                    }
-                }
-                catch
-                {
-                    // Ignore and continue scanning
-                }
-            }
-            return false;
-        }
+        //private bool IsSqlServerReachable(List<string> servers, string instance)
+        //{
+        //    foreach (var server in servers)
+        //    {
+        //        string connectionString = $"Server={server}\\{instance};Integrated Security=True;Connection Timeout=3;";
+        //        try
+        //        {
+        //            using (SqlConnection conn = new SqlConnection(connectionString))
+        //            {
+        //                conn.Open();
+        //                KeepLogFile($"SQL Server found at {server}\\{instance}");
+        //                return true;
+        //            }
+        //        }
+        //        catch
+        //        {
+        //            // Ignore and continue scanning
+        //        }
+        //    }
+        //    return false;
+        //}
 
         // Add firewall rule for SQL Server
-        private void AddFirewallRule(string ruleName, int port)
-        {
+        //private void AddFirewallRule(string ruleName, int port)
+        //{
 
-            KeepLogFile("Adding firewall rule for SQL Server...");
-            string args = $"advfirewall firewall add rule name=\"{ruleName}\" dir=in action=allow protocol=TCP localport={port}";
-            ProcessStartInfo psi = new ProcessStartInfo("netsh", args)
-            {
-                Verb = "runas",
-                UseShellExecute = true,
-                CreateNoWindow = true
-            };
-            Process.Start(psi).WaitForExit();
+        //    KeepLogFile("Adding firewall rule for SQL Server...");
+        //    string args = $"advfirewall firewall add rule name=\"{ruleName}\" dir=in action=allow protocol=TCP localport={port}";
+        //    ProcessStartInfo psi = new ProcessStartInfo("netsh", args)
+        //    {
+        //        Verb = "runas",
+        //        UseShellExecute = true,
+        //        CreateNoWindow = true
+        //    };
+        //    Process.Start(psi).WaitForExit();
 
-            KeepLogFile("Firewall rule added.");
-        }
+        //    KeepLogFile("Firewall rule added.");
+        //}
 
 
 

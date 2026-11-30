@@ -1,6 +1,12 @@
-﻿// PjWrapperApi.cs
+﻿
+using SipPhones.Interop;
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Runtime.InteropServices;
+
+
+
 
 public static class PjWrapperApi
 {
@@ -173,5 +179,19 @@ public static class PjWrapperApi
 
     [DllImport("pjwrapper", CallingConvention = CallingConvention.Cdecl)]
     public static extern void pj_dump_call_media(int callId);
+
+    public static List<PjAudioDevice> GetAudioDevices()
+    {
+        var devices = new PjAudioDevice[128];
+
+        int count = PjNative.pj_get_audio_devices_PJMEDIA(
+            devices,
+            devices.Length);
+
+        if (count <= 0)
+            return new List<PjAudioDevice>();
+
+        return devices.Take(count).ToList();
+    }
 
 }

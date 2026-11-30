@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="CallCRM_Maui.Views.CallerDataPage"
+    Title="Caller Data">
+
+    <Grid Padding="10">
+
+        <CollectionView ItemsSource="{Binding Rows}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="0,5"
+                           Padding="10">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding}" />
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+
+</ContentPage>
+    <!--<Window x:Class="CallerIDClient.Views.CallerDataWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:CallerIDClient.Views"
+        mc:Ignorable="d"
+        Title="CallerDataWindow" Height="450" Width="800">
+    <Grid>
+        
+            <DataGrid  x:Name="CallerDataGrid" AutoGenerateColumns="True" IsReadOnly="True" />
+        
+    </Grid>
+</Window>-->

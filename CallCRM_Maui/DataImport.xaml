@@ -1,0 +1,150 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:CallCRM_Maui"
+    xmlns:resources="clr-namespace:CallCRM_Maui.Properties"
+xmlns:resx="clr-namespace:CallCRM_Maui.Properties"
+    x:Class="CallCRM_Maui.DataImport">
+
+    <Grid Margin="15">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+
+        <Border Grid.Row="0" Background="White" Padding="15" Margin="0,0,0,12">
+
+
+            <VerticalStackLayout>
+
+                <Label Text="{x:Static resources:Resource.ImportData}" FontSize="22" FontAttributes="Bold" TextColor="#111827"/>
+
+                <Label Text="Επιλέξτε το αρχείο Excel και αντιστοιχίστε τα πεδία δεδομένων." TextColor="#6B7280" Margin="0,5,0,0"/>
+
+            </VerticalStackLayout>
+
+        </Border>
+
+        <!-- File Selection -->
+
+        <Border Grid.Row="1" Background="White" Padding="15" Margin="0,0,0,12">
+
+
+            <Grid>
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="120"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <Label Grid.Column="0" Text="{x:Static resx:Resource.ImportContactsFile}" VerticalOptions="Center" FontAttributes="Bold"/>
+
+                <Entry Grid.Column="1" Height="36" VerticalOptions="Center" Text="{Binding FileName}"/>
+
+                <Button Grid.Column="2" Width="40" Height="36" Margin="10,0,0,0" x:Name="ChooseFile" Text="..." Clicked="ChooseFile_Click"/>
+
+            </Grid>
+
+        </Border>
+
+        <!-- Properties Mapping -->
+
+        <Border Grid.Row="2" Background="White" Padding="15">
+
+
+            <Grid>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <Label Text="Αντιστοίχιση Πεδίων" FontSize="16" FontAttributes="Bold" Margin="0,0,0,10"/>
+
+
+                <CollectionView Grid.Row="1" x:Name="PropertyColumnMappingList" ItemsSource="{Binding Properties}">
+
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <local:PropertyColumnMapping />
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+
+                </CollectionView>
+
+
+                <!--<ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+
+                    <ItemsControl x:Name="PropertyColumnMappingList" ItemsSource="{Binding Properties}">
+
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <local:PropertyColumnMapping/>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+
+                    </ItemsControl>
+
+                </ScrollViewer>-->
+
+            </Grid>
+
+        </Border>
+
+        <!-- Footer -->
+
+        <Grid Grid.Row="3"
+              Margin="0,12,0,0">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- New Field -->
+
+            <HorizontalStackLayout >
+
+                <Label Text="{x:Static resources:Resource.NewTag}" VerticalOptions="Center" Margin="0,0,10,0" FontAttributes="Bold"/>
+
+                <Entry Width="250" Height="36" VerticalOptions="Center" Text="{Binding NewPropertyName, Mode=TwoWay}"/>
+
+                <Button x:Name="AddProperty" Width="36" Height="36" Margin="10,0,0,0" Clicked="AddProperty_Click" Text="+"/>
+
+            </HorizontalStackLayout>
+
+            <!-- Import Button -->
+
+            <Button Grid.Column="1" x:Name="Import" WidthRequest="180" HeightRequest="42" Clicked="Import_Click" Text="{x:Static resx:Resource.ImporrtContactsImportButton}" BackgroundColor="#2563EB" TextColor="White" CornerRadius="10" FontAttributes="Bold" />
+            
+            <!--<Button Grid.Column="1" x:Name="Import" WidthRequest="180" HeightRequest="42" Clicked="Import_Click" Text="{x:Static resx:Resource.ImporrtContactsImportButton}" Background="#2563EB" TextColor="White" BorderThickness="0" FontAttributes="Bold">
+
+                <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="10">
+                            <ContentPresenter HorizontalOptions="Center" VerticalOptions="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Button.Template>
+
+            </Button>-->
+
+        </Grid>
+
+    </Grid>
+
+</ContentPage>

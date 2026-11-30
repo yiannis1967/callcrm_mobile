@@ -1,0 +1,63 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="CallCRM_Maui.EnterTransferToNumberPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:CallCRM_Maui"
+    BackgroundColor="#F5F7FA"
+    Title="Transfer Call"
+    xmlns:resx="clr-namespace:CallCRM_Maui.Properties">
+    
+
+    <Grid Margin="20">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0"
+                BackgroundColor="White"
+                StrokeShape="RoundRectangle 16"
+                Padding="20"
+                Margin="0,0,0,15">
+
+            <Border.Shadow>
+                <Shadow    Brush="Black"    Radius="15"    Offset="0,0"    Opacity="0.10" />
+            </Border.Shadow>
+
+            <VerticalStackLayout>
+
+                <Label Text="{x:Static resx:Resource.SipPhoneTransfer}"
+                           FontSize="24"
+                           FontAttributes="Bold"
+                           TextColor="#1F2937" />
+
+                <Label Text="{x:Static resx:Resource.EnterTransferToNumberText}"
+                           FontSize="13"
+                           TextColor="#6B7280"
+                           Margin="0,6,0,0" />
+
+            </VerticalStackLayout>
+
+        </Border>
+
+        <!-- Keypad Card -->
+        <Border Grid.Row="1"
+                BackgroundColor="White"
+                StrokeShape="RoundRectangle 16"
+                Padding="15">
+
+            <Border.Shadow>
+                <Shadow Brush="Black" Radius="20"    Offset="0,0"    Opacity="0.12" />
+            </Border.Shadow>
+
+            <local:PhoneKeyboard x:Name="phoneKeyBoard"/>
+
+        </Border>
+
+    </Grid>
+
+</ContentPage>
+   

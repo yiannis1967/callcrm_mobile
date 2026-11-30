@@ -1,14 +1,42 @@
-<?xml version="1.0" encoding="UTF-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
+
 <Shell
     x:Class="CallCRM_Maui.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:local="clr-namespace:CallCRM_Maui"
-    Title="CallCRM_Maui">
+    xmlns:views="clr-namespace:CallCRM_Maui"
+    Title="CallCRM">
 
-    <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+    <Shell.FlyoutHeader>
+        <VerticalStackLayout
+            Padding="20"
+            BackgroundColor="#2563EB">
+
+            <Label
+                Text="CallCRM"
+                FontSize="24"
+                FontAttributes="Bold"
+                TextColor="White" />
+
+        </VerticalStackLayout>
+    </Shell.FlyoutHeader>
+
+    <FlyoutItem Title="Home">
+        <ShellContent
+            Title="Home"
+            ContentTemplate="{DataTemplate views:MainPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Settings">
+        <ShellContent
+            Title="Settings"
+            ContentTemplate="{DataTemplate views:SipSettingsWindow}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Import Contacts">
+        <ShellContent
+            Title="Import Contacts"
+            ContentTemplate="{DataTemplate views:ImportContacts}" />
+    </FlyoutItem>
 
 </Shell>

@@ -144,37 +144,77 @@ void pj_request_answer(int call_id, int code)
 //
 //}
 
+//extern "C" __declspec(dllexport)
+//int pj_get_audio_devices_PJMEDIA(PjAudioDevice* outDevices, int maxCount)
+//{
+//	unsigned count = pjmedia_snd_get_dev_count();
+//	int written = 0;
+//
+//	for (unsigned i = 0; i < count && written < maxCount; ++i)
+//	{
+//		const pjmedia_snd_dev_info* info = pjmedia_snd_get_dev_info(i);
+//		if (!info)
+//			continue;
+//
+//		outDevices[written].index = (int)i;
+//
+//		strncpy(
+//			outDevices[written].name,
+//			info->name,
+//			sizeof(outDevices[written].name) - 1
+//		);
+//		outDevices[written].name[sizeof(outDevices[written].name) - 1] = '\0';
+//
+//		outDevices[written].has_input = info->input_count > 0;
+//		outDevices[written].has_output = info->output_count > 0;
+//
+//		++written;
+//	}
+//
+//	return written;
+//}
+
 extern "C" __declspec(dllexport)
 int pj_get_audio_devices_PJMEDIA(PjAudioDevice* outDevices, int maxCount)
 {
-	unsigned count = pjmedia_snd_get_dev_count();
+	unsigned count = pjmedia_aud_dev_count();
+
+
+
 	int written = 0;
 
 	for (unsigned i = 0; i < count && written < maxCount; ++i)
 	{
-		const pjmedia_snd_dev_info* info = pjmedia_snd_get_dev_info(i);
-		if (!info)
+		pjmedia_aud_dev_info info;
+
+		if (pjmedia_aud_dev_get_info(i, &info) != PJ_SUCCESS)
+		{
 			continue;
+		}
 
 		outDevices[written].index = (int)i;
 
 		strncpy(
 			outDevices[written].name,
-			info->name,
-			sizeof(outDevices[written].name) - 1
-		);
-		outDevices[written].name[sizeof(outDevices[written].name) - 1] = '\0';
+			info.name,
+			sizeof(outDevices[written].name) - 1);
 
-		outDevices[written].has_input = info->input_count > 0;
-		outDevices[written].has_output = info->output_count > 0;
+		outDevices[written]
+			.name[
+				sizeof(outDevices[written].name) - 1
+			] = '\0';
+
+		outDevices[written].has_input =
+			info.input_count > 0;
+
+		outDevices[written].has_output =
+			info.output_count > 0;
 
 		++written;
 	}
 
 	return written;
 }
-
-
 
 static bool g_is_registered = false;
 

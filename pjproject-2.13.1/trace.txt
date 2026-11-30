@@ -1,0 +1,610 @@
++ F=configure-android
++ IS_USING_LLVM=0
++ test --use-ndk-cflags = --help -o --use-ndk-cflags = -h
++ test x/d/android-ndk/android-ndk-r21e = x
++ test '!' -e /d/android-ndk/android-ndk-r21e
+++ sed -n -E 's/^Pkg.Revision *= *([0-9]+).*/\1/p' /d/android-ndk/android-ndk-r21e/source.properties
++ NDK_VER=21
++ test xandroid-29 = x
++ test xarm64-v8a = x
++ test arm64-v8a = x86_64
++ test arm64-v8a = mips64
++ USR_LIB=/usr/lib
++ test --use-ndk-cflags = --use-ndk-cflags
++ test --use-ndk-cflags = --use-ndk-cflags
++ shift
++ ADD_CFLAGS=0
++ ADD_CXXFLAGS=0
++ ADD_LDFLAGS=0
++ ADD_NDK_TOOLCHAIN=0
++ ADD_NDK_TARGET=0
++ test x = x
++ IGNORE_CFLAGS='\-M\|\-f*stack\|\-f*alias\|\-\<g\>\|\-DNDEBUG\|\-O'
++ test x = x
++ IGNORE_CPPFLAGS='\-M\|\-f*stack\|\-f*alias\|\-\<g\>\|\-DNDEBUG\|\-O\|\-std\='
++ test -f /d/android-ndk/android-ndk-r21e/build/ndk-build
++ NDK_BUILD=/d/android-ndk/android-ndk-r21e/build/ndk-build
+++ /d/android-ndk/android-ndk-r21e/build/ndk-build -n -C pjsip-apps/src/samples/android_sample APP_PLATFORM=android-29 APP_ABI=arm64-v8a
++ NDK_OUT=$'ERROR: Cannot find \'make\' program. Please install Cygwin make package\nor define the GNUMAKE variable to point to it.'
++ test '!' $'ERROR: Cannot find \'make\' program. Please install Cygwin make package\nor define the GNUMAKE variable to point to it.'
++ for i in $NDK_OUT
++ test 0 = 1
++ test 0 = 1
++ test 0 = 1
++ test x = x
+++ echo ERROR:
+++ grep gcc
+++ echo ERROR:
+++ grep clang
++ test x '!=' x -o x '!=' x
++ test x = x
+++ echo ERROR:
+++ grep g++
++ test x '!=' x
++ test x = x
+++ echo ERROR:
+++ grep '\-\<shared\>'
++ test x '!=' x
+++ echo ERROR:
+++ grep '\-\<ar\>'
++ test x = x -a x '!=' x -a x '!=' x
+++ echo ERROR:
+++ grep '\-\<ranlib\>'
++ test x = x -a x '!=' x -a x '!=' x
++ test x = x
+++ echo ERROR:
+++ grep libc++_shared.so
++ test x '!=' x
++ for i in $NDK_OUT
++ test 0 = 1
++ test 0 = 1
++ test 0 = 1
++ test x = x
+++ echo Cannot
+++ grep gcc
+++ echo Cannot
+++ grep clang
++ test x '!=' x -o x '!=' x
++ test x = x
+++ echo Cannot
+++ grep g++
++ test x '!=' x
++ test x = x
+++ echo Cannot
+++ grep '\-\<shared\>'
++ test x '!=' x
+++ echo Cannot
+++ grep '\-\<ar\>'
++ test x = x -a x '!=' x -a x '!=' x
+++ echo Cannot
+++ grep '\-\<ranlib\>'
++ test x = x -a x '!=' x -a x '!=' x
++ test x = x
+++ echo Cannot
+++ grep libc++_shared.so
++ test x '!=' x
++ for i in $NDK_OUT
++ test 0 = 1
++ test 0 = 1
++ test 0 = 1
++ test x = x
+++ echo find
+++ grep gcc
+++ echo find
+++ grep clang
++ test x '!=' x -o x '!=' x
++ test x = x
+++ echo find
+++ grep g++
++ test x '!=' x
++ test x = x
+++ echo find
+++ grep '\-\<shared\>'
++ test x '!=' x
+++ echo find
+++ grep '\-\<ar\>'
++ test x = x -a x '!=' x -a x '!=' x
+++ echo find
+++ grep '\-\<ranlib\>'
++ test x = x -a x '!=' x -a x '!=' x
++ test x = x
+++ echo find
+++ grep libc++_shared.so
++ test x '!=' x
++ for i in $NDK_OUT
++ test 0 = 1
++ test 0 = 1
++ test 0 = 1
++ test x = x
+++ echo ''\''make'\'''
+++ grep gcc
+++ echo ''\''make'\'''
+++ grep clang
++ test x '!=' x -o x '!=' x
++ test x = x
+++ echo ''\''make'\'''
+++ grep g++
++ test x '!=' x
++ test x = x
+++ echo ''\''make'\'''
+++ grep '\-\<shared\>'
++ test x '!=' x
+++ echo ''\''make'\'''
+++ grep '\-\<ar\>'
++ test x = x -a x '!=' x -a x '!=' x
+++ echo ''\''make'\'''
+++ grep '\-\<ranlib\>'
++ test x = x -a x '!=' x -a x '!=' x
++ test x = x
+++ echo ''\''make'\'''
+++ grep libc++_shared.so
++ test x '!=' x
++ for i in $NDK_OUT
++ test 0 = 1
++ test 0 = 1
++ test 0 = 1
++ test x = x
+++ echo program.
+++ grep gcc
+++ echo program.
+++ grep clang
++ test x '!=' x -o x '!=' x
++ test x = x
+++ echo program.
+++ grep g++
++ test x '!=' x
++ test x = x
+++ echo program.
+++ grep '\-\<shared\>'
++ test x '!=' x
+++ echo program.
+++ grep '\-\<ar\>'
++ test x = x -a x '!=' x -a x '!=' x
+++ echo program.
+++ grep '\-\<ranlib\>'
++ test x = x -a x '!=' x -a x '!=' x
++ test x = x
+++ echo program.
+++ grep libc++_shared.so
++ test x '!=' x
++ for i in $NDK_OUT
++ test 0 = 1
++ test 0 = 1
++ test 0 = 1
++ test x = x
+++ echo Please
+++ grep gcc
+++ echo Please
+++ grep clang
++ test x '!=' x -o x '!=' x
++ test x = x
+++ echo Please
+++ grep g++
++ test x '!=' x
++ test x = x
+++ echo Please
+++ grep '\-\<shared\>'
++ test x '!=' x
+++ echo Please
+++ grep '\-\<ar\>'
++ test x = x -a x '!=' x -a x '!=' x
+++ echo Please
+++ grep '\-\<ranlib\>'
++ test x = x -a x '!=' x -a x '!=' x
++ test x = x
+++ echo Please
+++ grep libc++_shared.so
++ test x '!=' x
++ for i in $NDK_OUT
++ test 0 = 1
++ test 0 = 1
++ test 0 = 1
++ test x = x
+++ echo install
+++ grep gcc
+++ echo install
+++ grep clang
++ test x '!=' x -o x '!=' x
++ test x = x
+++ echo install
+++ grep g++
++ test x '!=' x
++ test x = x
+++ echo install
+++ grep '\-\<shared\>'
++ test x '!=' x
+++ echo install
+++ grep '\-\<ar\>'
++ test x = x -a x '!=' x -a x '!=' x
+++ echo install
+++ grep '\-\<ranlib\>'
++ test x = x -a x '!=' x -a x '!=' x
++ test x = x
+++ echo install
+++ grep libc++_shared.so
++ test x '!=' x
++ for i in $NDK_OUT
++ test 0 = 1
++ test 0 = 1
++ test 0 = 1
++ test x = x
+++ echo Cygwin
+++ grep gcc
+++ echo Cygwin
+++ grep clang
++ test x '!=' x -o x '!=' x
++ test x = x
+++ echo Cygwin
+++ grep g++
++ test x '!=' x
++ test x = x
+++ echo Cygwin
+++ grep '\-\<shared\>'
++ test x '!=' x
+++ echo Cygwin
+++ grep '\-\<ar\>'
++ test x = x -a x '!=' x -a x '!=' x
+++ echo Cygwin
+++ grep '\-\<ranlib\>'
++ test x = x -a x '!=' x -a x '!=' x
++ test x = x
+++ echo Cygwin
+++ grep libc++_shared.so
++ test x '!=' x
++ for i in $NDK_OUT
++ test 0 = 1
++ test 0 = 1
++ test 0 = 1
++ test x = x
+++ echo make
+++ grep gcc
+++ echo make
+++ grep clang
++ test x '!=' x -o x '!=' x
++ test x = x
+++ echo make
+++ grep g++
++ test x '!=' x
++ test x = x
+++ echo make
+++ grep '\-\<shared\>'
++ test x '!=' x
+++ echo make
+++ grep '\-\<ar\>'
++ test x = x -a x '!=' x -a x '!=' x
+++ echo make
+++ grep '\-\<ranlib\>'
++ test x = x -a x '!=' x -a x '!=' x
++ test x = x
+++ echo make
+++ grep libc++_shared.so
++ test x '!=' x
++ for i in $NDK_OUT
++ test 0 = 1
++ test 0 = 1
++ test 0 = 1
++ test x = x
+++ echo package
+++ grep gcc
+++ echo package
+++ grep clang
++ test x '!=' x -o x '!=' x
++ test x = x
+++ echo package
+++ grep g++
++ test x '!=' x
++ test x = x
+++ echo package
+++ grep '\-\<shared\>'
++ test x '!=' x
+++ echo package
+++ grep '\-\<ar\>'
++ test x = x -a x '!=' x -a x '!=' x
+++ echo package
+++ grep '\-\<ranlib\>'
++ test x = x -a x '!=' x -a x '!=' x
++ test x = x
+++ echo package
+++ grep libc++_shared.so
++ test x '!=' x
++ for i in $NDK_OUT
++ test 0 = 1
++ test 0 = 1
++ test 0 = 1
++ test x = x
+++ echo or
+++ grep gcc
+++ echo or
+++ grep clang
++ test x '!=' x -o x '!=' x
++ test x = x
+++ echo or
+++ grep g++
++ test x '!=' x
++ test x = x
+++ echo or
+++ grep '\-\<shared\>'
++ test x '!=' x
+++ echo or
+++ grep '\-\<ar\>'
++ test x = x -a x '!=' x -a x '!=' x
+++ echo or
+++ grep '\-\<ranlib\>'
++ test x = x -a x '!=' x -a x '!=' x
++ test x = x
+++ echo or
+++ grep libc++_shared.so
++ test x '!=' x
++ for i in $NDK_OUT
++ test 0 = 1
++ test 0 = 1
++ test 0 = 1
++ test x = x
+++ echo define
+++ grep gcc
+++ echo define
+++ grep clang
++ test x '!=' x -o x '!=' x
++ test x = x
+++ echo define
+++ grep g++
++ test x '!=' x
++ test x = x
+++ echo define
+++ grep '\-\<shared\>'
++ test x '!=' x
+++ echo define
+++ grep '\-\<ar\>'
++ test x = x -a x '!=' x -a x '!=' x
+++ echo define
+++ grep '\-\<ranlib\>'
++ test x = x -a x '!=' x -a x '!=' x
++ test x = x
+++ echo define
+++ grep libc++_shared.so
++ test x '!=' x
++ for i in $NDK_OUT
++ test 0 = 1
++ test 0 = 1
++ test 0 = 1
++ test x = x
+++ echo the
+++ grep gcc
+++ echo the
+++ grep clang
++ test x '!=' x -o x '!=' x
++ test x = x
+++ echo the
+++ grep g++
++ test x '!=' x
++ test x = x
+++ echo the
+++ grep '\-\<shared\>'
++ test x '!=' x
+++ echo the
+++ grep '\-\<ar\>'
++ test x = x -a x '!=' x -a x '!=' x
+++ echo the
+++ grep '\-\<ranlib\>'
++ test x = x -a x '!=' x -a x '!=' x
++ test x = x
+++ echo the
+++ grep libc++_shared.so
++ test x '!=' x
++ for i in $NDK_OUT
++ test 0 = 1
++ test 0 = 1
++ test 0 = 1
++ test x = x
+++ echo GNUMAKE
+++ grep gcc
+++ echo GNUMAKE
+++ grep clang
++ test x '!=' x -o x '!=' x
++ test x = x
+++ echo GNUMAKE
+++ grep g++
++ test x '!=' x
++ test x = x
+++ echo GNUMAKE
+++ grep '\-\<shared\>'
++ test x '!=' x
+++ echo GNUMAKE
+++ grep '\-\<ar\>'
++ test x = x -a x '!=' x -a x '!=' x
+++ echo GNUMAKE
+++ grep '\-\<ranlib\>'
++ test x = x -a x '!=' x -a x '!=' x
++ test x = x
+++ echo GNUMAKE
+++ grep libc++_shared.so
++ test x '!=' x
++ for i in $NDK_OUT
++ test 0 = 1
++ test 0 = 1
++ test 0 = 1
++ test x = x
+++ echo variable
+++ grep gcc
+++ echo variable
+++ grep clang
++ test x '!=' x -o x '!=' x
++ test x = x
+++ echo variable
+++ grep g++
++ test x '!=' x
++ test x = x
+++ echo variable
+++ grep '\-\<shared\>'
++ test x '!=' x
+++ echo variable
+++ grep '\-\<ar\>'
++ test x = x -a x '!=' x -a x '!=' x
+++ echo variable
+++ grep '\-\<ranlib\>'
++ test x = x -a x '!=' x -a x '!=' x
++ test x = x
+++ echo variable
+++ grep libc++_shared.so
++ test x '!=' x
++ for i in $NDK_OUT
++ test 0 = 1
++ test 0 = 1
++ test 0 = 1
++ test x = x
+++ echo to
+++ grep gcc
+++ echo to
+++ grep clang
++ test x '!=' x -o x '!=' x
++ test x = x
+++ echo to
+++ grep g++
++ test x '!=' x
++ test x = x
+++ echo to
+++ grep '\-\<shared\>'
++ test x '!=' x
+++ echo to
+++ grep '\-\<ar\>'
++ test x = x -a x '!=' x -a x '!=' x
+++ echo to
+++ grep '\-\<ranlib\>'
++ test x = x -a x '!=' x -a x '!=' x
++ test x = x
+++ echo to
+++ grep libc++_shared.so
++ test x '!=' x
++ for i in $NDK_OUT
++ test 0 = 1
++ test 0 = 1
++ test 0 = 1
++ test x = x
+++ echo point
+++ grep gcc
+++ echo point
+++ grep clang
++ test x '!=' x -o x '!=' x
++ test x = x
+++ echo point
+++ grep g++
++ test x '!=' x
++ test x = x
+++ echo point
+++ grep '\-\<shared\>'
++ test x '!=' x
+++ echo point
+++ grep '\-\<ar\>'
++ test x = x -a x '!=' x -a x '!=' x
+++ echo point
+++ grep '\-\<ranlib\>'
++ test x = x -a x '!=' x -a x '!=' x
++ test x = x
+++ echo point
+++ grep libc++_shared.so
++ test x '!=' x
++ for i in $NDK_OUT
++ test 0 = 1
++ test 0 = 1
++ test 0 = 1
++ test x = x
+++ echo to
+++ grep gcc
+++ echo to
+++ grep clang
++ test x '!=' x -o x '!=' x
++ test x = x
+++ echo to
+++ grep g++
++ test x '!=' x
++ test x = x
+++ echo to
+++ grep '\-\<shared\>'
++ test x '!=' x
+++ echo to
+++ grep '\-\<ar\>'
++ test x = x -a x '!=' x -a x '!=' x
+++ echo to
+++ grep '\-\<ranlib\>'
++ test x = x -a x '!=' x -a x '!=' x
++ test x = x
+++ echo to
+++ grep libc++_shared.so
++ test x '!=' x
++ for i in $NDK_OUT
++ test 0 = 1
++ test 0 = 1
++ test 0 = 1
++ test x = x
+++ echo it.
+++ grep gcc
+++ echo it.
+++ grep clang
++ test x '!=' x -o x '!=' x
++ test x = x
+++ echo it.
+++ grep g++
++ test x '!=' x
++ test x = x
+++ echo it.
+++ grep '\-\<shared\>'
++ test x '!=' x
+++ echo it.
+++ grep '\-\<ar\>'
++ test x = x -a x '!=' x -a x '!=' x
+++ echo it.
+++ grep '\-\<ranlib\>'
++ test x = x -a x '!=' x -a x '!=' x
++ test x = x
+++ echo it.
+++ grep libc++_shared.so
++ test x '!=' x
+++ echo
+++ sed -e 's/.*\/toolchains\/\([^\/]*\).*/\1/'
++ TARGET_HOST=
+++ echo
+++ sed -e 's/\-[0-9\.]*$//'
++ TARGET_HOST=
++ test '' = llvm
+++ echo
+++ grep linux-android
++ test x = x
++ TARGET_HOST=-linux-android
++ test x = x
++ test x = x
+++ dirname ''
++ NDK_CC_DIR=.
+++ find . -name '*ar'
+++ grep -m 1 -v gcc
++ NDK_AR=./pjsip-apps/src/pjsua/android/gradle/wrapper/gradle-wrapper.jar
++ export LDFLAGS=
++ LDFLAGS=
++ test x = x
++ NDK_RANLIB='./pjsip-apps/src/pjsua/android/gradle/wrapper/gradle-wrapper.jar s'
++ TC_AR=./pjsip-apps/src/pjsua/android/gradle/wrapper/gradle-wrapper.jar
++ TC_RANLIB='./pjsip-apps/src/pjsua/android/gradle/wrapper/gradle-wrapper.jar s'
++ test x./pjsip-apps/src/pjsua/android/gradle/wrapper/gradle-wrapper.jar '!=' x -a 'x./pjsip-apps/src/pjsua/android/gradle/wrapper/gradle-wrapper.jar s' '!=' x
++ export AR=./pjsip-apps/src/pjsua/android/gradle/wrapper/gradle-wrapper.jar
++ AR=./pjsip-apps/src/pjsua/android/gradle/wrapper/gradle-wrapper.jar
++ export 'RANLIB=./pjsip-apps/src/pjsua/android/gradle/wrapper/gradle-wrapper.jar s'
++ RANLIB='./pjsip-apps/src/pjsua/android/gradle/wrapper/gradle-wrapper.jar s'
++ export TARGET_ABI=arm64-v8a
++ TARGET_ABI=arm64-v8a
++ export CC=
++ CC=
++ export CXX=
++ CXX=
++ export CPPFLAGS=
++ CPPFLAGS=
++ export 'CFLAGS=  '
++ CFLAGS='  '
++ export 'CXXFLAGS= '
++ CXXFLAGS=' '
++ export 'LDFLAGS= '
++ LDFLAGS=' '
++ export LIBS=
++ LIBS=
++ test x = x
++ echo 'configure-android error: compiler not found, please check environment settings (TARGET_ABI, etc)'
+configure-android error: compiler not found, please check environment settings (TARGET_ABI, etc)
++ exit 1
