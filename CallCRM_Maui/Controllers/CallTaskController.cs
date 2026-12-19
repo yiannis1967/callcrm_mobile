@@ -195,7 +195,7 @@ namespace CallCRM_Maui.Controllers
                 {
 
 
-                    (App.Current as App).KeepLogFile($"{DateTime.Now}: User already exists: {username} Count={count}\r\n");
+                    App.KeepLogFile($"{DateTime.Now}: User already exists: {username} Count={count}\r\n");
                     return false;
 
                 }
@@ -206,7 +206,7 @@ namespace CallCRM_Maui.Controllers
                 if (user == null)
                 {
                     //MessageBox.Show($"Αυτό το μήνυμα δεν πρέπει να το βλέπετε. Καλέστε άμεσα = {username}");
-                    (App.Current as App).KeepLogFile($"{DateTime.Now}: INSERTING {username}\r\n" + $"{Environment.StackTrace}\r\n\r\n");
+                    App.KeepLogFile($"{DateTime.Now}: INSERTING {username}\r\n" + $"{Environment.StackTrace}\r\n\r\n");
                     user = new CallerIDEntities.User();
                     user.Password = password;
                     user.UserName = username;
@@ -280,11 +280,11 @@ namespace CallCRM_Maui.Controllers
                     // New to get all tasks for the calling number, even if they are completed but taskdate is bigger than today
                     var callerTask = database.CallerTask.Where(x => (x.Phone == callingNumber || x.MobilePhone == callingNumber || x.ExtraPhone == callingNumber) && (x.TaskDate > DateTime.Today || x.CallUID == null)).FirstOrDefault();
 
-                    (App.Current as App).KeepLogFile($"callingNumber : {callingNumber} CallUID : -{callerTask?.CallUID}- taskDate : -{callerTask?.TaskDate}-");
+                    App.KeepLogFile($"callingNumber : {callingNumber} CallUID : -{callerTask?.CallUID}- taskDate : -{callerTask?.TaskDate}-");
 
                     if (callerTask == null)
                         return null;
-                    (App.Current as App).KeepLogFile($"callerTask: ");
+                    App.KeepLogFile($"callerTask: ");
 
                     //return callerTask;
                     return new CallerTask

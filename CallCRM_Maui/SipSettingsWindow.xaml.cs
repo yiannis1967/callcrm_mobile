@@ -21,6 +21,8 @@ using System.Xml.Linq;
 using static CallCRM_Maui.DatabaseConfig;
 using Process = System.Diagnostics.Process;
 using SipPhones.Interop;
+using Application = Microsoft.Maui.Controls.Application;
+using SoftwareLockNet;
 
 namespace CallCRM_Maui
 {
@@ -29,6 +31,35 @@ namespace CallCRM_Maui
     /// </summary>
     public partial class SipSettingsWindow : ContentPage, INotifyPropertyChanged
     {
+        public SipClientSettings sipClientSettings => SipClientSettings.Current;
+
+        private List<PjAudioDevice> _audioOutDevices = new();
+        private List<PjAudioDevice> _audioInDevices = new();
+
+        public List<PjAudioDevice> AudioOutDevices
+        {
+            get => _audioOutDevices;
+            set
+            {
+                if (ReferenceEquals(_audioOutDevices, value))
+                    return;
+
+                _audioOutDevices = value;
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(AudioOutDevices)));
+            }
+        }
+
+        public List<PjAudioDevice> AudioInDevices
+        {
+            get => _audioInDevices;
+            set
+            {
+                if (ReferenceEquals(_audioInDevices, value))
+                    return;
+                _audioInDevices = value;
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(AudioInDevices)));
+            }
+        }
         public SipSettingsWindow()
         {
             InitializeComponent();
@@ -36,15 +67,7 @@ namespace CallCRM_Maui
 
             //sipClientSettings = SipClientSettings.Current;
             //DataContext = this;
-            try
-            {
-                BindingContext = this;
-            }
-            catch (Exception errr)
-            {
-
-
-            }
+            
 
             XDocument promptsDoc = XDocument.Load("https://asfameazure.blob.core.windows.net/applications/CallCRM/prompts.xml");
             List<string> prompts = promptsDoc.Descendants("Prompts").Elements().Select(x => x.Name.LocalName).ToList();
@@ -59,35 +82,108 @@ namespace CallCRM_Maui
 
 
 
-            AudioInDevice = SipClientSettings.Current.AudioInDevice;
-            AudioOutDevice = SipClientSettings.Current.AudioOutDevice;
+            //AudioInDevice = SipClientSettings.Current.AudioInDevice;
+            //AudioOutDevice = SipClientSettings.Current.AudioOutDevice;
 
             string path = Path.Combine(AppContext.BaseDirectory, "pjwrapper.dll");
 
-            Debug.WriteLine(path);
-            Debug.WriteLine(File.Exists(path));
-
+            App.KeepLogFile(path);
+            App.KeepLogFile(File.Exists(path).ToString());
 
             try
             {
-                var devices = PjWrapperApi.GetAudioDevices();
+                //var devices = PjWrapperApi.GetAudioDevices(SipClientSettings.Current.STUNServerDetail, SipClientSettings.Current.UseICE, SipClientSettings.Current.CreateLogs);
+                var devices = SipClientSettings.Current.AudioDevices;
+                // Default microphone
+                var defaultInput = new PjAudioDevice
+                {
+                    index = -1,
+                    name = "System Default",
+                    has_input = 1,
+                    has_output = 0
+                };
 
-                AudioOutDevices = devices
-                    .Where(d => d.has_output != 0)
-                        .ToList();
+                // Default speakers
+                var defaultOutput = new PjAudioDevice
+                {
+                    index = -1,
+                    name = "System Default",
+                    has_input = 0,
+                    has_output = 1
+                };
 
                 AudioInDevices = devices
                     .Where(d => d.has_input != 0)
-                        .ToList();
+                    .ToList();
 
+                AudioOutDevices = devices
+                    .Where(d => d.has_output != 0)
+                    .ToList();
+
+                // Default is always the first option.
+                AudioInDevices.Insert(0, defaultInput);
+                AudioOutDevices.Insert(0, defaultOutput);
+
+                // Preserve configured microphone even if disconnected.
+                var savedInput = SipClientSettings.Current.AudioInDevice;
+
+                if (savedInput.HasValue &&
+                    !AudioInDevices.Any(d =>
+                        d.name == savedInput.Value.name))
+                {
+                    var missing = savedInput.Value;
+                    missing.name += " (Unavailable)";
+                    AudioInDevices.Add(missing);
+                }
+
+                // Preserve configured speakers even if disconnected.
+                var savedOutput = SipClientSettings.Current.AudioOutDevice;
+
+                if (savedOutput.HasValue &&
+                    !AudioOutDevices.Any(d =>
+                        d.name == savedOutput.Value.name))
+                {
+                    var missing = savedOutput.Value;
+                    missing.name += " (Unavailable)";
+                    AudioOutDevices.Add(missing);
+                }
+
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(AudioInDevices)));
+
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(AudioOutDevices)));
+
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(AudioInDevice)));
+
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(AudioOutDevice)));
             }
             catch (Exception err)
             {
-
-
+                Debug.WriteLine(err.ToString());
             }
+            //try
+            //{
+            //    var devices = PjWrapperApi.GetAudioDevices();
+
+            //    AudioOutDevices = devices
+            //        .Where(d => d.has_output != 0)
+            //            .ToList();
+
+            //    AudioInDevices = devices
+            //        .Where(d => d.has_input != 0)
+            //            .ToList();
 
 
+            //    int a = AudioOutDevices.Count;
+            //    int b = AudioInDevices.Count;
+
+            //}
+            //catch (Exception err)
+            //{
+
+
+            //}
+
+            BindingContext = this;
 
             LoadCodecs();
 
@@ -101,16 +197,38 @@ namespace CallCRM_Maui
 
 
             LoadCultures();
+
         }
 
-        public List<PjAudioDevice> AudioOutDevices { get; set; }
-        public List<PjAudioDevice> AudioInDevices { get; set; }
+        //public List<PjAudioDevice> AudioOutDevices { get; set; }
+        //public List<PjAudioDevice> AudioInDevices { get; set; }
         protected override async void OnAppearing()
         {
             base.OnAppearing();
 
             await LoadData();
         }
+
+
+
+        private readonly TaskCompletionSource<bool> _tcs = new();
+
+        public Task<bool> ResultTask => _tcs.Task;
+
+        private async void Save_Clicked(object sender, EventArgs e)
+        {
+            _tcs.TrySetResult(true);
+            await Navigation.PopModalAsync();
+        }
+
+        private async void Cancel_Clicked(object sender, EventArgs e)
+        {
+            _tcs.TrySetResult(false);
+            await Navigation.PopModalAsync();
+        }
+
+
+
 
 
         public string CloudDatabaseButtonText
@@ -385,12 +503,12 @@ namespace CallCRM_Maui
                         var client = new CloudDatabaseApiClient();
 #if DEBUG
                         string baseUrl = "https://arionapplicationsstore.azurewebsites.net/api"; // "http://localhost/ArionApplicationsStore/api";
-                        string deviceID = SoftwareLock.Locker.GetWebDeviceID(); // "424645424642464630303039303645415047554A4530464D564339424B504D584C393237345A4D44453832335F384641365F424635335F303030315F303031425F343434415F343432325F343145322E";
-                        string appID = SoftwareLock.Locker.CurrentAppLocker.AppID; // 400;
+                        string deviceID = Locker.GetWebDeviceID(); // "424645424642464630303039303645415047554A4530464D564339424B504D584C393237345A4D44453832335F384641365F424635335F303030315F303031425F343434415F343432325F343145322E";
+                        string appID = Locker.CurrentAppLocker.AppID; // 400;
 #else
                     string baseUrl = "https://arionapplicationsstore.azurewebsites.net/api";
-                    string deviceID = SoftwareLock.Locker.GetWebDeviceID();
-                    string appID = SoftwareLock.Locker.CurrentAppLocker.AppID;
+                    string deviceID = Locker.GetWebDeviceID();
+                    string appID = Locker.CurrentAppLocker.AppID;
 #endif
                         DatabaseConfig config = await client.GetDatabaseConfigAsync(baseUrl, deviceID, appID.ToString());
                         if (config != null)
@@ -639,12 +757,13 @@ namespace CallCRM_Maui
 
         public PjAudioDevice? AudioOutDevice
         {
-            get
-            {
-                return SipClientSettings.Current.AudioOutDevice;
-            }
+            get => SipClientSettings.Current.AudioOutDevice;
             set
             {
+                var current = SipClientSettings.Current.AudioOutDevice;
+
+                if (current?.index == value?.index)
+                    return;
                 SipClientSettings.Current.AudioOutDevice = value;
                 PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(AudioOutDevice)));
             }
@@ -652,12 +771,14 @@ namespace CallCRM_Maui
 
         public PjAudioDevice? AudioInDevice
         {
-            get
-            {
-                return SipClientSettings.Current.AudioInDevice;
-            }
+            get => SipClientSettings.Current.AudioInDevice;
+
             set
             {
+                var current = SipClientSettings.Current.AudioInDevice;
+
+                if (current?.index == value?.index)
+                    return;
                 SipClientSettings.Current.AudioInDevice = value;
                 PropertyChanged?.Invoke(
                     this,
@@ -797,8 +918,8 @@ namespace CallCRM_Maui
             try
             {
 
-                string deviceID = SoftwareLock.Locker.GetWebDeviceID();
-                string appID = SoftwareLock.Locker.CurrentAppLocker.AppID;
+                string deviceID = Locker.GetWebDeviceID();
+                string appID = Locker.CurrentAppLocker.AppID;
 
 
 

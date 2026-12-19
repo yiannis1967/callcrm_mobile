@@ -10,6 +10,13 @@ using System.Runtime.InteropServices;
 
 public static class PjWrapperApi
 {
+
+#if ANDROID
+    private const string PjLibrary = "libpjwrapper.so";
+#else
+    private const string PjLibrary = "pjwrapper.dll";
+#endif
+
     // Keep delegates alive to prevent GC collecting them while native holds a function pointer
     public static IncomingCallDelegate IncomingCallCb;
     public static CallStateDelegate CallStateCb;
@@ -35,19 +42,19 @@ public static class PjWrapperApi
     public delegate void LogCallback([MarshalAs(UnmanagedType.LPStr)] string message);
 
     // Callback registration (native)
-    [DllImport("pjwrapper.dll", CallingConvention = CallingConvention.Cdecl)]
+    [DllImport(PjLibrary, CallingConvention = CallingConvention.Cdecl)]
     public static extern void pj_set_on_incoming_call(IncomingCallDelegate cb);
 
-    [DllImport("pjwrapper.dll", CallingConvention = CallingConvention.Cdecl)]
+    [DllImport(PjLibrary, CallingConvention = CallingConvention.Cdecl)]
     public static extern void pj_set_on_call_state(CallStateDelegate cb);
 
-    [DllImport("pjwrapper.dll", CallingConvention = CallingConvention.Cdecl)]
+    [DllImport(PjLibrary, CallingConvention = CallingConvention.Cdecl)]
     public static extern void pj_set_on_call_media(CallMediaDelegate cb);
 
-    [DllImport("pjwrapper.dll", CallingConvention = CallingConvention.Cdecl)]
+    [DllImport(PjLibrary, CallingConvention = CallingConvention.Cdecl)]
     public static extern void pj_set_on_pcm_frame(PcmFrameCallback cb);
 
-    [DllImport("pjwrapper.dll", CallingConvention = CallingConvention.Cdecl)]
+    [DllImport(PjLibrary, CallingConvention = CallingConvention.Cdecl)]
     private static extern void set_managed_log_callback(LogCallback cb);
 
     // Public helpers that keep delegates referenced to avoid GC
@@ -82,7 +89,7 @@ public static class PjWrapperApi
     }
 
     // Startup / Shutdown
-    [DllImport("pjwrapper.dll", CallingConvention = CallingConvention.Cdecl, CharSet = CharSet.Ansi)]
+    [DllImport(PjLibrary, CallingConvention = CallingConvention.Cdecl, CharSet = CharSet.Ansi)]
     public static extern int pj_start(
         int transportProtocol,
         [MarshalAs(UnmanagedType.LPStr)] string inDevice,
@@ -95,74 +102,74 @@ public static class PjWrapperApi
         int localListenPort,
         [MarshalAs(UnmanagedType.Bool)] bool enableLogging,
         [MarshalAs(UnmanagedType.LPArray, ArraySubType = UnmanagedType.LPStr)] string[] codecs,
-        int codecCount, 
+        int codecCount,
         [MarshalAs(UnmanagedType.LPStr)] string STUNServerDetail,
-        [MarshalAs(UnmanagedType.Bool)]    bool useICE)
+        [MarshalAs(UnmanagedType.Bool)] bool useICE)
         ;
 
-    [DllImport("pjwrapper.dll", CallingConvention = CallingConvention.Cdecl)]
+    [DllImport(PjLibrary, CallingConvention = CallingConvention.Cdecl)]
     public static extern void pj_wrapper_shutdown();
 
     // Call Control
-    [DllImport("pjwrapper.dll", CallingConvention = CallingConvention.Cdecl, CharSet = CharSet.Ansi)]
+    [DllImport(PjLibrary, CallingConvention = CallingConvention.Cdecl, CharSet = CharSet.Ansi)]
     public static extern int pj_make_call(string uri);
 
-    [DllImport("pjwrapper.dll", CallingConvention = CallingConvention.Cdecl)]
+    [DllImport(PjLibrary, CallingConvention = CallingConvention.Cdecl)]
     public static extern int pj_answer_call(int callId, int code);
 
-    [DllImport("pjwrapper.dll", CallingConvention = CallingConvention.Cdecl)]
+    [DllImport(PjLibrary, CallingConvention = CallingConvention.Cdecl)]
     public static extern int pj_hangup_call(int callId);
 
-    [DllImport("pjwrapper.dll", CallingConvention = CallingConvention.Cdecl)]
+    [DllImport(PjLibrary, CallingConvention = CallingConvention.Cdecl)]
     public static extern int pj_hold_call(int callId);
 
-    [DllImport("pjwrapper.dll", CallingConvention = CallingConvention.Cdecl)]
+    [DllImport(PjLibrary, CallingConvention = CallingConvention.Cdecl)]
     public static extern int pj_unhold_call(int callId);
 
-    [DllImport("pjwrapper.dll", CallingConvention = CallingConvention.Cdecl, CharSet = CharSet.Ansi)]
+    [DllImport(PjLibrary, CallingConvention = CallingConvention.Cdecl, CharSet = CharSet.Ansi)]
     public static extern int pj_blind_transfer(int callId, [MarshalAs(UnmanagedType.LPStr)] string target);
 
-    [DllImport("pjwrapper.dll", CallingConvention = CallingConvention.Cdecl)]
+    [DllImport(PjLibrary, CallingConvention = CallingConvention.Cdecl)]
     public static extern void pj_connect_call_audio(int callId);
 
-    [DllImport("pjwrapper.dll", CallingConvention = CallingConvention.Cdecl)]
+    [DllImport(PjLibrary, CallingConvention = CallingConvention.Cdecl)]
     public static extern int pj_set_audio_devices(int inputDeviceIndex, int outputDeviceIndex);
 
-    [DllImport("pjwrapper.dll", CallingConvention = CallingConvention.Cdecl, CharSet = CharSet.Ansi)]
+    [DllImport(PjLibrary, CallingConvention = CallingConvention.Cdecl, CharSet = CharSet.Ansi)]
     public static extern void pj_enable_file_logging([MarshalAs(UnmanagedType.LPStr)] string path);
 
-    [DllImport("pjwrapper.dll", CallingConvention = CallingConvention.Cdecl)]
+    [DllImport(PjLibrary, CallingConvention = CallingConvention.Cdecl)]
     public static extern int pj_probe_audio_devices();
 
-    [DllImport("pjwrapper.dll", CallingConvention = CallingConvention.Cdecl)]
+    [DllImport(PjLibrary, CallingConvention = CallingConvention.Cdecl)]
     public static extern int pj_is_registered();
 
-    [DllImport("pjwrapper.dll", CallingConvention = CallingConvention.Cdecl)]
+    [DllImport(PjLibrary, CallingConvention = CallingConvention.Cdecl)]
     public static extern int pj_change_audio_devices([MarshalAs(UnmanagedType.LPStr)] string inDevice, [MarshalAs(UnmanagedType.LPStr)] string outDevice);
 
-    [DllImport("pjwrapper.dll", CallingConvention = CallingConvention.Cdecl)]
+    [DllImport(PjLibrary, CallingConvention = CallingConvention.Cdecl)]
     public static extern int pj_register_current_thread();
 
-    [DllImport("pjwrapper.dll", CallingConvention = CallingConvention.Cdecl)]
+    [DllImport(PjLibrary, CallingConvention = CallingConvention.Cdecl)]
     public static extern void pj_request_answer(int callId, int code);
 
-    [DllImport("pjwrapper", CallingConvention = CallingConvention.Cdecl)]
+    [DllImport(PjLibrary, CallingConvention = CallingConvention.Cdecl)]
     public static extern int pj_get_call_conf_slot(int callId);
 
-    [DllImport("pjwrapper", CallingConvention = CallingConvention.Cdecl)]
+    [DllImport(PjLibrary, CallingConvention = CallingConvention.Cdecl)]
     public static extern int pj_conf_connect(int srcSlot, int dstSlot);
 
-    [DllImport("pjwrapper", CallingConvention = CallingConvention.Cdecl)]
+    [DllImport(PjLibrary, CallingConvention = CallingConvention.Cdecl)]
     public static extern int pj_conf_disconnect(int srcSlot, int dstSlot);
 
-    [DllImport("pjwrapper", CallingConvention = CallingConvention.Cdecl)]
+    [DllImport(PjLibrary, CallingConvention = CallingConvention.Cdecl)]
     public static extern int pj_call_xfer(int call_id, string dest);
 
 
-    [DllImport("pjwrapper", CallingConvention = CallingConvention.Cdecl)]
-    public static extern int pj_call_xfer_replaces(int callA, int  callB);
+    [DllImport(PjLibrary, CallingConvention = CallingConvention.Cdecl)]
+    public static extern int pj_call_xfer_replaces(int callA, int callB);
 
-    [DllImport("pjwrapper", CallingConvention = CallingConvention.Cdecl)]
+    [DllImport(PjLibrary, CallingConvention = CallingConvention.Cdecl)]
     public static extern IntPtr pj_get_call_remote_uri(int callId);
 
     public static string GetRemoteUri(int callId)
@@ -171,27 +178,59 @@ public static class PjWrapperApi
         return Marshal.PtrToStringAnsi(ptr);
     }
 
-    [DllImport("pjwrapper", CallingConvention = CallingConvention.Cdecl)]
+    [DllImport(PjLibrary, CallingConvention = CallingConvention.Cdecl)]
     public static extern int pj_get_call_state(int callId);
 
-    [DllImport("pjwrapper", CallingConvention = CallingConvention.Cdecl)]
+    [DllImport(PjLibrary, CallingConvention = CallingConvention.Cdecl)]
     public static extern int pj_get_call_state_safe(int callId);
 
-    [DllImport("pjwrapper", CallingConvention = CallingConvention.Cdecl)]
+    [DllImport(PjLibrary, CallingConvention = CallingConvention.Cdecl)]
     public static extern void pj_dump_call_media(int callId);
 
-    public static List<PjAudioDevice> GetAudioDevices()
+    [DllImport(PjLibrary, CallingConvention = CallingConvention.Cdecl, CharSet = CharSet.Ansi)]
+    public static extern int pj_initialize([MarshalAs(UnmanagedType.LPStr)] string STUNServer, [MarshalAs(UnmanagedType.I1)] bool useICE, [MarshalAs(UnmanagedType.I1)] bool enableLogging);
+
+
+    //public static List<PjAudioDevice> GetAudioDevices()
+    public static List<PjAudioDevice> GetAudioDevices(string stunServer, bool useICE, bool enableLogging)
     {
+        //int result = pj_initialize(stunServer, useICE, enableLogging);
+
+        //if (result != 0)
+        //{
+        //    throw new InvalidOperationException($"PJSIP initialization failed: {result}");
+        //}
+
         var devices = new PjAudioDevice[128];
 
-        int count = PjNative.pj_get_audio_devices_PJMEDIA(
-            devices,
-            devices.Length);
+
+
+
+        int count = PjNative.pj_get_audio_devices_PJMEDIA(devices, devices.Length);
 
         if (count <= 0)
             return new List<PjAudioDevice>();
 
         return devices.Take(count).ToList();
     }
+#if WINDOWS
+public static void InitializeNativeLibrary()
+{
+    NativeLibrary.SetDllImportResolver(
+        typeof(PjWrapperApi).Assembly,
+        (libraryName, assembly, searchPath) =>
+        {
+            if (libraryName.Equals(
+                PjLibrary,
+                StringComparison.OrdinalIgnoreCase))
+            {
+                return NativeLibrary.Load(
+                    @"D:\CallerIDApp\NativeDLLs\pjwrapper.dll");
+            }
+
+            return IntPtr.Zero;
+        });
+}
+#endif
 
 }

@@ -454,8 +454,8 @@ namespace CallCRM_Maui
 
             if (match.Success)
             {
-                (App.Current as App).KeepLogFile($"Date found: {match.Value}");
-                (App.Current as App).KeepLogFile($"Position: {match.Index}");
+                App.KeepLogFile($"Date found: {match.Value}");
+                App.KeepLogFile($"Position: {match.Index}");
 
                 len = match.Length;
                 dateFound = match.Value;
@@ -464,7 +464,7 @@ namespace CallCRM_Maui
             else
             {
 
-                (App.Current as App).KeepLogFile("No date found in the string.");
+                App.KeepLogFile("No date found in the string.");
             }
 
             return -1;

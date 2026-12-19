@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="CallCRM_Maui.Pages.LicensePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Software Activation"
+    BackgroundColor="{AppThemeBinding Light=White, Dark=Black}">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <!-- Header -->
+        <Grid Grid.Row="0" Padding="10" ColumnDefinitions="*,Auto" BackgroundColor="#1976D2">
+
+            <Label Grid.Column="0" Text="Software Activation" TextColor="White" FontSize="18" FontAttributes="Bold" VerticalOptions="Center" />
+
+            <Button Grid.Column="1" Text="Close" Clicked="CloseButton_Clicked" BackgroundColor="Transparent" TextColor="White" />
+        </Grid>
+
+        <!-- Main Content -->
+        <Grid Grid.Row="1">
+
+            <WebView x:Name="LicenseWebView" />
+
+            <ActivityIndicator x:Name="LoadingIndicator" IsVisible="False" IsRunning="False" HorizontalOptions="Center" VerticalOptions="Center" WidthRequest="50" HeightRequest="50" />
+
+        </Grid>
+
+    </Grid>
+
+</ContentPage>

@@ -4,6 +4,7 @@ using Microsoft.CognitiveServices.Speech.Audio;
 
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
+using SoftwareLockNet;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -96,7 +97,7 @@ namespace CallCRM_Maui
         // --------------------------------------------------------------
         public static async Task<(string text, string summary, double consumingTime, bool success)> GetTextSummary(string conversationText, double consumingTime)
         {
-            if (SoftwareLock.Locker.CurrentAppLocker == null)
+            if (Locker.CurrentAppLocker == null)
                 return (null, null, 0, false);
 
             string text = conversationText;
@@ -107,16 +108,16 @@ namespace CallCRM_Maui
 
             var (summary, tokens) = await SummarizeTranscriptAsync(text, prompt);
 
-            (App.Current as App).KeepLogFile($"[GetTextSummary] Tokens used: {tokens}, Consuming time: {consumingTime} seconds");
+            App.KeepLogFile($"[GetTextSummary] Tokens used: {tokens}, Consuming time: {consumingTime} seconds");
 
             double chargingTime = double.TryParse(AzureAIConfig.ChargingTime, out double ct) ? ct : 1.20;
 
             consumingTime = consumingTime * chargingTime;
 
-            (App.Current as App).KeepLogFile($"[GetTextSummary] Total consuming time: {consumingTime} seconds");
+            App.KeepLogFile($"[GetTextSummary] Total consuming time: {consumingTime} seconds");
 
-            string deviceID = SoftwareLock.Locker.GetWebDeviceID();
-            string appID = SoftwareLock.Locker.CurrentAppLocker.AppID;
+            string deviceID = Locker.GetWebDeviceID();
+            string appID = Locker.CurrentAppLocker.AppID;
 
             var speechRecognitionData = await ValidateSpeechRecognitionDataAsync(new SpeechRecognitionData()
             {

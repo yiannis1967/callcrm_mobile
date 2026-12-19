@@ -9,6 +9,7 @@ using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using Microsoft.Maui.Controls;
 using Microsoft.Maui.ApplicationModel;
+using SoftwareLockNet;
 
 namespace CallCRM_Maui
 {
@@ -95,8 +96,8 @@ namespace CallCRM_Maui
                 return;
             }
 
-            string deviceID = SoftwareLock.Locker.GetWebDeviceID();
-            string appID = SoftwareLock.Locker.CurrentAppLocker.AppID;
+            string deviceID = Locker.GetWebDeviceID();
+            string appID = Locker.CurrentAppLocker.AppID;
             int amount = int.Parse(Amount);
             amount = amount * 100;
 #if DEBUG

@@ -1,4 +1,5 @@
 ﻿using Azure;
+using CallCRM_Maui.Controllers;
 using CallCRM_Maui.Views;
 using CallerIDEntities;
 using CallerIDExtensions;
@@ -11,13 +12,11 @@ using Microsoft.Graph.Communications.Calls.Item.KeepAlive;
 
 using Microsoft.Graph.Models.CallRecords;
 using Microsoft.Kiota.Abstractions;
-
-
-
-
+using Newtonsoft.Json;
 using SipPhones;
 
 using System;
+using System.CodeDom;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -67,7 +66,7 @@ namespace CallCRM_Maui
             //};
 
             _instanceCounter++;
-            (App.Current as App).KeepLogFile("[SoftPhone] ctor instance #" + _instanceCounter + " **************** =" + this.GetHashCode());
+            App.KeepLogFile("[SoftPhone] ctor instance #" + _instanceCounter + " **************** =" + this.GetHashCode());
 
 
             //(App.Current as App).SIPPhone.CallAnswered += SIPPhone_CallAnswered;
@@ -77,14 +76,14 @@ namespace CallCRM_Maui
             //MessageBox.Show("SoftPhone Default Constructor");
 
 
-            //(App.Current as App).KeepLogFile("Listeners at constractor SoftPhone(): " + Debug.Listeners.Count);
+            //App.KeepLogFile("Listeners at constractor SoftPhone(): " + Debug.Listeners.Count);
 
-            //(App.Current as App).KeepLogFile("[SoftPhone] ctor instance **************** =" + this.GetHashCode());
+            //App.KeepLogFile("[SoftPhone] ctor instance **************** =" + this.GetHashCode());
 
             //foreach (TraceListener l in Debug.Listeners)
             //{
 
-            //    (App.Current as App).KeepLogFile("[Boot] Listener: " + l.Name + " (" + l.GetType().FullName + ")");
+            //    App.KeepLogFile("[Boot] Listener: " + l.Name + " (" + l.GetType().FullName + ")");
             //}
 
             (App.Current as App).CurrentSoftPhone = this;
@@ -103,17 +102,25 @@ namespace CallCRM_Maui
             //};
 
 
-            if (!string.IsNullOrEmpty(SipClientSettings.Current.Culture))
-            {
-                System.Threading.Thread.CurrentThread.CurrentCulture = System.Globalization.CultureInfo.GetCultureInfo(SipClientSettings.Current.Culture);
-                System.Threading.Thread.CurrentThread.CurrentUICulture = System.Globalization.CultureInfo.GetCultureInfo(SipClientSettings.Current.Culture);
-            }
+            //if (!string.IsNullOrEmpty(SipClientSettings.Current.Culture))
+            //{
+            //    System.Threading.Thread.CurrentThread.CurrentCulture = System.Globalization.CultureInfo.GetCultureInfo(SipClientSettings.Current.Culture);
+            //    System.Threading.Thread.CurrentThread.CurrentUICulture = System.Globalization.CultureInfo.GetCultureInfo(SipClientSettings.Current.Culture);
+            //}
 
 
 
             //OpenDatabase();
             //DataContext = this;
-            BindingContext = this;
+            try
+            {
+                BindingContext = this;
+            }
+            catch (Exception err)
+            {
+
+                throw;
+            }
 
 
 
@@ -143,8 +150,9 @@ namespace CallCRM_Maui
             //AnswerVisibility = Visibility.Visible;
             //CallVisibility = Visibility.Collapsed;
 
-            AnswerVisibility = Visibility.Collapsed;
-            CallVisibility = Visibility.Visible;
+            AnswerVisibility = false;
+            CallVisibility = true;
+
 
             if ((Application.Current as App).SignedInUser?.UserID != null)
             {
@@ -179,11 +187,256 @@ namespace CallCRM_Maui
 
         }
 
-        protected override void OnAppearing()
+        private bool _softPhoneInitialized = false;
+        private bool _softPhoneInitializing = false;
+
+        // Identifies the call currently owning the screen.
+        private long _callUiGeneration = 0;
+
+        // Prevents an old call from resetting a newer call.
+        private bool _summaryProcessing = false;
+
+        private const int SummaryDisplayMilliseconds = 1000;
+
+        private long BeginCallUiSession()
+        {
+            return Interlocked.Increment(ref _callUiGeneration);
+        }
+
+        private bool IsCurrentCallUiSession(long generation)
+        {
+            return Interlocked.Read(ref _callUiGeneration) == generation;
+        }
+        private readonly SemaphoreSlim _pendingTasksRefreshLock =
+    new SemaphoreSlim(1, 1);
+
+        private async Task RefreshPendingTasksAsync()
+        {
+            if (!await _pendingTasksRefreshLock.WaitAsync(0))
+                return;
+
+            try
+            {
+                var app = Application.Current as App;
+                var userId = app?.SignedInUser?.UserID;
+
+                if (string.IsNullOrWhiteSpace(userId))
+                {
+                    await MainThread.InvokeOnMainThreadAsync(() =>
+                    {
+                        PendingTasksCount = 0;
+                        FirstPendingTaskDate = null;
+                    });
+
+                    return;
+                }
+
+                string url =
+                    $"{SipClientSettings.Current.IPLocalServerForCalls}" +
+                    $"UserTasks?userID={Uri.EscapeDataString(userId)}" +
+                    $"&forDate={Uri.EscapeDataString(DateTime.Today.ToString("yyyy-MM-dd"))}";
+
+                using (var client = new HttpClient())
+                {
+                    client.Timeout = TimeSpan.FromSeconds(15);
+
+                    var response = await client.GetAsync(url);
+                    response.EnsureSuccessStatusCode();
+
+                    string json = await response.Content.ReadAsStringAsync();
+
+                    var result =                        JsonConvert.DeserializeObject<UserTasksResponse>(json);
+
+                    await MainThread.InvokeOnMainThreadAsync(() =>
+                    {
+                        PendingTasksCount = result?.TotalPendingTasks ?? 0;
+                        FirstPendingTaskDate = result?.FirstPendingTaskDate;
+                    });
+                }
+            }
+            catch (Exception ex)
+            {
+                App.KeepLogFile(
+                    "[PENDING TASKS ERROR] " + ex);
+            }
+            finally
+            {
+                _pendingTasksRefreshLock.Release();
+            }
+        }
+        
+
+        private void StartPendingTasksRefresh()
+        {
+            _pendingTasksTimerCts?.Cancel();
+
+            var cts = new CancellationTokenSource();
+            _pendingTasksTimerCts = cts;
+
+            _ = RefreshPendingTasksLoopAsync(cts.Token);
+        }
+
+        private async Task RefreshPendingTasksLoopAsync(
+            CancellationToken token)
+        {
+            try
+            {
+                while (!token.IsCancellationRequested)
+                {
+                    await RefreshPendingTasksAsync();
+
+                    await Task.Delay(
+                        TimeSpan.FromSeconds(60),
+                        token);
+                }
+            }
+            catch (OperationCanceledException)
+            {
+                // Normal cancellation.
+            }
+            catch (Exception ex)
+            {
+                App.KeepLogFile(
+                    "[PENDING TASKS REFRESH ERROR] " + ex);
+            }
+        }
+        protected override async void OnAppearing()
         {
             base.OnAppearing();
-            SoftPhone_OnLoaded(this, EventArgs.Empty);
+            StartPendingTasksRefresh();
+            var app = Application.Current as App;
+
+            if (app == null)
+                return;
+
+            // Initially disabled.
+            //CanMakeCall = false;
+            if (!_softPhoneInitialized)
+                CanMakeCall = false;
+
+            // Prevent concurrent initialization.
+            if (_softPhoneInitializing)
+                return;
+
+            _softPhoneInitializing = true;
+
+            try
+            {
+                // Wait for application startup.
+                bool startupSucceeded = await app.StartupCompleted;
+
+                if (!startupSucceeded || app.SIPPhone == null)
+                {
+                    App.KeepLogFile("[SoftPhone] SIP startup not completed.");
+
+                    return;
+                }
+
+                // Initialize SoftPhone only once.
+                if (!_softPhoneInitialized)
+                {
+                    SipClientSettings.Current.InitializeAudioDevices();
+
+                    await SoftPhone_OnLoaded(this, EventArgs.Empty);
+
+                    _softPhoneInitialized = true;
+
+                    App.KeepLogFile("[SoftPhone] Initialization completed.");
+                }
+
+                // Enable dialing only when SIP is online.
+                //CanMakeCall = app.SIPPhone.Online;
+                CanMakeCall = _softPhoneInitialized && !_softPhoneInitializing && app.SIPPhone?.Online == true;
+
+                App.KeepLogFile($"[SoftPhone] CanMakeCall={CanMakeCall}");
+            }
+            catch (Exception ex)
+            {
+                CanMakeCall = false;
+
+                App.KeepLogFile($"[SoftPhone] Initialization failed: {ex}");
+            }
+            finally
+            {
+                //_softPhoneInitializing = false;
+
+
+                _softPhoneInitializing = false;
+
+                CanMakeCall = _softPhoneInitialized && app.SIPPhone?.Online == true;
+
+                App.KeepLogFile($"[SoftPhone READY] " + $"Initialized={_softPhoneInitialized}, " + $"SIPOnline={app.SIPPhone?.Online}, " + $"CanMakeCall={CanMakeCall}");
+
+
+            }
         }
+
+        //private bool _softPhoneInitialized = false;
+        //private bool _softPhoneInitializing = false;
+
+
+        //protected override async void OnAppearing()
+        //{
+        //    base.OnAppearing();
+
+        //    if (_softPhoneInitialized || _softPhoneInitializing)
+        //        return;
+
+        //    _softPhoneInitializing = true;
+
+        //    try
+        //    {
+        //        var app = Application.Current as App;
+
+        //        if (app == null)
+        //        {
+        //            App.KeepLogFile("[SoftPhone] Application.Current is null.");
+        //            return;
+        //        }
+        //        //await app.StartupCompleted; // Wait for the app to finish startup before initializing the SoftPhone
+
+
+        //        bool startupSucceeded = await app.StartupCompleted;
+
+        //        if (!startupSucceeded)
+        //        {
+        //            App.KeepLogFile("[SoftPhone] Startup finished without SIP initialization.");
+
+        //            return;
+        //        }
+
+
+
+        //        if (app.SIPPhone == null)
+        //        {
+        //            App.KeepLogFile("[SoftPhone] SIPPhone is null.");
+        //            return;
+        //        }
+
+        //        SipClientSettings.Current.InitializeAudioDevices();
+
+        //        // Initialize the SoftPhone only once.
+        //        await SoftPhone_OnLoaded(this, EventArgs.Empty);
+
+
+        //        _softPhoneInitialized = true;
+
+        //        App.KeepLogFile("[SoftPhone] Initialization completed.");
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        App.KeepLogFile($"[SoftPhone] Initialization failed: {ex}");
+        //    }
+        //    finally
+        //    {
+        //        _softPhoneInitializing = false;
+        //    }
+        //}
+        //protected override void OnAppearing()
+        //{
+        //    base.OnAppearing();
+        //    SoftPhone_OnLoaded(this, EventArgs.Empty);
+        //}
 
         private bool _mainCallMediaReady = false;
 
@@ -191,7 +444,7 @@ namespace CallCRM_Maui
         {
             if (mainCall != null && call.CallID == mainCall.CallID)
             {
-                (App.Current as App).KeepLogFile("✅ MAIN CALL MEDIA READY");
+                App.KeepLogFile("✅ MAIN CALL MEDIA READY");
                 _mainCallMediaReady = true;
             }
         }
@@ -216,7 +469,7 @@ namespace CallCRM_Maui
                 if (_bookingOrchestrator != null)
                 {
 
-                    (App.Current as App).KeepLogFile("[AGENT → NLU] " + text);
+                    App.KeepLogFile("[AGENT → NLU] " + text);
                     await _bookingOrchestrator.FeedSentenceAsync("agent", text).ConfigureAwait(false);
                 }
             }
@@ -226,7 +479,7 @@ namespace CallCRM_Maui
             }
             catch (Exception ex)
             {
-                (App.Current as App).KeepLogFile("[AGENT NLU ERROR] " + ex);
+                App.KeepLogFile("[AGENT NLU ERROR] " + ex);
             }
         }
 
@@ -241,7 +494,7 @@ namespace CallCRM_Maui
 
             try
             {
-                (App.Current as App).KeepLogFile("[CUSTOMER->ORCH] " + text);
+                App.KeepLogFile("[CUSTOMER->ORCH] " + text);
                 // Preferred: semantic NLU via your booking orchestrator
                 if (_bookingOrchestrator != null)
                     await _bookingOrchestrator.FeedSentenceAsync("customer", text).ConfigureAwait(false);
@@ -254,7 +507,7 @@ namespace CallCRM_Maui
             catch (Exception ex)
             {
 
-                (App.Current as App).KeepLogFile("[LLM] " + ex);
+                App.KeepLogFile("[LLM] " + ex);
 
             }
         }
@@ -267,6 +520,31 @@ namespace CallCRM_Maui
 
         private BookingOrchestrator _bookingOrchestrator;
         private string[] _allowedInspectionTypes; // 
+
+        private int _pendingTasksCount;
+        public int PendingTasksCount
+        {
+            get => _pendingTasksCount;
+            set
+            {
+                _pendingTasksCount = value;
+                RaisePropertyChanged(nameof(PendingTasksCount));
+                RaisePropertyChanged(nameof(HasPendingTasks));
+            }
+        }
+
+        public bool HasPendingTasks => PendingTasksCount > 0;
+
+        private DateTime? _firstPendingTaskDate;
+        public DateTime? FirstPendingTaskDate
+        {
+            get => _firstPendingTaskDate;
+            set
+            {
+                _firstPendingTaskDate = value;
+                RaisePropertyChanged(nameof(FirstPendingTaskDate));
+            }
+        }
 
 
         async Task<bool> SignIn()
@@ -305,54 +583,63 @@ namespace CallCRM_Maui
         // === END add ===
 
         private int _loadedCount = 0;
-        private async void SoftPhone_OnLoaded(object sender, EventArgs e)
+        private async Task SoftPhone_OnLoaded(object sender, EventArgs e)
         {
 
-            SIPPhone.CallAnswered += SIPPhone_CallAnswered;
-            SIPPhone.CallEnded += SIPPhone_CallEnded;
-            (App.Current as App).SIPPhone.CallEnded += SIPPhone_CallEndedCleanup;
-            SIPPhone.MediaActive += OnMediaActive;
-
-            (App.Current as App).KeepLogFile($"[WINDOW] LOADED " + $"Hash={GetHashCode()}");
-
-            App.SoftPhoneMessage += App_OnSoftPhoneMessage;
-
-            if (string.IsNullOrEmpty(Caller) && this.IncommingCall == null)
+            try
             {
-
-                //m_tabCtrl.SelectedIndex = 1;
-
-
-                Outgoing = true;
-
-            }
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(DialPadVisibility)));
-            //MessageBox.Show(SignInUser);
-
-            RefreshDialPad();
-
-            if (!String.IsNullOrWhiteSpace(Caller))
-            {
-
-
-
-                if (CallerData == null || CallerData.CallerPhoneNumber != Caller)
+                if (SIPPhone == null)
                 {
-                    if (App.CallerIDPlugin != null)
-                    {
-                        CallerData = await App.CallerIDPlugin.GetCallerID(Caller);
-                        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(CallerExtraInfo)));
-                        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(CallerLink)));
-                    }
+                    App.KeepLogFile("[SoftPhone] SIP engine not initialized yet.");
+
+                    return;
                 }
+                //SIPPhone.CallAnswered += SIPPhone_CallAnswered;
+                //SIPPhone.CallEnded += SIPPhone_CallEnded;
+                //(App.Current as App).SIPPhone.CallEnded += SIPPhone_CallEndedCleanup;
+
+                SIPPhone.MediaActive += OnMediaActive;
+
+                App.KeepLogFile($"[WINDOW] LOADED " + $"Hash={GetHashCode()}");
+
+                App.SoftPhoneMessage += App_OnSoftPhoneMessage;
+
+                if (string.IsNullOrEmpty(Caller) && this.IncommingCall == null)
+                {
+
+                    //m_tabCtrl.SelectedIndex = 1;
 
 
-            }
-            //else
-            //phoneTab.Visibility = Visibility.Collapsed;
+                    Outgoing = true;
+
+                }
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(DialPadVisibility)));
+                //MessageBox.Show(SignInUser);
+
+                RefreshDialPad();
+
+                if (!String.IsNullOrWhiteSpace(Caller))
+                {
 
 
-            BookingFields = new ObservableCollection<BookingFieldVm>
+
+                    if (CallerData == null || CallerData.CallerPhoneNumber != Caller)
+                    {
+                        if (App.CallerIDPlugin != null)
+                        {
+                            CallerData = await App.CallerIDPlugin.GetCallerID(Caller);
+                            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(CallerExtraInfo)));
+                            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(CallerLink)));
+                        }
+                    }
+
+
+                }
+                //else
+                //phoneTab.Visibility = Visibility.Collapsed;
+
+
+                BookingFields = new ObservableCollection<BookingFieldVm>
                     {
                         new BookingFieldVm { Label = "Ημερομηνία",      Value = "" },
                         new BookingFieldVm { Label = "Ώρα",             Value = "" },
@@ -369,222 +656,228 @@ namespace CallCRM_Maui
 
 
 
-            (Application.Current as App).SignedInUserChanged += SoftPhone_SignedInUserChanged;
-            //MessageBox.Show("this is life");
+                (Application.Current as App).SignedInUserChanged += SoftPhone_SignedInUserChanged;
+                //MessageBox.Show("this is life");
 
 
-            //try
-            //{
+                //try
+                //{
 
-            //    _kteoDomain = KteoDomainLoader.Load(SipClientSettings.Current.ProductsXmlSasUrl, SipClientSettings.Current.DomainSasUrl);
+                //    _kteoDomain = KteoDomainLoader.Load(SipClientSettings.Current.ProductsXmlSasUrl, SipClientSettings.Current.DomainSasUrl);
 
-            //    BuildAcronymMapFromDomain(_kteoDomain);
+                //    BuildAcronymMapFromDomain(_kteoDomain);
 
-            //}
-            //catch (Exception error)
-            //{
-            //    (Application.Current as App).KeepLogFile($"[SoftPhone] Error loading KTEO domain: {error}");
+                //}
+                //catch (Exception error)
+                //{
+                //    (Application.Current as App).KeepLogFile($"[SoftPhone] Error loading KTEO domain: {error}");
 
-            //}
+                //}
 
-            // example: keep URL in settings (SAS or local path)
+                // example: keep URL in settings (SAS or local path)
 
-            //_dateLexicon = DateLexicon.Load(SipClientSettings.Current.DateNormUrl, Canonicalize);
-
-
-            calendarId = SipClientSettings.Current.CalendarID;
+                //_dateLexicon = DateLexicon.Load(SipClientSettings.Current.DateNormUrl, Canonicalize);
 
 
-
-
-            _loadedCount++;
-
-            (App.Current as App).KeepLogFile($"[SoftPhone] OnLoaded hit #{_loadedCount} for instance={GetHashCode()}");
+                calendarId = SipClientSettings.Current.CalendarID;
 
 
 
 
+                _loadedCount++;
 
-            //var cfg = AiConfig.Load();
-            AzureAIConfig.Load("https://asfameazure.blob.core.windows.net/applications/CallCRM/ai.xml");
-
-            //var nlu = new AzureBookingNLU(AzureAIConfig.Endpoint, AzureAIConfig.ApiKey, AzureAIConfig.DeploymentName, AzureAIConfig.ApiVersion);
+                App.KeepLogFile($"[SoftPhone] OnLoaded hit #{_loadedCount} for instance={GetHashCode()}");
 
 
 
-            //_bookingOrchestrator = new BookingOrchestrator(nlu, (App.Current as App)._kteoDomain, bookingCtx);
-            //_bookingOrchestrator.BookingConfirmed += BookingOrchestrator_BookingConfirmed;
-
-            EnsureOrchestrator();
-
-            (App.Current as App).KeepLogFile($"[SUBSCRIBE] orchestrator={_bookingOrchestrator.GetHashCode()}");
-            //            _ = _bookingOrchestrator?.FeedSentenceAsync("system", "ping");
 
 
+                //var cfg = AiConfig.Load();
+                AzureAIConfig.Load("https://asfameazure.blob.core.windows.net/applications/CallCRM/ai.xml");
 
-            //// Bind UI actions
-            //_bookingOrchestrator.ShowFirstAvailableSlot += () =>
-            //  Dispatcher.BeginInvoke(new Action(ShowCalendarFirstAvailable), System.Windows.Threading.DispatcherPriority.Render);
+                //var nlu = new AzureBookingNLU(AzureAIConfig.Endpoint, AzureAIConfig.ApiKey, AzureAIConfig.DeploymentName, AzureAIConfig.ApiVersion);
 
 
-            _bookingOrchestrator.ShowFirstAvailableSlot += (start, bookedSlots) =>
-            {
-                try
+
+                //_bookingOrchestrator = new BookingOrchestrator(nlu, (App.Current as App)._kteoDomain, bookingCtx);
+                //_bookingOrchestrator.BookingConfirmed += BookingOrchestrator_BookingConfirmed;
+
+                EnsureOrchestrator();
+
+                App.KeepLogFile($"[SUBSCRIBE] orchestrator={_bookingOrchestrator.GetHashCode()}");
+                //            _ = _bookingOrchestrator?.FeedSentenceAsync("system", "ping");
+
+
+
+                //// Bind UI actions
+                //_bookingOrchestrator.ShowFirstAvailableSlot += () =>
+                //  Dispatcher.BeginInvoke(new Action(ShowCalendarFirstAvailable), System.Windows.Threading.DispatcherPriority.Render);
+
+
+                _bookingOrchestrator.ShowFirstAvailableSlot += (start, bookedSlots) =>
                 {
-                    (App.Current as App).KeepLogFile($"[UI EVENT RECEIVED] {start:yyyy-MM-dd HH:mm}");
+                    try
+                    {
+                        App.KeepLogFile($"[UI EVENT RECEIVED] {start:yyyy-MM-dd HH:mm}");
+
+                        Dispatcher.DispatchAsync(new Action(() =>
+                        {
+                            App.KeepLogFile($"[UI EVENT UI THREAD] {start:yyyy-MM-dd HH:mm}");
+
+                            var today = DateTime.Today;
+
+                            string dayText =
+                            start.Date == today ? Properties.Resource.TodayText :
+                            start.Date == today.AddDays(1) ? Properties.Resource.TomorrowText :
+                            start.Date == today.AddDays(2) ? Properties.Resource.DayAfterTomorrowText :
+                            start.ToString("ddd");
+
+
+                            AssistantText = $"{Properties.Resource.FirstAvailableSlotText} {dayText} {start:dd MMMM yyyy HH:mm} - {Properties.Resource.BookingText} {bookedSlots}";
+                            App.KeepLogFile("[ASSISTANT TEXT] " + AssistantText);
+                            App.KeepLogFile($"bookingCtx={bookingCtx.GetHashCode()}");
+
+                            bookingCtx.SetProposal(start);
+                            App.KeepLogFile("[AFTER SETPROPOSAL]");
+
+                            //UpdateUIFromBookingCtx();
+                            App.KeepLogFile("[AFTER UPDATEUI]");
+
+                            CalendarOverlay.ShowPrimary(start, CallingTask, Contact, CallerData);
+                            App.KeepLogFile("[AFTER CALENDAR]");
+                        }));
+
+                    }
+                    catch (Exception ex)
+                    {
+                        App.KeepLogFile($"[UI EVENT ERROR] {ex}");
+
+                    }
+                };
+
+
+
+
+                _bookingOrchestrator.ProposedStart += (start) =>
+                {
+                    App.KeepLogFile("[SHOW SLOT EVENT]");
+                    Dispatcher.DispatchAsync(new Action(() =>
+                    {
+                        CalendarOverlay.ShowPrimary(start);
+                    }));
+                };
+
+
+
+
+                _bookingOrchestrator.OnNLUUpdate += (nluResult) =>
+                {
+
+
+                    // 1) Merge LLM entities
+                    if (!string.IsNullOrEmpty(nluResult.entities?.vehicle_plate))
+                        bookingCtx.VehiclePlate = nluResult.entities.vehicle_plate;
+
+                    if (!string.IsNullOrEmpty(nluResult.entities?.vehicle_make))
+                        bookingCtx.VehicleMake = nluResult.entities.vehicle_make;
+
+                    if (!string.IsNullOrEmpty(nluResult.entities?.vehicle_type))
+                        bookingCtx.VehicleType = nluResult.entities.vehicle_type;
+
+                    if (!string.IsNullOrEmpty(nluResult.entities?.customer_name))
+                        bookingCtx.CustomerName = nluResult.entities.customer_name;
+
+                    if (!string.IsNullOrEmpty(nluResult.entities?.inspection_type))
+                        bookingCtx.InspectionType = nluResult.entities.inspection_type;
+
+                    // 2) Merge LLM time
+                    // --- SAFE TIME MERGE FROM NLU ----------------------------------
+
+                    var iso = nluResult.requested_time?.iso_start;
+
+                    if (!string.IsNullOrEmpty(iso))
+                    {
+                        if (DateTime.TryParse(iso, out var dt))
+                        {
+                            int.TryParse(SipClientSettings.Current.TimeSlot, out var minutes);
+                            var minAllowed = DateTime.Now.AddMinutes(minutes); // business rule
+                            if (dt > minAllowed)
+                            {
+                                // Only assign if:
+                                // - no previous date/time OR
+                                // - the speaker is agent (agent overrides)
+                                bool shouldAssign =
+                                    string.IsNullOrEmpty(bookingCtx.AppointmentDate) ||
+                                    string.IsNullOrEmpty(bookingCtx.AppointmentTime) ||
+                                    nluResult.speaker == "agent";
+
+                                if (shouldAssign)
+                                {
+                                    bookingCtx.AppointmentDate = dt.ToString("yyyy-MM-dd");
+                                    bookingCtx.AppointmentTime = dt.ToString("HH:mm");
+                                }
+                            }
+                            else
+                            {
+
+                                App.KeepLogFile("[NLU] iso_start ignored (too soon / invalid).");
+                            }
+                        }
+                    }
+
+
+
+                    // 4) Finally, refresh the live checklist in the UI panel
+                    //Dispatcher.BeginInvoke(new Action(UpdateAgentProposalFromContext));
 
                     Dispatcher.DispatchAsync(new Action(() =>
                     {
-                        (App.Current as App).KeepLogFile($"[UI EVENT UI THREAD] {start:yyyy-MM-dd HH:mm}");
+                        UpdateAgentProposalFromContext();
+                        RefreshCoach();                 // 👈 ADD THIS
 
-                        var today = DateTime.Today;
-
-                        string dayText =
-                        start.Date == today ? Properties.Resource.TodayText :
-                        start.Date == today.AddDays(1) ? Properties.Resource.TomorrowText :
-                        start.Date == today.AddDays(2) ? Properties.Resource.DayAfterTomorrowText :
-                        start.ToString("ddd");
-
-
-                        AssistantText = $"{Properties.Resource.FirstAvailableSlotText} {dayText} {start:dd MMMM yyyy HH:mm} - {Properties.Resource.BookingText} {bookedSlots}";
-                        (App.Current as App).KeepLogFile("[ASSISTANT TEXT] " + AssistantText);
-                        (App.Current as App).KeepLogFile($"bookingCtx={bookingCtx.GetHashCode()}");
-
-                        bookingCtx.SetProposal(start);
-                        (App.Current as App).KeepLogFile("[AFTER SETPROPOSAL]");
-
-                        //UpdateUIFromBookingCtx();
-                        (App.Current as App).KeepLogFile("[AFTER UPDATEUI]");
-
-                        CalendarOverlay.ShowPrimary(start, CallingTask, Contact, CallerData);
-                        (App.Current as App).KeepLogFile("[AFTER CALENDAR]");
                     }));
 
-                }
-                catch (Exception ex)
-                {
-                    (App.Current as App).KeepLogFile($"[UI EVENT ERROR] {ex}");
-
-                }
-            };
+                };
 
 
+                bookingCtx.PropertyChanged -= BookingCtx_PropertyChanged;
+                bookingCtx.PropertyChanged += BookingCtx_PropertyChanged;
+
+                // ✅ SUBSCRIBE TO SIP EVENTS (very important)
+                //(App.Current as App).SIPPhone.CallAnswered += call =>
+                //{
+                //    CallIsActive = true;
+                //    //       (App.Current as App).SIPPhone.SetAudioDevices(SipClientSettings.Current.AudioInDeviceIndex, SipClientSettings.Current.AudioOutDeviceIndex);
+                //    StartMediaStream();
+                //};
+
+                //(App.Current as App).SIPPhone.MediaActive += call =>
+                //{
+                //    CallIsActive = true;
+                //    StartMediaStream();
+                //};
+
+                //(App.Current as App).SIPPhone.CallEnded += SIPPhone_CallEndedCleanup;
+                //    =>
+                //{
+                //    //EndOfMediaStream();
+                //    App.KeepLogFile("CALL ENDED EVENT");
+                //    SafeEndMediaStream();
+                //    CallIsActive = false;
+                //};
 
 
-            _bookingOrchestrator.ProposedStart += (start) =>
+
+                Dispatcher.DispatchAsync(new Action(RefreshCoach));
+
+
+
+            }
+            catch (Exception ex)
             {
-                (App.Current as App).KeepLogFile("[SHOW SLOT EVENT]");
-                Dispatcher.DispatchAsync(new Action(() =>
-                {
-                    CalendarOverlay.ShowPrimary(start);
-                }));
-            };
-
-
-
-
-            _bookingOrchestrator.OnNLUUpdate += (nluResult) =>
-            {
-
-
-                // 1) Merge LLM entities
-                if (!string.IsNullOrEmpty(nluResult.entities?.vehicle_plate))
-                    bookingCtx.VehiclePlate = nluResult.entities.vehicle_plate;
-
-                if (!string.IsNullOrEmpty(nluResult.entities?.vehicle_make))
-                    bookingCtx.VehicleMake = nluResult.entities.vehicle_make;
-
-                if (!string.IsNullOrEmpty(nluResult.entities?.vehicle_type))
-                    bookingCtx.VehicleType = nluResult.entities.vehicle_type;
-
-                if (!string.IsNullOrEmpty(nluResult.entities?.customer_name))
-                    bookingCtx.CustomerName = nluResult.entities.customer_name;
-
-                if (!string.IsNullOrEmpty(nluResult.entities?.inspection_type))
-                    bookingCtx.InspectionType = nluResult.entities.inspection_type;
-
-                // 2) Merge LLM time
-                // --- SAFE TIME MERGE FROM NLU ----------------------------------
-
-                var iso = nluResult.requested_time?.iso_start;
-
-                if (!string.IsNullOrEmpty(iso))
-                {
-                    if (DateTime.TryParse(iso, out var dt))
-                    {
-                        int.TryParse(SipClientSettings.Current.TimeSlot, out var minutes);
-                        var minAllowed = DateTime.Now.AddMinutes(minutes); // business rule
-                        if (dt > minAllowed)
-                        {
-                            // Only assign if:
-                            // - no previous date/time OR
-                            // - the speaker is agent (agent overrides)
-                            bool shouldAssign =
-                                string.IsNullOrEmpty(bookingCtx.AppointmentDate) ||
-                                string.IsNullOrEmpty(bookingCtx.AppointmentTime) ||
-                                nluResult.speaker == "agent";
-
-                            if (shouldAssign)
-                            {
-                                bookingCtx.AppointmentDate = dt.ToString("yyyy-MM-dd");
-                                bookingCtx.AppointmentTime = dt.ToString("HH:mm");
-                            }
-                        }
-                        else
-                        {
-
-                            (App.Current as App).KeepLogFile("[NLU] iso_start ignored (too soon / invalid).");
-                        }
-                    }
-                }
-
-
-
-                // 4) Finally, refresh the live checklist in the UI panel
-                //Dispatcher.BeginInvoke(new Action(UpdateAgentProposalFromContext));
-
-                Dispatcher.DispatchAsync(new Action(() =>
-                {
-                    UpdateAgentProposalFromContext();
-                    RefreshCoach();                 // 👈 ADD THIS
-
-                }));
-
-            };
-
-
-            bookingCtx.PropertyChanged -= BookingCtx_PropertyChanged;
-            bookingCtx.PropertyChanged += BookingCtx_PropertyChanged;
-
-            // ✅ SUBSCRIBE TO SIP EVENTS (very important)
-            //(App.Current as App).SIPPhone.CallAnswered += call =>
-            //{
-            //    CallIsActive = true;
-            //    //       (App.Current as App).SIPPhone.SetAudioDevices(SipClientSettings.Current.AudioInDeviceIndex, SipClientSettings.Current.AudioOutDeviceIndex);
-            //    StartMediaStream();
-            //};
-
-            //(App.Current as App).SIPPhone.MediaActive += call =>
-            //{
-            //    CallIsActive = true;
-            //    StartMediaStream();
-            //};
-
-            //(App.Current as App).SIPPhone.CallEnded += SIPPhone_CallEndedCleanup;
-            //    =>
-            //{
-            //    //EndOfMediaStream();
-            //    (App.Current as App).KeepLogFile("CALL ENDED EVENT");
-            //    SafeEndMediaStream();
-            //    CallIsActive = false;
-            //};
-
-
-
-            Dispatcher.DispatchAsync(new Action(RefreshCoach));
-
-
-
+                App.KeepLogFile($"[SoftPhone_OnLoaded ERROR] {ex}");
+                throw;
+            }
         }
 
 
@@ -599,7 +892,7 @@ namespace CallCRM_Maui
         private async void BookingOrchestrator_BookingConfirmed(DateTime bookingDate, bool confirmed)
         {
 
-            (App.Current as App).KeepLogFile($"[BOOKINGCONFIRMED HANDLER ENTER] bookingDate={bookingDate}");
+            App.KeepLogFile($"[BOOKINGCONFIRMED HANDLER ENTER] bookingDate={bookingDate}");
 
 
 
@@ -613,10 +906,10 @@ namespace CallCRM_Maui
                 {
                     try
                     {
-                        (App.Current as App).KeepLogFile("[BOOKINGCONFIRMED] Before CreateEvent");
+                        App.KeepLogFile("[BOOKINGCONFIRMED] Before CreateEvent");
                         result = App.CallerIDPlugin?.CreateEvent(bookingDate, ref identity, Contact?.Name, CallerData, ref eventId, ref actualDate) ?? false;
 
-                        (App.Current as App).KeepLogFile($"[BOOKINGCONFIRMED] After CreateEvent with result {result}");
+                        App.KeepLogFile($"[BOOKINGCONFIRMED] After CreateEvent with result {result}");
 
                         if (result && string.IsNullOrEmpty(eventId))
                         {
@@ -654,27 +947,27 @@ namespace CallCRM_Maui
                         {
                             if (CallingTask != null)
                             {
-                                (App.Current as App).KeepLogFile($"[Callingtask in 1] After CreateEvent with result {result}");
+                                App.KeepLogFile($"[Callingtask in 1] After CreateEvent with result {result}");
                                 CallingTask.SetPropertyValue("AppointmentId", eventId);
-                                (App.Current as App).KeepLogFile($"[Callingtask in 2] After CreateEvent with result {result}");
+                                App.KeepLogFile($"[Callingtask in 2] After CreateEvent with result {result}");
                                 CallingTask.SetPropertyValue("AppointmentDate", CallerData.TaskDateText);
-                                (App.Current as App).KeepLogFile($"[Callingtask in 3] After CreateEvent with result {result}");
+                                App.KeepLogFile($"[Callingtask in 3] After CreateEvent with result {result}");
                                 CallingTask.SetPropertyValue("Plate", CallerData.Identity);
-                                (App.Current as App).KeepLogFile($"[Callingtask in 4] After CreateEvent with result {result}");
+                                App.KeepLogFile($"[Callingtask in 4] After CreateEvent with result {result}");
                                 CallingTask.SetPropertyValue("InspectionType", CallerData.Type);
-                                (App.Current as App).KeepLogFile($"[Callingtask in 5] After CreateEvent with result {result}");
+                                App.KeepLogFile($"[Callingtask in 5] After CreateEvent with result {result}");
 
                                 //CallingTask.CallUID = IncommingCall.CallID ?? "";
 
                                 App.database.CallerTask.AddOrUpdate(CallingTask);
-                                (App.Current as App).KeepLogFile($"[Callingtask in 6] After CreateEvent with result {result}");
+                                App.KeepLogFile($"[Callingtask in 6] After CreateEvent with result {result}");
                                 App.database.SaveChanges();
-                                (App.Current as App).KeepLogFile($"[Callingtask in 7] After CreateEvent with result {result}");
+                                App.KeepLogFile($"[Callingtask in 7] After CreateEvent with result {result}");
 
                             }
                             if (IncommingCall != null)
                             {
-                                (App.Current as App).KeepLogFile($"[IncommingCall != null] After CreateEvent with result {result}");
+                                App.KeepLogFile($"[IncommingCall != null] After CreateEvent with result {result}");
                                 IncommingCall.CallEntity.Notes +=
                                     Environment.NewLine +
                                     CallerData?.Description +
@@ -686,7 +979,7 @@ namespace CallCRM_Maui
                                     CallerData?.Type;
                                 App.database.CallSet.AddOrUpdate(IncommingCall.CallEntity);
                                 App.database.SaveChanges();
-                                (App.Current as App).KeepLogFile($"[IncommingCall != null SAVED] saved notes {result}");
+                                App.KeepLogFile($"[IncommingCall != null SAVED] saved notes {result}");
                             }
 
 
@@ -694,7 +987,7 @@ namespace CallCRM_Maui
                     }
                     catch (Exception ex)
                     {
-                        (App.Current as App).KeepLogFile($"Booking confirmation error: {ex}");
+                        App.KeepLogFile($"Booking confirmation error: {ex}");
                     }
                 });
 
@@ -702,15 +995,15 @@ namespace CallCRM_Maui
                 {
                     try
                     {
-                        (App.Current as App).KeepLogFile($"[BOOKINGCONFIRMED] TentativeEvents is empty, creating new event");
+                        App.KeepLogFile($"[BOOKINGCONFIRMED] TentativeEvents is empty, creating new event");
                         await TaskManager.Current.CreateCalendarBookingAsync(bookingDate, identity, Contact, CallingTask, eventId);
-                        (App.Current as App).KeepLogFile($"[BOOKINGCONFIRMED CREATED] TentativeEvents is empty, creating new event");
+                        App.KeepLogFile($"[BOOKINGCONFIRMED CREATED] TentativeEvents is empty, creating new event");
 
                     }
                     catch (Exception ex)
                     {
 
-                        (App.Current as App).KeepLogFile($"[BOOKINGCONFIRMED ERROR] TentativeEvents is empty, creating new event: {ex}");
+                        App.KeepLogFile($"[BOOKINGCONFIRMED ERROR] TentativeEvents is empty, creating new event: {ex}");
                     }
                 }
             }
@@ -723,7 +1016,7 @@ namespace CallCRM_Maui
         //private async void BookingOrchestrator_BookingConfirmed(DateTime bookingDate, bool confirmed)
         //{
 
-        //    (App.Current as App).KeepLogFile($"[BOOKINGCONFIRMED HANDLER ENTER] bookingDate={bookingDate}");
+        //    App.KeepLogFile($"[BOOKINGCONFIRMED HANDLER ENTER] bookingDate={bookingDate}");
 
         //    DateTime _bookingDate = bookingDate;
 
@@ -737,10 +1030,10 @@ namespace CallCRM_Maui
         //        {
         //            try
         //            {
-        //                (App.Current as App).KeepLogFile("[BOOKINGCONFIRMED] Before CreateEvent");
+        //                App.KeepLogFile("[BOOKINGCONFIRMED] Before CreateEvent");
         //                result = App.CallerIDPlugin?.CreateEvent(this, _bookingDate, ref identity, Contact?.Name, CallerData, ref eventId, ref actualDate) ?? false;
 
-        //                (App.Current as App).KeepLogFile($"[BOOKINGCONFIRMED] After CreateEvent with result {result}");
+        //                App.KeepLogFile($"[BOOKINGCONFIRMED] After CreateEvent with result {result}");
 
         //                if (result && string.IsNullOrEmpty(eventId))
         //                {
@@ -767,27 +1060,27 @@ namespace CallCRM_Maui
         //                {
         //                    if (CallingTask != null)
         //                    {
-        //                        (App.Current as App).KeepLogFile($"[Callingtask in 1] After CreateEvent with result {result}");
+        //                        App.KeepLogFile($"[Callingtask in 1] After CreateEvent with result {result}");
         //                        CallingTask.SetPropertyValue("AppointmentId", eventId);
-        //                        (App.Current as App).KeepLogFile($"[Callingtask in 2] After CreateEvent with result {result}");
+        //                        App.KeepLogFile($"[Callingtask in 2] After CreateEvent with result {result}");
         //                        CallingTask.SetPropertyValue("AppointmentDate", CallerData.TaskDateText);
-        //                        (App.Current as App).KeepLogFile($"[Callingtask in 3] After CreateEvent with result {result}");
+        //                        App.KeepLogFile($"[Callingtask in 3] After CreateEvent with result {result}");
         //                        CallingTask.SetPropertyValue("Plate", CallerData.Identity);
-        //                        (App.Current as App).KeepLogFile($"[Callingtask in 4] After CreateEvent with result {result}");
+        //                        App.KeepLogFile($"[Callingtask in 4] After CreateEvent with result {result}");
         //                        CallingTask.SetPropertyValue("InspectionType", CallerData.Type);
-        //                        (App.Current as App).KeepLogFile($"[Callingtask in 5] After CreateEvent with result {result}");
+        //                        App.KeepLogFile($"[Callingtask in 5] After CreateEvent with result {result}");
 
         //                        //CallingTask.CallUID = IncommingCall.CallID ?? "";
 
         //                        App.database.CallerTask.AddOrUpdate(CallingTask);
-        //                        (App.Current as App).KeepLogFile($"[Callingtask in 6] After CreateEvent with result {result}");
+        //                        App.KeepLogFile($"[Callingtask in 6] After CreateEvent with result {result}");
         //                        App.database.SaveChanges();
-        //                        (App.Current as App).KeepLogFile($"[Callingtask in 7] After CreateEvent with result {result}");
+        //                        App.KeepLogFile($"[Callingtask in 7] After CreateEvent with result {result}");
 
         //                    }
         //                    if (IncommingCall != null)
         //                    {
-        //                        (App.Current as App).KeepLogFile($"[IncommingCall != null] After CreateEvent with result {result}");
+        //                        App.KeepLogFile($"[IncommingCall != null] After CreateEvent with result {result}");
         //                        IncommingCall.CallEntity.Notes +=
         //                            Environment.NewLine +
         //                            CallerData?.Description +
@@ -799,7 +1092,7 @@ namespace CallCRM_Maui
         //                            CallerData?.Type;
         //                        App.database.CallSet.AddOrUpdate(IncommingCall.CallEntity);
         //                        App.database.SaveChanges();
-        //                        (App.Current as App).KeepLogFile($"[IncommingCall != null SAVED] saved notes {result}");
+        //                        App.KeepLogFile($"[IncommingCall != null SAVED] saved notes {result}");
         //                    }
 
 
@@ -807,7 +1100,7 @@ namespace CallCRM_Maui
         //            }
         //            catch (Exception ex)
         //            {
-        //                (App.Current as App).KeepLogFile($"Booking confirmation error: {ex}");
+        //                App.KeepLogFile($"Booking confirmation error: {ex}");
         //            }
         //        });
         //        if (!result)
@@ -921,27 +1214,70 @@ namespace CallCRM_Maui
 
         private ILlmStreamer _streamer;
 
-
-
-
-
         private void SIPPhone_CallEndedCleanup(ICall call)
         {
-            (App.Current as App).KeepLogFile($"[CALL ENDED CLEANUP EVENT] callId={call?.CallID} localSipCall={SipCall?.CallID}");
-            if (call.CallID == SipCall.CallID)
-            {
-                VisibleButtonsOnCall(false);
-                SafeEndMediaStream();
-                CallIsActive = false;
-                SipCall = null;
-                //IncommingCall = null;
-            }
 
+            HandleCallEnded(call);
+            return;
+
+            if (call == null || SipCall == null)
+                return;
+
+            if (call.CallID != SipCall.CallID)
+                return;
+
+            App.KeepLogFile($"[CALL ENDED] Starting post-call processing: {call.CallID}");
+
+            CallIsActive = false;
+
+            // This starts EndOfMediaStream(),
+            // which eventually executes RunSummaryAsync().
+            SafeEndMediaStream();
+
+            // Keep customer and booking information visible.
+            // Do not clear SipCall here.
+            // Do not reset the screen here.
         }
+
+        //private void SIPPhone_CallEndedCleanup(ICall call)
+        //{
+        //    if (call == null || SipCall == null)
+        //        return;
+
+        //    if (call.CallID != SipCall.CallID)
+        //        return;
+
+        //    App.KeepLogFile($"[CALL ENDED CLEANUP] CallID={call.CallID}");
+
+        //    CallIsActive = false;
+
+        //    // Stop audio and start post-call processing.
+        //    SafeEndMediaStream();
+
+        //    // Do not clear SipCall or customer information here.
+        //    // They are still required by RunSummaryAsync().
+        //}
+
+
+        //private void SIPPhone_CallEndedCleanup(ICall call)
+        //{
+        //    App.KeepLogFile($"[CALL ENDED CLEANUP EVENT] callId={call?.CallID} localSipCall={SipCall?.CallID}");
+        //    if (call.CallID == SipCall.CallID)
+        //    {
+        //        VisibleButtonsOnCall(false);
+        //        SafeEndMediaStream();
+        //        CallIsActive = false;
+        //        SipCall = null;
+        //        //IncommingCall = null;
+        //    }
+
+        //}
 
         private void RefreshDialPad()
         {
-            m_phoneKeyboard.IsVisible = IncommingCall == null && CallingTask == null;
+            //m_phoneKeyboard.IsVisible = IncommingCall == null && CallingTask == null;
+            m_phoneKeyboard.IsVisible = true;
+
         }
 
 
@@ -1039,7 +1375,7 @@ namespace CallCRM_Maui
 
         private void SoftPhone_Closed()
         {
-            (App.Current as App).KeepLogFile("SOFTPHONE_CLOSED");
+            App.KeepLogFile("SOFTPHONE_CLOSED");
             (Application.Current as App).SignedInUserChanged -= SoftPhone_SignedInUserChanged;
             SIPPhone.CallAnswered -= SIPPhone_CallAnswered;
             SIPPhone.CallEnded -= SIPPhone_CallEnded;
@@ -1051,7 +1387,7 @@ namespace CallCRM_Maui
             if ((App.Current as App).CurrentSoftPhone == this)
                 (App.Current as App).CurrentSoftPhone = null;
 
-            (App.Current as App).KeepLogFile("[SoftPhone] Closed instance=" + this.GetHashCode() + " ****************");
+            App.KeepLogFile("[SoftPhone] Closed instance=" + this.GetHashCode() + " ****************");
             //(App.Current as App).OpenNextQueuedCall();
 
         }
@@ -1154,15 +1490,15 @@ namespace CallCRM_Maui
 
             if (SipCall == null)
             {
-                CallVisibility = Visibility.Visible;
-                AnswerVisibility = Visibility.Collapsed;
+                CallVisibility = true;
+                AnswerVisibility = false;
             }
             else
             {
                 CallNumbers.Clear();
                 Caller = SipCall.CallNumber;
-                CallVisibility = Visibility.Collapsed;
-                AnswerVisibility = Visibility.Visible;
+                CallVisibility = false;
+                AnswerVisibility = true;
 
             }
 
@@ -1259,16 +1595,16 @@ namespace CallCRM_Maui
         {
             //MessageBox.Show("SoftPhone TransferCall Constructor");
 
-            (App.Current as App).KeepLogFile("Listeners at constractor SoftPhone(ICall transferCall) : this() : " + Trace.Listeners.Count);
+            App.KeepLogFile("Listeners at constractor SoftPhone(ICall transferCall) : this() : " + Trace.Listeners.Count);
             TransferCall = transferCall;
             string sipServer = SipClientSettings.Current.SipServer;
             var sipServerParts = SipClientSettings.Current.SipServer.Split(':');
-            TransferCallVisibility = Visibility.Visible;
+            TransferCallVisibility = true;
 
 
-            EndOfCallVisibility = Visibility.Visible;
-            CallVisibility = Visibility.Collapsed;
-            AnswerVisibility = Visibility.Collapsed;
+            EndOfCallVisibility = true;
+            CallVisibility = false;
+            AnswerVisibility = false;
 
         }
 
@@ -1325,27 +1661,38 @@ namespace CallCRM_Maui
 
         }
 
-        public Visibility ActionButtonVisibility
+        public bool ActionButtonVisibility
         {
             get
             {
-                if (EndOfCallVisibility == Visibility.Visible)
-                    return Visibility.Collapsed;
+                if (EndOfCallVisibility == true)
+                    return false;
 
-                return Visibility.Visible;
+                return true;
             }
 
         }
+        //public Visibility ActionButtonVisibility
+        //{
+        //    get
+        //    {
+        //        if (EndOfCallVisibility == Visibility.Visible)
+        //            return Visibility.Collapsed;
+
+        //        return Visibility.Visible;
+        //    }
+
+        //}
 
         private async void AnswerBtn_Click(object sender, EventArgs e)
         {
-            VisibleButtonsOnCall(true);
+            //VisibleButtonsOnCall(true);
             //MessageBox.Show("AnswerBtn_Click");
 
             //AnswerVisibility = Visibility.Collapsed;
             //EndOfCallVisibility = Visibility.Visible;
-            if (IncommingCall != null)
-                IncommingCall.Αnswered = true;
+            //if (IncommingCall != null)
+            //    IncommingCall.Αnswered = true;
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(ActionButtonCaption)));
 
             //TransferCallVisibility = Visibility.Visible;
@@ -1353,7 +1700,7 @@ namespace CallCRM_Maui
 
             //SIPPhone.SetAudioDevices(SipClientSettings.Current.AudioInDeviceIndex, SipClientSettings.Current.AudioOutDeviceIndex);
 
-            (App.Current as App).KeepLogFile($"[C#] SetAudioDevices called: in={SipClientSettings.Current.AudioInDeviceIndex} out={SipClientSettings.Current.AudioOutDeviceIndex}");
+            App.KeepLogFile($"[C#] SetAudioDevices called: in={SipClientSettings.Current.AudioInDeviceIndex} out={SipClientSettings.Current.AudioOutDeviceIndex}");
 
             //await SIPPhone.Answer(SipCall);
             SIPPhone.AnswerCallFromUI(SipCall.CallID);
@@ -1651,27 +1998,28 @@ namespace CallCRM_Maui
 
         //public IncomingCallEntry IncommingCall { get; set; }
 
-        Visibility _AIActive;
-        public Visibility AIActive
-        {
-            get
-            {
-#if _DEBUG
-                return Visibility.Visible;
-#endif
-                //return Visibility.Visible;
-                if (SipClientSettings.Current.SpeechTime > 0)
+        bool _AIActive;
+        public bool AIActive => true;
+        //        public bool AIActive
+        //        {
+        //            get
+        //            {
+        //#if _DEBUG
+        //                return Visibility.Visible;
+        //#endif
+        //                //return Visibility.Visible;
+        //                if (SipClientSettings.Current.SpeechTime > 0)
 
-                    return Visibility.Visible;
-                else
-                    return Visibility.Collapsed;
-            }
-            set
-            {
-                _AIActive = value;
-                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(AIActive)));
-            }
-        }
+        //                    return true;
+        //                else
+        //                    return false;
+        //            }
+        //            set
+        //            {
+        //                _AIActive = value;
+        //                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(AIActive)));
+        //            }
+        //        }
 
         private string _assistantText;
 
@@ -1698,7 +2046,7 @@ namespace CallCRM_Maui
             CallBtn_Click(sender, e);
         }
 
-        Visibility _AnswerVisibility = Visibility.Visible;
+        bool _AnswerVisibility = true;
         //public Visibility AnswerVisibility
         //{
         //    get => _AnswerVisibility;
@@ -1710,14 +2058,14 @@ namespace CallCRM_Maui
         //    }
         //}
 
-        public Visibility AnswerVisibility
+        public bool AnswerVisibility
         {
             get => _AnswerVisibility;
             set
             {
                 _AnswerVisibility = value;
 
-                Debug.WriteLine($"AnswerVisibility={value}");
+                App.KeepLogFile($"AnswerVisibility={value}");
                 PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(AnswerVisibility)));
 
                 PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(ActionButtonCaption)));
@@ -1725,19 +2073,18 @@ namespace CallCRM_Maui
         }
 
 
-        Visibility _CallVisibility = Visibility.Visible;
-        public Visibility CallVisibility
+        bool _CallVisibility = true;
+        public bool CallVisibility
         {
             get => _CallVisibility;
             set
             {
                 _CallVisibility = value;
 
-                PropertyChanged?.Invoke(this,
-                    new PropertyChangedEventArgs(nameof(CallVisibility)));
+                App.KeepLogFile($"CallVisibility={value}");
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(CallVisibility)));
 
-                PropertyChanged?.Invoke(this,
-                    new PropertyChangedEventArgs(nameof(ActionButtonCaption)));
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(ActionButtonCaption)));
             }
         }
         //public Visibility CallVisibility
@@ -1753,26 +2100,52 @@ namespace CallCRM_Maui
 
 
 
-        Visibility _EndOfCallVisibility = Visibility.Collapsed;
-        private double PositionX;
-
-        public double PositionY { get; private set; }
-
-        public Visibility EndOfCallVisibility
+        bool _EndOfCallVisibility = false;
+        public bool EndOfCallVisibility
         {
             get => _EndOfCallVisibility;
 
             set
             {
+                if (_EndOfCallVisibility == value)
+                    return;
+
                 _EndOfCallVisibility = value;
-                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(EndOfCallVisibility)));
+
+                RaisePropertyChanged(nameof(EndOfCallVisibility));
+                RaisePropertyChanged(nameof(ActionButtonVisibility));
+                RaisePropertyChanged(nameof(ActionButtonCaption));
             }
         }
+        private double PositionX;
 
+        public double PositionY { get; private set; }
 
-        public Visibility _TransferCallVisibility = Visibility.Collapsed;
+        //public Visibility EndOfCallVisibility
+        //{
+        //    get => _EndOfCallVisibility;
 
-        public Visibility TransferCallVisibility
+        //    set
+        //    {
+        //        _EndOfCallVisibility = value;
+        //        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(EndOfCallVisibility)));
+        //    }
+        //}
+
+        //public bool EndOfCallVisibility
+        //{
+        //    get => _EndOfCallVisibility;
+
+        //    set
+        //    {
+        //        _EndOfCallVisibility = value;
+        //        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(EndOfCallVisibility)));
+        //    }
+        //}
+
+        public bool _TransferCallVisibility = false;
+
+        public bool TransferCallVisibility
         {
             get => _TransferCallVisibility;
 
@@ -1786,8 +2159,7 @@ namespace CallCRM_Maui
         public List<PropertyVM> ExtraProperties { get; set; } = new List<PropertyVM>() { new PropertyVM() { Name = "Οχημα ", Value = "Φορτηγο ανατρεπόμενο" }, new PropertyVM() { Name = "Διεύθυνση ", Value = "Τσαμαδου 45" }, new PropertyVM() { Name = "Μηχανάκι", Value = "Φορτηγο ανατρεπόμενο" }, new PropertyVM() { Name = "Διεύθυνση ", Value = "Τσαμαδου 45" } };
 
 
-
-        private ObservableCollection<CallViewModel> _ListOfCalls = null;
+        private ObservableCollection<CallViewModel> _ListOfCalls = new ObservableCollection<CallViewModel>();
         public ObservableCollection<CallViewModel> ListOfCalls
         {
             get
@@ -1831,53 +2203,92 @@ namespace CallCRM_Maui
 
         } //= new ObservableCollection<Call>() { new Call() { CallingNumber = "4122858" }, new Call() };
 
-
         private async void EndOfCallBtn_Click(object sender, EventArgs e)
         {
-
-
             if (isConsultActive)
             {
-
-                (App.Current as App).KeepLogFile("❌ Cancel transfer via End button");
+                App.KeepLogFile("Cancel transfer via End button");
                 CancelWarmTransfer();
                 return;
             }
-            _callLifecycleCompleted = true;
 
-            SafeEndMediaStream();
+            App.KeepLogFile("[UI END CALL] User requested hangup");
 
-            if (Outgoing)
+            // Stop the call, but preserve the customer and AI booking UI.
+            // Do not call ResetCallUI() here.
+            // Do not call VisibleButtonsOnCall(false) here.
+
+            try
             {
-                await HangUp();
-                CallVisibility = Visibility.Visible;
-                if (CallingTask != null && CallNumbers.Count > 0)
+                ICall callToEnd = SipCall ?? IncommingCall?.Call;
+
+                if (callToEnd == null)
                 {
-                    Caller = CallNumbers.FirstOrDefault();
-                    PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Caller)));
-                    CallVisibility = Visibility.Visible;
-                    AnswerVisibility = Visibility.Collapsed;
+                    App.KeepLogFile("[UI END CALL] No active SIP call");
+                    return;
                 }
+
+                // Prevent repeated End button presses.
+                EndOfCallVisibility = false;
+                TransferCallVisibility = false;
+
+                // Hang up without clearing the call references.
+                SIPPhone.Hangup(callToEnd);
+
+                // The SIP CallEnded event will initiate post-call processing.
             }
-            else
+            catch (Exception ex)
             {
-
-                AnswerVisibility = Visibility.Collapsed;
-                CallVisibility = Visibility.Visible;
-                SIPPhone.Hangup(IncommingCall.Call);
-                IncommingCall.Call = null;
-
+                App.KeepLogFile("[UI END CALL ERROR] " + ex);
             }
-            VisibleButtonsOnCall(false);
-
-            //EndOfCallVisibility = Visibility.Collapsed;
-            //TransferCallVisibility = Visibility.Collapsed;
-
-            //(App.Current as App).SIPPhone.CallAnswered -= SIPPhone_CallAnswered;
-
-            //endRecord();
-
         }
+
+        //private async void EndOfCallBtn_Click(object sender, EventArgs e)
+        //{
+
+
+        //    if (isConsultActive)
+        //    {
+
+        //        App.KeepLogFile("❌ Cancel transfer via End button");
+        //        CancelWarmTransfer();
+        //        return;
+        //    }
+        //    _callLifecycleCompleted = true;
+
+        //    SafeEndMediaStream();
+
+        //    if (Outgoing)
+        //    {
+        //        await HangUp();
+        //        CallVisibility = true;
+        //        if (CallingTask != null && CallNumbers.Count > 0)
+        //        {
+        //            Caller = CallNumbers.FirstOrDefault();
+        //            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Caller)));
+        //            CallVisibility = true;
+        //            AnswerVisibility = false;
+        //        }
+        //    }
+        //    else
+        //    {
+
+        //        AnswerVisibility = false;
+        //        CallVisibility = true;
+        //        SIPPhone.Hangup(IncommingCall.Call);
+        //        IncommingCall.Call = null;
+
+        //    }
+        //    VisibleButtonsOnCall(false);
+
+        //    //EndOfCallVisibility = Visibility.Collapsed;
+        //    //TransferCallVisibility = Visibility.Collapsed;
+
+        //    //(App.Current as App).SIPPhone.CallAnswered -= SIPPhone_CallAnswered;
+
+        //    //endRecord();
+
+        //}
 
         //private void endRecord()
         //{
@@ -2016,12 +2427,57 @@ namespace CallCRM_Maui
         //    isMainCallHeld = true;
         //}
 
+        private sealed class CompletedCallData
+        {
+            public int SipCallId { get; set; }
 
+            public long UiGeneration { get; set; }
 
+            public string CallUid { get; set; }
+
+            public string PhoneNumber { get; set; }
+
+            public string CustomerName { get; set; }
+
+            public string Transcript { get; set; }
+
+            public DateTime StartedAt { get; set; }
+
+            public DateTime EndedAt { get; set; }
+
+            public CallerIDEntities.Call CallEntity { get; set; }
+
+            public CallingPerson Contact { get; set; }
+
+            public CallerTask CallingTask { get; set; }
+        }
+
+        private CompletedCallData CaptureCompletedCall(ICall call)
+        {
+            return new CompletedCallData
+            {
+                SipCallId = call.CallID,
+                UiGeneration =
+                    Interlocked.Read(ref _callUiGeneration),
+
+                CallUid = IncommingCall?.CallEntity?.CallUID,
+                PhoneNumber = Caller,
+                CustomerName = _CallerName,
+
+                Transcript = ConversationText.ToString(),
+
+                StartedAt = startCallTime,
+                EndedAt = DateTime.Now,
+
+                CallEntity = IncommingCall?.CallEntity,
+                Contact = Contact,
+                CallingTask = CallingTask
+            };
+        }
         private void SIPPhone_CallEnded(ICall call)
         {
 
-            (App.Current as App).KeepLogFile($"[CALL ENDED EVENT] callId={call?.CallID} localSipCall={SipCall?.CallID}");
+            App.KeepLogFile($"[CALL ENDED EVENT] callId={call?.CallID} localSipCall={SipCall?.CallID}");
 
             if (SipCall == null)
                 return;
@@ -2041,23 +2497,23 @@ namespace CallCRM_Maui
                 if (mainCall != null && call.CallID == mainCall.CallID)
                 {
 
-                    (App.Current as App).KeepLogFile("❌ MAIN CALL ENDED");
+                    App.KeepLogFile("❌ MAIN CALL ENDED");
                     mainCall = null;
 
                     isConsultActive = false;
                     warmTransferActive = false;
                     VisibleButtonsOnCall(false);
-                    (App.Current as App).KeepLogFile($"[CALL ENDED EVENT FROM HERE] callId={call?.CallID} ");
+                    App.KeepLogFile($"[CALL ENDED EVENT FROM HERE] callId={call?.CallID} ");
                 }
                 else if (consultCall != null && call.CallID == consultCall.CallID)
                 {
-                    (App.Current as App).KeepLogFile("❌ CONSULT ENDED");
+                    App.KeepLogFile("❌ CONSULT ENDED");
 
                     if (_isTransferring)
                     {
 
 
-                        (App.Current as App).KeepLogFile("⚠️ IGNORE consultCall reset (transfer running)");
+                        App.KeepLogFile("⚠️ IGNORE consultCall reset (transfer running)");
 
                         return;
                     }
@@ -2125,7 +2581,7 @@ namespace CallCRM_Maui
                             IncommingCall.CallEntity.CallingNumber = number;
                             IncommingCall.Αnswered = true;
                         }
-                        TransferCallVisibility = Visibility.Visible;
+                        TransferCallVisibility = true;
 
                     }
                 }
@@ -2560,26 +3016,65 @@ namespace CallCRM_Maui
 
         List<string> CallNumbers = new List<string>();//{ "6972992632", "2104171901", "2104122858", "6932204045" };
 
+
         private void LoadCallerFromPhoneNumber(string number)
         {
-            var phoneNumber =
-                App.database.PhoneNumberSet
+            try
+            {
+                if (App.database == null)
+                {
+                    App.KeepLogFile("[CALLER] Database is null");
+                    return;
+                }
+
+                var phoneNumber = App.database.PhoneNumberSet
                     .Include(x => x.CallingPerson)
                     .FirstOrDefault(x => x.Number == number);
 
-            if (phoneNumber == null)
-                return;
+                if (phoneNumber == null)
+                {
+                    App.KeepLogFile($"[CALLER] Number not found: {number}");
+                    return;
+                }
 
-            Contact = phoneNumber.CallingPerson;
-            CurrentCaller = phoneNumber.CallingPerson;
-            CallerName = phoneNumber.CallingPerson.Name;
+                Contact = phoneNumber.CallingPerson;
+                CurrentCaller = Contact;
 
-            _ListOfCalls = null;
+                _CallerName = Contact?.Name ?? string.Empty;
 
-            OnPropertyChanged(nameof(ListOfCalls));
+                App.KeepLogFile($"[CALLER] Customer found: {_CallerName}");
 
-            LoadEvents();
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(CallerName)));
+
+                _ListOfCalls = null;
+
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(ListOfCalls)));
+            }
+            catch (Exception ex)
+            {
+                App.KeepLogFile($"[CALLER ERROR] {ex}");
+            }
         }
+        //private void LoadCallerFromPhoneNumber(string number)
+        //{
+        //    var phoneNumber =
+        //        App.database.PhoneNumberSet
+        //            .Include(x => x.CallingPerson)
+        //            .FirstOrDefault(x => x.Number == number);
+
+        //    if (phoneNumber == null)
+        //        return;
+
+        //    Contact = phoneNumber.CallingPerson;
+        //    CurrentCaller = phoneNumber.CallingPerson;
+        //    CallerName = phoneNumber.CallingPerson.Name;
+
+        //    _ListOfCalls = null;
+
+        //    OnPropertyChanged(nameof(ListOfCalls));
+
+        //    LoadEvents();
+        //}
 
         private async void CallBtn_Click(object sender, EventArgs e)
         {
@@ -2625,7 +3120,260 @@ namespace CallCRM_Maui
             //}
         }
 
+        private int _callGeneration = 0;
+        public void SetIncomingCall(ICall call, string phone)
+        {
+            if (call == null)
+                return;
 
+            if (!MainThread.IsMainThread)
+            {
+                MainThread.BeginInvokeOnMainThread(
+                    () => SetIncomingCall(call, phone));
+                return;
+            }
+
+            long generation = BeginCallUiSession();
+            // Clear the previous call's summary.
+            ConversationSummary = string.Empty;
+            RaisePropertyChanged(nameof(ConversationSummary));
+
+            App.KeepLogFile($"[INCOMING] Call={call.CallID}, Phone={phone}");
+
+            // 1. Associate SIP call immediately.
+            SipCall = call;
+            currCall = call;
+            call.CallAudioMediaStream = this;
+
+            Outgoing = false;
+            CallIsActive = false;
+
+            // 2. Clear previous customer display.
+            CurrentCaller = null;
+            Contact = null;
+            _CallerName = string.Empty;
+            _ListOfCalls = null;
+
+            // 3. Display the incoming number immediately.
+            Caller = phone;
+
+            // 4. Create the incoming call record.
+            var callEntity = new CallerIDEntities.Call
+            {
+                CallingNumber = phone,
+                CallUID = Guid.NewGuid().ToString("N"),
+                PjSipCallId = call.CallID,
+                CallDate = DateTime.Now
+            };
+
+            IncommingCall = new IncomingCallEntry
+            {
+                CallerId = phone,
+                CallingTimestab = DateTime.Now.ToString(),
+                Call = call,
+                CallID = callEntity.CallUID,
+                CallEntity = callEntity
+            };
+
+            // 5. IMMEDIATELY switch Call to Answer.
+            AnswerVisibility = true;
+            CallVisibility = false;
+            EndOfCallVisibility = false;
+            TransferCallVisibility = false;
+
+            RaisePropertyChanged(nameof(ActionButtonCaption));
+            RaisePropertyChanged(nameof(ActionButtonVisibility));
+            RaisePropertyChanged(nameof(Caller));
+            RaisePropertyChanged(nameof(CallerName));
+            RaisePropertyChanged(nameof(ListOfCalls));
+
+            RefreshDialPad();
+
+            // 6. Customer identification comes AFTER the UI update.
+            _ = IdentifyIncomingCustomerAsync(phone, generation);
+        }
+        private async Task IdentifyIncomingCustomerAsync(string phone, long generation)
+        {
+            try
+            {
+                // Yield so the Answer button can render first.
+                await Task.Yield();
+
+                if (!IsCurrentCallUiSession(generation))
+                    return;
+
+                // Existing customer identification.
+                LoadCallerFromPhoneNumber(phone);
+
+                if (!IsCurrentCallUiSession(generation))
+                    return;
+
+                RaisePropertyChanged(nameof(CallerName));
+                RaisePropertyChanged(nameof(ListOfCalls));
+            }
+            catch (Exception ex)
+            {
+                App.KeepLogFile($"[CALLER IDENTIFICATION ERROR] {ex}");
+            }
+        }
+        //public void SetIncomingCall(ICall call, string phone)
+        //{
+        //    if (call == null)
+        //        return;
+
+        //    MainThread.BeginInvokeOnMainThread(() =>
+        //    {
+        //        int generation = ++_callGeneration;
+
+        //        SipCall = call;
+        //        currCall = call;
+        //        call.CallAudioMediaStream = this;
+
+        //        Outgoing = false;
+        //        CallIsActive = false;
+
+        //        // Clear previous customer
+        //        CurrentCaller = null;
+        //        Contact = null;
+        //        _CallerName = string.Empty;
+        //        _ListOfCalls = null;
+
+        //        // Show number immediately
+        //        Caller = phone;
+
+        //        var callEntity = new CallerIDEntities.Call
+        //        {
+        //            CallingNumber = phone,
+        //            CallUID = Guid.NewGuid().ToString("N"),
+        //            PjSipCallId = call.CallID,
+        //            CallDate = DateTime.Now
+        //        };
+
+        //        IncommingCall = new IncomingCallEntry
+        //        {
+        //            CallerId = phone,
+        //            CallingTimestab = DateTime.Now.ToString(),
+        //            Call = call,
+        //            CallID = callEntity.CallUID,
+        //            CallEntity = callEntity
+        //        };
+
+        //        // FIRST: Show Answer immediately
+        //        AnswerVisibility = true;
+        //        CallVisibility = false;
+        //        EndOfCallVisibility = false;
+        //        TransferCallVisibility = false;
+
+        //        RaisePropertyChanged(nameof(ActionButtonCaption));
+        //        RaisePropertyChanged(nameof(CallerName));
+        //        RaisePropertyChanged(nameof(ListOfCalls));
+
+        //        RefreshDialPad();
+
+        //        // SECOND: Customer lookup
+        //        _ = Task.Run(() =>
+        //        {
+        //            try
+        //            {
+        //                // Query only on background thread.
+        //                // Use a separate EF context here if App.database
+        //                // is shared with the UI thread.
+        //                var customer = App.database.PhoneNumberSet
+        //                    .AsNoTracking()
+        //                    .Where(x => x.Number == phone)
+        //                    .Select(x => new
+        //                    {
+        //                        Name = x.CallingPerson.Name
+        //                    })
+        //                    .FirstOrDefault();
+
+        //                MainThread.BeginInvokeOnMainThread(() =>
+        //                {
+        //                    if (generation != _callGeneration ||
+        //                        SipCall?.CallID != call.CallID)
+        //                        return;
+
+        //                    _CallerName = customer?.Name ?? string.Empty;
+        //                    RaisePropertyChanged(nameof(CallerName));
+        //                });
+        //            }
+        //            catch (Exception ex)
+        //            {
+        //                App.KeepLogFile("[CALLER LOOKUP] " + ex);
+        //            }
+        //        });
+        //    });
+        //}
+
+        //public void SetIncomingCall(ICall call, string phone)
+        //{
+        //    if (call == null)
+        //        return;
+
+        //    App.KeepLogFile($"[SoftPhone] Incoming call {call.CallID} from {phone}");
+
+        //    // Associate the incoming SIP call.
+        //    SipCall = call;
+        //    currCall = call;
+        //    call.CallAudioMediaStream = this;
+
+        //    // Set incoming-call mode.
+        //    Outgoing = false;
+        //    CallIsActive = false;
+
+        //    Caller = phone;
+
+        //    // Clear previous caller information.
+        //    CurrentCaller = null;
+        //    Contact = null;
+        //    _CallerName = string.Empty;
+        //    _ListOfCalls = null;
+
+        //    // Look up the incoming number in the database.
+        //    LoadCallerFromPhoneNumber(phone);
+
+        //    // Notify the UI.
+        //    PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(CallerName)));
+
+        //    PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(ListOfCalls)));
+
+
+        //    var callEntity = new CallerIDEntities.Call
+        //    {
+        //        CallingNumber = phone,
+        //        CallUID = Guid.NewGuid().ToString("N"),
+        //        PjSipCallId = call.CallID,
+        //        CallDate = DateTime.Now
+        //    };
+
+        //    IncommingCall = new IncomingCallEntry
+        //    {
+        //        CallerId = phone,
+        //        CallingTimestab = DateTime.Now.ToString(),
+        //        Call = call,
+        //        CallID = callEntity.CallUID,
+        //        CallEntity = callEntity
+        //    };
+
+        //    // Switch buttons.
+        //    AnswerVisibility = true;
+        //    CallVisibility = false;
+        //    EndOfCallVisibility = false;
+        //    TransferCallVisibility = false;
+
+        //    // Refresh caller information.
+        //    PropertyChanged?.Invoke(
+        //        this,
+        //        new PropertyChangedEventArgs(nameof(Caller)));
+
+        //    PropertyChanged?.Invoke(
+        //        this,
+        //        new PropertyChangedEventArgs(nameof(ActionButtonCaption)));
+
+        //    RefreshDialPad();
+
+        //    App.KeepLogFile("[SoftPhone] Ready to answer incoming call");
+        //}
 
         public string CoachNext { get; private set; }
         public string CoachReason { get; private set; }
@@ -2634,11 +3382,34 @@ namespace CallCRM_Maui
 
         public ObservableCollection<string> CoachMissing { get; private set; } = new ObservableCollection<string>();
 
+        private async void PendingTasks_Tapped(object sender, TappedEventArgs e)
+        {
+            try
+            {
+                await Navigation.PushModalAsync(
+                    new CallingTasksWindow());
+            }
+            catch (Exception ex)
+            {
+                App.KeepLogFile("[PENDING TASKS NAVIGATION ERROR] " + ex);
+            }
+        }
+
+        private CancellationTokenSource _pendingTasksTimerCts;
         protected override void OnDisappearing()
         {
+
+            base.OnDisappearing();
+            _pendingTasksTimerCts?.Cancel();
+            if (Navigation.ModalStack.Count > 0)
+            {
+                App.KeepLogFile("[SoftPhone] Hidden by modal. Skipping cleanup.");
+                return;
+            }
+
             var app = App.Current as App;
 
-            app?.KeepLogFile($"SoftPhone closing. " + $"_callLifecycleCompleted={_callLifecycleCompleted}, " + $"_mediaStreamEnded={_mediaStreamEnded}");
+            App.KeepLogFile($"SoftPhone closing. " + $"_callLifecycleCompleted={_callLifecycleCompleted}, " + $"_mediaStreamEnded={_mediaStreamEnded}");
 
             try
             {
@@ -2661,30 +3432,30 @@ namespace CallCRM_Maui
                 }
 
                 // Cleanup active call resources
-                if (!_isTransferring)
-                {
-                    SIPPhone?.Reject(IncommingCall?.Call);
+                //if (!_isTransferring)
+                //{
+                //    SIPPhone?.Reject(IncommingCall?.Call);
 
-                    SafeEndMediaStream();
+                //    SafeEndMediaStream();
 
-                    audioLoopCts?.Cancel();
-                }
+                //    audioLoopCts?.Cancel();
+                //}
             }
             catch (Exception ex)
             {
-                app?.KeepLogFile($"SoftPhone cleanup error: {ex}");
+                App.KeepLogFile($"SoftPhone cleanup error: {ex}");
             }
 
             // Equivalent of OnClosed()
-            if (app != null)
-            {
-                app.CurrentSoftPhone = null;
-                app.OpenNextQueuedCall();
-            }
+            //if (app != null)
+            //{
+            //    app.CurrentSoftPhone = null;
+            //    app.OpenNextQueuedCall();
+            //}
 
-            SoftPhone_Closed();
+            //SoftPhone_Closed();
 
-            base.OnDisappearing();
+
         }
 
         //protected override void OnClosed(EventArgs e)
@@ -2708,46 +3479,81 @@ namespace CallCRM_Maui
         //    base.OnClosed(e);
         //}
 
-        string TestCallingNumber = "6977075395";         // "6977075395";    //  "6932204045"; //"6972992632" //"6973773142";
-
-
+        string TestCallingNumber = "6932204045";         // "6977075395";    //  "6932204045"; //"6972992632" //"6973773142";
         public async Task Call(string number)
         {
-
 #if DEBUG
             number = TestCallingNumber;
 #endif
-            //(App.Current as App).SIPPhone.SetAudioDevices(SipClientSettings.Current.AudioInDeviceIndex, SipClientSettings.Current.AudioOutDeviceIndex);
 
-#if DEBUG
-            //Console.WriteLine($"[C#] SetAudioDevices called: in={SipClientSettings.Current.AudioInDeviceIndex} out={SipClientSettings.Current.AudioOutDeviceIndex}");
-#endif
-            // 1. Dial through the global PjSipPhone instance
-            SipCall = (App.Current as App).SIPPhone.MakeCall($"sip:{number}@{SipClientSettings.Current.SipServer}", this);
+            string uri = $"sip:{number}@{SipClientSettings.Current.SipServer}";
 
-            currCall = SipCall;
+            try
+            {
+                SipCall = await SIPPhone.MakeCallAsync(uri, this);
 
-            // 2. Attach audio stream
-            SipCall.CallAudioMediaStream = this;
+                if (SipCall == null)
+                {
+                    App.KeepLogFile("Outgoing call failed: MakeCallAsync returned null.");
 
-            // 3. Update CallCRM model if needed
-            if (IncommingCall != null)
-                IncommingCall.Call = SipCall;
+                    return;
+                }
 
-            // 4. Subscribe to answered event
-            //(App.Current as App).SIPPhone.CallAnswered -= SIPPhone_CallAnswered;
-            //(App.Current as App).SIPPhone.CallAnswered += SIPPhone_CallAnswered;
-            //(App.Current as App).SIPPhone.CallEnded -= SIPPhone_CallEnded;
-            //(App.Current as App).SIPPhone.CallEnded += SIPPhone_CallEnded;
+                currCall = SipCall;
+                SipCall.CallAudioMediaStream = this;
 
-            //CallVisibility = Visibility.Collapsed;
-            //EndOfCallVisibility = Visibility.Visible;
+                if (IncommingCall != null)
+                    IncommingCall.Call = SipCall;
 
-            VisibleButtonsOnCall(true);
+                VisibleButtonsOnCall(true);
 
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(CallVisibility)));
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(EndOfCallVisibility)));
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(CallVisibility)));
+
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(EndOfCallVisibility)));
+            }
+            catch (Exception ex)
+            {
+                App.KeepLogFile($"Outgoing call exception: {ex}");
+            }
         }
+
+        //        public async Task Call(string number)
+        //        {
+
+        //#if DEBUG
+        //            number = TestCallingNumber;
+        //#endif
+        //            //(App.Current as App).SIPPhone.SetAudioDevices(SipClientSettings.Current.AudioInDeviceIndex, SipClientSettings.Current.AudioOutDeviceIndex);
+
+        //#if DEBUG
+        //            //Console.WriteLine($"[C#] SetAudioDevices called: in={SipClientSettings.Current.AudioInDeviceIndex} out={SipClientSettings.Current.AudioOutDeviceIndex}");
+        //#endif
+        //            // 1. Dial through the global PjSipPhone instance
+        //            SipCall = (App.Current as App).SIPPhone.MakeCall($"sip:{number}@{SipClientSettings.Current.SipServer}", this);
+
+        //            currCall = SipCall;
+
+        //            // 2. Attach audio stream
+        //            SipCall.CallAudioMediaStream = this;
+
+        //            // 3. Update CallCRM model if needed
+        //            if (IncommingCall != null)
+        //                IncommingCall.Call = SipCall;
+
+        //            // 4. Subscribe to answered event
+        //            //(App.Current as App).SIPPhone.CallAnswered -= SIPPhone_CallAnswered;
+        //            //(App.Current as App).SIPPhone.CallAnswered += SIPPhone_CallAnswered;
+        //            //(App.Current as App).SIPPhone.CallEnded -= SIPPhone_CallEnded;
+        //            //(App.Current as App).SIPPhone.CallEnded += SIPPhone_CallEnded;
+
+        //            //CallVisibility = Visibility.Collapsed;
+        //            //EndOfCallVisibility = Visibility.Visible;
+
+        //            VisibleButtonsOnCall(true);
+
+        //            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(CallVisibility)));
+        //            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(EndOfCallVisibility)));
+        //        }
 
         //private pj.AudioMedia mic;
         //private pj.AudioMedia speaker;
@@ -2974,6 +3780,26 @@ namespace CallCRM_Maui
 
         //private bool isCallFullyReady = false;
 
+
+        private bool _canMakeCall = false;
+
+        public bool CanMakeCall
+        {
+            get => _canMakeCall;
+            set
+            {
+                if (_canMakeCall == value)
+                    return;
+
+                _canMakeCall = value;
+
+                PropertyChanged?.Invoke(
+                    this,
+                    new PropertyChangedEventArgs(nameof(CanMakeCall)));
+            }
+        }
+
+
         private void SIPPhone_CallAnswered(ICall arg)
         {
             if (SipCall == null)
@@ -2982,14 +3808,14 @@ namespace CallCRM_Maui
             if (arg.CallID != SipCall.CallID)
                 return;
 
-            (App.Current as App).KeepLogFile($"CallAnswered window={GetHashCode()} call={arg.CallID}");
+            App.KeepLogFile($"CallAnswered window={GetHashCode()} call={arg.CallID}");
             MainThread.BeginInvokeOnMainThread(() =>
             {
 
-                (App.Current as App).KeepLogFile("✅ Call CONFIRMED (state=5)");
-                (App.Current as App).KeepLogFile("🔥 EVENT FIRED: CallAnswered");
+                App.KeepLogFile("✅ Call CONFIRMED (state=5)");
+                App.KeepLogFile("🔥 EVENT FIRED: CallAnswered");
 
-
+                VisibleButtonsOnCall(true);
 
 
                 mainCall = arg;//?? currCall ?? SipCall;
@@ -3011,7 +3837,7 @@ namespace CallCRM_Maui
 
             CallIsActive = false;
             audioLoopCts?.Cancel();
-            (App.Current as App).KeepLogFile("Audio loop cancelled");
+            App.KeepLogFile("Audio loop cancelled");
 
             if (IncommingCall?.Call != null)
                 (App.Current as App).SIPPhone.Hangup(IncommingCall.Call);
@@ -3047,7 +3873,7 @@ namespace CallCRM_Maui
             if (call.CallID != consultCall.CallID)
                 return;
 
-            (App.Current as App).KeepLogFile("✅ Consult call answered");
+            App.KeepLogFile("✅ Consult call answered");
 
             // 🔥 ΤΩΡΑ κάνεις hold τον πελάτη
             //SIPPhone.Hold(currCall ?? SipCall);
@@ -3065,7 +3891,7 @@ namespace CallCRM_Maui
             if (call.CallID != consultCall.CallID)
                 return;
 
-            (App.Current as App).KeepLogFile("❌ Consult call ended / not answered");
+            App.KeepLogFile("❌ Consult call ended / not answered");
 
             consultCall = null;
 
@@ -3088,8 +3914,9 @@ namespace CallCRM_Maui
             if (!number.StartsWith("sip:"))
                 number = $"sip:{number}@{SipClientSettings.Current.SipServer}";
 
-            (App.Current as App).KeepLogFile($"📞 Calling: {number}");
+            App.KeepLogFile($"📞 Calling: {number}");
             consultCall = SIPPhone.MakeCall(number, null);
+
 
 
             (App.Current as App).SIPPhone.CallAnswered += OnConsultAnswered;
@@ -3125,14 +3952,14 @@ namespace CallCRM_Maui
                         if (res != 0)
                             throw new Exception("Hold failed");
 
-                        (App.Current as App).KeepLogFile("✅ HOLD SUCCESS");
+                        App.KeepLogFile("✅ HOLD SUCCESS");
                     });
 
                     return true;
                 }
                 catch (AccessViolationException)
                 {
-                    (App.Current as App).KeepLogFile("💥 HOLD crashed (blocked by SIP sync)");
+                    App.KeepLogFile("💥 HOLD crashed (blocked by SIP sync)");
                     return false;
                 }
             });
@@ -3156,16 +3983,16 @@ namespace CallCRM_Maui
 
                 if (mainCall == null)
                 {
-                    (App.Current as App).KeepLogFile("❌ No main call");
+                    App.KeepLogFile("❌ No main call");
                     return;
                 }
 
-                (App.Current as App).KeepLogFile($"👉 TRANSFER mainCall ID={mainCall.CallID}");
+                App.KeepLogFile($"👉 TRANSFER mainCall ID={mainCall.CallID}");
 
 
                 if (!_mainCallMediaReady)
                 {
-                    (App.Current as App).KeepLogFile("❌ HOLD blocked — media not ready");
+                    App.KeepLogFile("❌ HOLD blocked — media not ready");
                     return;
                 }
 
@@ -3196,6 +4023,7 @@ namespace CallCRM_Maui
                 else
                 {
                     // ✅ restore if cancelled
+                    App.KeepLogFile("❌ TRANSFER cancelled");
                     SafeSip(() => SIPPhone.Unhold(mainCall));
                 }
 
@@ -3215,19 +4043,19 @@ namespace CallCRM_Maui
         }
 
 
-        public bool DialPadVisibility
-        {
-            get
-            {
-                if (IncommingCall != null)
-                    return false;
+        public bool DialPadVisibility => true;
+        //{
+        //    get
+        //    {
+        //        if (IncommingCall != null)
+        //            return false;
 
-                if (CallingTask != null)
-                    return false;
+        //        if (CallingTask != null)
+        //            return false;
 
-                return true;
-            }
-        }
+        //        return true;
+        //    }
+        //}
         public bool IsManualDialMode
         {
             get
@@ -3323,27 +4151,61 @@ namespace CallCRM_Maui
 
         internal void VisibleButtonsOnCall(bool onCall)
         {
+            if (!MainThread.IsMainThread)
+            {
+                MainThread.BeginInvokeOnMainThread(
+                    () => VisibleButtonsOnCall(onCall));
+                return;
+            }
+
             if (onCall)
             {
-                //AnswerVisibility = Visibility.Collapsed;
-                //CallVisibility = Visibility.Collapsed;
-                //  ActionButtonVisibility = Visibility.Collapsed;
-                EndOfCallVisibility = Visibility.Visible;
-                TransferCallVisibility = Visibility.Visible;
+                // Connected call
+                AnswerVisibility = false;
+                CallVisibility = false;
 
+                EndOfCallVisibility = true;
+                TransferCallVisibility = true;
             }
             else
             {
-                //AnswerVisibility = Visibility.Visible;
-                //CallVisibility = Visibility.Visible;
-                //ActionButtonVisibility = Visibility.Visible;
-                EndOfCallVisibility = Visibility.Collapsed;
-                TransferCallVisibility = Visibility.Collapsed;
+                // Idle
+                AnswerVisibility = false;
+                CallVisibility = true;
 
+                EndOfCallVisibility = false;
+                TransferCallVisibility = false;
             }
+
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(ActionButtonVisibility)));
 
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(ActionButtonCaption)));
         }
+
+
+        //internal void VisibleButtonsOnCall(bool onCall)
+        //{
+        //    if (onCall)
+        //    {
+        //        //AnswerVisibility = Visibility.Collapsed;
+        //        //CallVisibility = Visibility.Collapsed;
+        //        //  ActionButtonVisibility = Visibility.Collapsed;
+        //        EndOfCallVisibility = true;
+        //        TransferCallVisibility = true;
+
+        //    }
+        //    else
+        //    {
+        //        //AnswerVisibility = Visibility.Visible;
+        //        //CallVisibility = Visibility.Visible;
+        //        //ActionButtonVisibility = Visibility.Visible;
+        //        EndOfCallVisibility = false;
+        //        TransferCallVisibility = false;
+
+        //    }
+        //    PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(ActionButtonVisibility)));
+
+        //}
 
 
         //protected override void OnSourceInitialized(EventArgs e)
@@ -3376,19 +4238,63 @@ namespace CallCRM_Maui
         private void SafeEndMediaStream()
         {
 
-            (App.Current as App).KeepLogFile("SafeEndMediaStream ENTER");
+            App.KeepLogFile("SafeEndMediaStream ENTER");
             if (_mediaStreamEnded)
             {
-                (App.Current as App).KeepLogFile("SafeEndMediaStream SKIPPED");
+                App.KeepLogFile("SafeEndMediaStream SKIPPED");
                 return;
             }
             _callLifecycleCompleted = true;
 
             _mediaStreamEnded = true;
 
-            (App.Current as App).KeepLogFile("Calling EndOfMediaStream()");
+            App.KeepLogFile("Calling EndOfMediaStream()");
             EndOfMediaStream();
         }
+
+        private string _completedCustomerName;
+        private string _completedPhoneNumber;
+        public void HandleCallEnded(ICall call)
+        {
+            if (call == null || SipCall?.CallID != call.CallID)
+                return;
+
+            App.KeepLogFile($"[SOFTPHONE CALL ENDED] CallID={call.CallID}");
+
+            CallIsActive = false;
+
+            _completedCustomerName = _CallerName;
+            _completedPhoneNumber = Caller;
+
+            // Start post-call AI processing.
+            SafeEndMediaStream();
+
+            // Reset only the visible call controls.
+            long generation = Interlocked.Read(ref _callUiGeneration);
+            MainThread.BeginInvokeOnMainThread(() =>
+            {
+                if (!IsCurrentCallUiSession(generation))
+                    return;
+                ResetCallControls();
+            });
+        }
+
+        //public void HandleCallEnded(ICall call)
+        //{
+        //    if (call == null || SipCall?.CallID != call.CallID)
+        //        return;
+
+        //    App.KeepLogFile(
+        //        $"[SOFTPHONE CALL ENDED] CallID={call.CallID}");
+
+        //    CallIsActive = false;
+
+        //    // Start post-call processing.
+        //    SafeEndMediaStream();
+
+        //    // Do not clear customer information yet.
+        //    // Do not reset the screen yet.
+        //}
 
         private AudioCaptureHelper micHelper;
         private SpeakerCaptureHelper speakerHelper;
@@ -3402,7 +4308,7 @@ namespace CallCRM_Maui
         {
 
 
-            (App.Current as App).KeepLogFile($"[CALL START] CallAnswered window={GetHashCode()} call={arg.CallID} ");
+            App.KeepLogFile($"[CALL START] CallAnswered window={GetHashCode()} call={arg.CallID} ");
 
             EnsureOrchestrator();
 
@@ -3421,10 +4327,20 @@ namespace CallCRM_Maui
 
 
             // ✅ Start Azure STT (you already do this)
+            App.KeepLogFile($"[CALL ANSWERED] CallID={arg.CallID}, " + $"SpeechTime={SipClientSettings.Current.SpeechTime}");
+
             if (SipClientSettings.Current.SpeechTime > 0)
             {
-                _ = StartMediaStream();
+                _ = StartMediaStreamSafeAsync();
             }
+            else
+            {
+                App.KeepLogFile("[STT] Disabled: SpeechTime <= 0");
+            }
+            //if (SipClientSettings.Current.SpeechTime > 0)
+            //{
+            //    _ = StartMediaStream();
+            //}
 
             // ✅ Create audio capture helpers
             string inDeviceName = SipClientSettings.Current.AudioInDevice?.name;
@@ -3445,7 +4361,7 @@ namespace CallCRM_Maui
             catch (Exception ex)
             {
 
-                (App.Current as App).KeepLogFile(ex.ToString());
+                App.KeepLogFile(ex.ToString());
             }
 
 
@@ -3477,7 +4393,7 @@ namespace CallCRM_Maui
                         catch (Exception ex)
                         {
 
-                            (App.Current as App).KeepLogFile("[AUDIO LOOP ERROR] " + ex.Message);
+                            App.KeepLogFile("[AUDIO LOOP ERROR] " + ex.Message);
                         }
 
                         await Task.Delay(10, ct); // low latency
@@ -3486,11 +4402,11 @@ namespace CallCRM_Maui
                 catch (Exception error)
                 {
 
-                    (App.Current as App).KeepLogFile("[AUDIO LOOP] cancelled");
+                    App.KeepLogFile("[AUDIO LOOP] cancelled");
                 }
                 finally
                 {
-                    (App.Current as App).KeepLogFile("AUDIO LOOP EXIT");
+                    App.KeepLogFile("AUDIO LOOP EXIT");
                 }
             }, ct);
 
@@ -3534,6 +4450,27 @@ namespace CallCRM_Maui
         // 3. Optionally, provide an event for external subscribers.
 
         public event EventHandler WindowHandleCreated;
+
+        private async Task StartMediaStreamSafeAsync()
+        {
+            try
+            {
+                App.KeepLogFile("[STT] START REQUESTED");
+
+                await StartMediaStream();
+
+                App.KeepLogFile("[STT] START COMPLETED");
+            }
+            catch (Exception ex)
+            {
+                App.KeepLogFile("[STT START ERROR] " + ex);
+
+                lock (_mediaLock)
+                {
+                    _sttStarted = false;
+                }
+            }
+        }
 
         private async void EventsBtn_Click(object sender, EventArgs e)
         {
@@ -3686,7 +4623,7 @@ namespace CallCRM_Maui
 
                 //TransferCallVisibility = Visibility.Collapsed;
 
-                (App.Current as App).KeepLogFile("❌ Transfer cancelled");
+                App.KeepLogFile("❌ Transfer cancelled");
             }
             catch (Exception ex)
             {
@@ -3701,7 +4638,7 @@ namespace CallCRM_Maui
             {
                 if (mainCall == null || consultCall == null)
                     return;
-                (App.Current as App).KeepLogFile("✅ Completing transfer");
+                App.KeepLogFile("✅ Completing transfer");
 
                 var CallA = mainCall;
                 var CallB = consultCall;
@@ -3716,7 +4653,7 @@ namespace CallCRM_Maui
                 warmTransferActive = false;
                 isConsultActive = false;
 
-                TransferCallVisibility = Visibility.Collapsed;
+                TransferCallVisibility = false;
             }
             catch (Exception ex)
             {
@@ -3729,7 +4666,7 @@ namespace CallCRM_Maui
                 _isTransferring = false;
 
 
-                (App.Current as App).KeepLogFile("✅ TRANSFER FLOW COMPLETED");
+                App.KeepLogFile("✅ TRANSFER FLOW COMPLETED");
 
             }
 
@@ -4275,21 +5212,21 @@ namespace CallCRM_Maui
             r.SessionStarted += (_, __) =>
             {
 
-                (App.Current as App).KeepLogFile($"{tag} session started");
+                App.KeepLogFile($"{tag} session started");
             };
             r.SessionStopped += (_, __) =>
             {
-                (App.Current as App).KeepLogFile($"{tag} session stopped");
+                App.KeepLogFile($"{tag} session stopped");
             };
             r.Canceled += (_, e) =>
             {
-                (App.Current as App).KeepLogFile($"***** {tag} WireRecognizerDiagnostics - CANCELED *****");
+                App.KeepLogFile($"***** {tag} WireRecognizerDiagnostics - CANCELED *****");
 
-                (App.Current as App).KeepLogFile($"WireRecognizerDiagnostics Reason={e.Reason}");
+                App.KeepLogFile($"WireRecognizerDiagnostics Reason={e.Reason}");
 
-                (App.Current as App).KeepLogFile($"WireRecognizerDiagnostics ErrorCode={e.ErrorCode}");
+                App.KeepLogFile($"WireRecognizerDiagnostics ErrorCode={e.ErrorCode}");
 
-                (App.Current as App).KeepLogFile($"WireRecognizerDiagnostics Details={e.ErrorDetails}");
+                App.KeepLogFile($"WireRecognizerDiagnostics Details={e.ErrorDetails}");
             };
         }
 
@@ -4520,12 +5457,12 @@ namespace CallCRM_Maui
         {
             if (SipClientSettings.Current.SpeechTime <= 0)
             {
-                (App.Current as App).KeepLogFile($"[STT] Disabled because SpeechTime={SipClientSettings.Current.SpeechTime}");
+                App.KeepLogFile($"[STT] Disabled because SpeechTime={SipClientSettings.Current.SpeechTime}");
                 return;
             }
             _mediaStarted = true;
-            (App.Current as App).KeepLogFile($"StartMediaStream window={GetHashCode()}");
-            (App.Current as App).KeepLogFile($"[STT] StartMediaStream ENTER " + $"Window={GetHashCode()} " + $"Started={_mediaStarted}");
+            App.KeepLogFile($"StartMediaStream window={GetHashCode()}");
+            App.KeepLogFile($"[STT] StartMediaStream ENTER " + $"Window={GetHashCode()} " + $"Started={_mediaStarted}");
 
 
             // ✅ 1. Debounce FIRST (prevents rapid re-entry from transfer events)
@@ -4533,7 +5470,7 @@ namespace CallCRM_Maui
 
             if ((DateTime.UtcNow - _lastStart).TotalMilliseconds < 500)
             {
-                (App.Current as App).KeepLogFile("[STT] Ignoring rapid restart");
+                App.KeepLogFile("[STT] Ignoring rapid restart");
                 return;
             }
             startCallTime = DateTime.Now;
@@ -4541,14 +5478,14 @@ namespace CallCRM_Maui
 
             lock (_mediaLock)
             {
-                (App.Current as App).KeepLogFile($"[STT] LOCK ENTER " + $"Window={GetHashCode()} " + $"sttStarted={_sttStarted}");
+                App.KeepLogFile($"[STT] LOCK ENTER " + $"Window={GetHashCode()} " + $"sttStarted={_sttStarted}");
                 if (_sttStarted)
                 {
-                    (App.Current as App).KeepLogFile($"[STT] StartMediaStream() called again — SKIPPING (already started)");
+                    App.KeepLogFile($"[STT] StartMediaStream() called again — SKIPPING (already started)");
                     return;
                 }
                 _sttStarted = true;
-                (App.Current as App).KeepLogFile($"[STT] SET _sttStarted=true " + $"Window={GetHashCode()}");
+                App.KeepLogFile($"[STT] SET _sttStarted=true " + $"Window={GetHashCode()}");
 
             }
             var oldAgent = agentRecognizer;
@@ -4558,7 +5495,7 @@ namespace CallCRM_Maui
             {
                 try { await oldAgent.StopContinuousRecognitionAsync(); } catch { }
 
-                try { oldAgent.Dispose(); (App.Current as App).KeepLogFile("AGENT DISPOSED"); } catch (Exception ex) { (App.Current as App).KeepLogFile("AGENT DISPOSE FAILED " + ex); }
+                try { oldAgent.Dispose(); App.KeepLogFile("AGENT DISPOSED"); } catch (Exception ex) { App.KeepLogFile("AGENT DISPOSE FAILED " + ex); }
             }
 
 
@@ -4568,7 +5505,7 @@ namespace CallCRM_Maui
             if (oldCustomer != null)
             {
                 try { await oldCustomer.StopContinuousRecognitionAsync(); } catch { }
-                try { oldCustomer.Dispose(); } catch { }
+                try { oldCustomer.Dispose(); App.KeepLogFile("CUSTOMER DISPOSED"); } catch (Exception ex) { App.KeepLogFile("CUSTOMER DISPOSE FAILED " + ex); }
             }
 
             //if (agentRecognizer != null)
@@ -4602,8 +5539,8 @@ namespace CallCRM_Maui
 
 
 
-            (App.Current as App).KeepLogFile($"SpeechKey={AzureAIConfig.SpeechApiKey}");
-            (App.Current as App).KeepLogFile($"Region={AzureAIConfig.SpeechRegion}");
+            App.KeepLogFile($"SpeechKey={AzureAIConfig.SpeechApiKey}");
+            App.KeepLogFile($"Region={AzureAIConfig.SpeechRegion}");
             // CUSTOMER recognizer config (IVR + remote customer)
             var speechConfigCustomer = SpeechConfig.FromSubscription(AzureAIConfig.SpeechApiKey, AzureAIConfig.SpeechRegion);
             speechConfigCustomer.SpeechRecognitionLanguage = AzureAIConfig.SpeechRecognitionLanguage;
@@ -4661,7 +5598,7 @@ namespace CallCRM_Maui
 
 
 
-            (App.Current as App).KeepLogFile($"[STT] CREATE CUSTOMER " + $"Window={GetHashCode()}");
+            App.KeepLogFile($"[STT] CREATE CUSTOMER " + $"Window={GetHashCode()}");
             // For CUSTOMER recognizer:
             customerRecognizer = new SpeechRecognizer(speechConfigCustomer, customerAudioConfig);
             customerRecognizer.Recognizing += (s, e) =>
@@ -4681,7 +5618,7 @@ namespace CallCRM_Maui
                 //    EndUtc = DateTime.UtcNow
                 //});
 
-                (App.Current as App).KeepLogFile("[~ CUSTOMER] " + txt);
+                App.KeepLogFile("[~ CUSTOMER] " + txt);
 
 
                 // Remember the last partial with a timestamp (used for orphan window)
@@ -4725,7 +5662,7 @@ namespace CallCRM_Maui
 
             };
 
-            (App.Current as App).KeepLogFile($"[STT] CREATE AGENT " + $"Window={GetHashCode()}");
+            App.KeepLogFile($"[STT] CREATE AGENT " + $"Window={GetHashCode()}");
             // For AGENT recognizer (optional but recommended):
             agentRecognizer = new SpeechRecognizer(speechConfigAgent, agentAudioConfig);
             agentRecognizer.Recognizing += (s, e) =>
@@ -4745,7 +5682,7 @@ namespace CallCRM_Maui
                         //});
 
 
-                        (App.Current as App).KeepLogFile("[~ AGENT] " + txt);
+                        App.KeepLogFile("[~ AGENT] " + txt);
 
                     }
                 }
@@ -4765,15 +5702,15 @@ namespace CallCRM_Maui
             string custLastPartial = string.Empty;
 
             // === SAFE ATTACH ===
-            if (!_recognizersAttached)
+            //            if (!_recognizersAttached)
             {
-                agentRecognizer.Recognized -= AgentRecognizedHandler;
+                //agentRecognizer.Recognized -= AgentRecognizedHandler;
                 agentRecognizer.Recognized += AgentRecognizedHandler;
 
-                customerRecognizer.Recognized -= CustomerRecognizedHandler;
+                //customerRecognizer.Recognized -= CustomerRecognizedHandler;
                 customerRecognizer.Recognized += CustomerRecognizedHandler;
                 _recognizersAttached = true;
-                (App.Current as App).KeepLogFile("[STT] Recognized handlers ATTACHED once.");
+                App.KeepLogFile("[STT] Recognized handlers ATTACHED once.");
             }
 
 
@@ -5218,7 +6155,7 @@ namespace CallCRM_Maui
 
                 if (_agentWritePos < 0 || _agentWritePos >= _agentRing.Length)
                 {
-                    (App.Current as App).KeepLogFile($"[AUDIO FIX] Reset agentWritePos: {_agentWritePos}");
+                    App.KeepLogFile($"[AUDIO FIX] Reset agentWritePos: {_agentWritePos}");
                     _agentWritePos = 0;
                 }
 
@@ -5229,7 +6166,7 @@ namespace CallCRM_Maui
 
                 if (_agentWritePos + chunk.Length > _agentRing.Length)
                 {
-                    (App.Current as App).KeepLogFile("[AUDIO FIX] Agent buffer overflow — resetting");
+                    App.KeepLogFile("[AUDIO FIX] Agent buffer overflow — resetting");
                     _agentWritePos = 0;
                 }
 
@@ -5497,13 +6434,188 @@ namespace CallCRM_Maui
         // (optional) a local writable copy path if you later move away from the URL:
         //   private const string LocalDomainPath = "inspections.xml";
 
+
+        public void ResetIncomingCall(ICall call)
+        {
+            if (call == null || SipCall?.CallID != call.CallID)
+                return;
+
+            App.KeepLogFile(
+                $"[SoftPhone] Reset incoming call {call.CallID}");
+
+            SipCall = null;
+            currCall = null;
+            IncommingCall = null;
+
+            CallIsActive = false;
+            Outgoing = false;
+
+            AnswerVisibility = false;
+            CallVisibility = true;
+            EndOfCallVisibility = false;
+            TransferCallVisibility = false;
+
+            RefreshDialPad();
+
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(ActionButtonCaption)));
+        }
+
+        private void ResetCallControls()
+        {
+            if (!MainThread.IsMainThread)
+            {
+                MainThread.BeginInvokeOnMainThread(ResetCallControls);
+                return;
+            }
+
+            // Clear the customer information at the top.
+            Caller = string.Empty;
+            _CallerName = string.Empty;
+
+            RaisePropertyChanged(nameof(CallerName));
+
+            AssistantText = string.Empty;
+            // Restore idle buttons.
+            AnswerVisibility = false;
+            CallVisibility = true;
+            EndOfCallVisibility = false;
+            TransferCallVisibility = false;
+
+            RaisePropertyChanged(nameof(ActionButtonCaption));
+            RaisePropertyChanged(nameof(ActionButtonVisibility));
+
+            RefreshDialPad();
+
+            App.KeepLogFile("[SoftPhone] Call controls reset");
+        }
+
+        public void ResetCallUI()
+        {
+            if (!MainThread.IsMainThread)
+            {
+                MainThread.BeginInvokeOnMainThread(ResetCallUI);
+                return;
+            }
+
+            // Invalidate pending UI updates from the previous call.
+            Interlocked.Increment(ref _callUiGeneration);
+
+            // SIP references
+            SipCall = null;
+            currCall = null;
+            mainCall = null;
+            originalCall = null;
+            IncommingCall = null;
+
+            CallIsActive = false;
+            Outgoing = false;
+
+            // Customer information
+            Caller = string.Empty;
+            _CallerName = string.Empty;
+
+            CurrentCaller = null;
+            Contact = null;
+            CallerData = null;
+            CallingTask = null;
+
+            _Email = string.Empty;
+            _Address = string.Empty;
+            _Company = string.Empty;
+            _CallID = string.Empty;
+
+            // Customer history
+            _ListOfCalls = null;
+            CallNumbers.Clear();
+
+            // AI display
+            AssistantText = string.Empty;
+            ConversationSummary = string.Empty;
+            agentProposal = string.Empty;
+
+            // Conversation state
+            ConversationText.Clear();
+            _lastTranscriptText = string.Empty;
+
+            // Booking display
+            if (BookingFields != null)
+            {
+                foreach (var field in BookingFields)
+                    field.Value = string.Empty;
+            }
+
+            EventsVisible = false;
+            eventExists = false;
+
+            // Buttons
+            AnswerVisibility = false;
+            CallVisibility = true;
+            EndOfCallVisibility = false;
+            TransferCallVisibility = false;
+
+            RefreshDialPad();
+
+            // Notify UI
+            string[] properties =
+            {
+                    nameof(Caller),
+                    nameof(CallerName),
+                    nameof(Email),
+                    nameof(Address),
+                    nameof(Company),
+                    nameof(CallID),
+                    nameof(ListOfCalls),
+                    nameof(CallerExtraInfo),
+                    nameof(CallerLink),
+                    nameof(TaskPropertiesVisibility),
+                    nameof(IsManualDialMode),
+                    nameof(ActionButtonCaption),
+                    nameof(ActionButtonVisibility),
+                    nameof(ConversationSummary),
+                    nameof(agentProposal)
+            };
+
+            foreach (string property in properties)
+                RaisePropertyChanged(property);
+
+            App.KeepLogFile("[SoftPhone] IDLE SCREEN RESTORED");
+        }
+
+        //public void ResetCallUI()
+        //{
+        //    if (!MainThread.IsMainThread)
+        //    {
+        //        MainThread.BeginInvokeOnMainThread(ResetCallUI);
+        //        return;
+        //    }
+
+        //    App.KeepLogFile("[SoftPhone] Resetting to Dial mode");
+
+        //    SipCall = null;
+        //    currCall = null;
+        //    mainCall = null;
+        //    IncommingCall = null;
+
+        //    CallIsActive = false;
+        //    Outgoing = false;
+
+        //    AnswerVisibility = false;
+        //    CallVisibility = true;
+        //    EndOfCallVisibility = false;
+        //    TransferCallVisibility = false;
+
+        //    RefreshDialPad();
+
+        //    PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(ActionButtonCaption)));
+
+        //    App.KeepLogFile("[SoftPhone] Dial mode restored");
+        //}
+
         public string ActionButtonCaption
         {
             get
             {
-                //MessageBox.Show($"SipCall={SipCall != null}\n" + $"Incoming={IncommingCall != null}\n" + $"Answered={IncommingCall?.Αnswered}");
-
-                if (SipCall != null && IncommingCall != null)// && IncommingCall.Αnswered)
+                if (SipCall != null && IncommingCall != null && !IncommingCall.Αnswered)
                 {
                     return Properties.Resource.SipPhoneAnswer;
                 }
@@ -5511,6 +6623,20 @@ namespace CallCRM_Maui
                 return Properties.Resource.SipPhoneCall;
             }
         }
+        //public string ActionButtonCaption
+        //{
+        //    get
+        //    {
+        //        //MessageBox.Show($"SipCall={SipCall != null}\n" + $"Incoming={IncommingCall != null}\n" + $"Answered={IncommingCall?.Αnswered}");
+
+        //        if (SipCall != null && IncommingCall != null)// && IncommingCall.Αnswered)
+        //        {
+        //            return Properties.Resource.SipPhoneAnswer;
+        //        }
+
+        //        return Properties.Resource.SipPhoneCall;
+        //    }
+        //}
 
         DateTime startCallTime;
         DateTime endCallTime;
@@ -5529,13 +6655,13 @@ namespace CallCRM_Maui
 
             _bookingOrchestrator.BookingConfirmed += BookingOrchestrator_BookingConfirmed;
 
-            (App.Current as App).KeepLogFile($"[ORCH CREATED] {_bookingOrchestrator.GetHashCode()}");
+            App.KeepLogFile($"[ORCH CREATED] {_bookingOrchestrator.GetHashCode()}");
         }
 
 
         public async void EndOfMediaStream()
         {
-            (App.Current as App).KeepLogFile("EndOfMediaStream ENTER");
+            App.KeepLogFile("EndOfMediaStream ENTER");
 
             endCallTime = DateTime.Now;
 
@@ -5553,11 +6679,11 @@ namespace CallCRM_Maui
 
             try
             {
-                (App.Current as App).KeepLogFile("Stopping microphone");
+                App.KeepLogFile("Stopping microphone");
 
                 micHelper?.Stop();
 
-                (App.Current as App).KeepLogFile("Microphone stopped");
+                App.KeepLogFile("Microphone stopped");
                 micHelper?.Dispose();
                 micHelper = null;
             }
@@ -5565,17 +6691,17 @@ namespace CallCRM_Maui
 
             try
             {
-                (App.Current as App).KeepLogFile("Stopping speaker");
+                App.KeepLogFile("Stopping speaker");
 
                 speakerHelper?.Stop();
                 //speakerHelper?.Dispose();
                 speakerHelper = null;
 
-                (App.Current as App).KeepLogFile("Speaker stopped");
+                App.KeepLogFile("Speaker stopped");
             }
             catch (Exception ex)
             {
-                (App.Current as App).KeepLogFile(ex.ToString());
+                App.KeepLogFile(ex.ToString());
             }
 
             // 0) Detach streams
@@ -5603,7 +6729,7 @@ namespace CallCRM_Maui
             if (!_recognitionStopped)
             {
                 _recognitionStopped = true;
-                (App.Current as App).KeepLogFile("Stopping recognizers");
+                App.KeepLogFile("Stopping recognizers");
 
                 if (agentRecognizer != null)
                 {
@@ -5625,10 +6751,17 @@ namespace CallCRM_Maui
                 }
                 try { agentRecognizer?.Dispose(); } catch { }
                 try { customerRecognizer?.Dispose(); } catch { }
+
+
+                //agentRecognizer = null;
+                //customerRecognizer = null;
+                //agentRecognizer = null;
+
                 agentRecognizer = null;
                 customerRecognizer = null;
-                agentRecognizer = null;
-                (App.Current as App).KeepLogFile("Recognizers stopped");
+                _recognizersAttached = false;
+
+                App.KeepLogFile("Recognizers stopped");
             }
 
 
@@ -5662,12 +6795,12 @@ namespace CallCRM_Maui
                             StringSplitOptions.RemoveEmptyEntries));
 
 
-                    (App.Current as App).KeepLogFile(transcript + Environment.NewLine);
+                    App.KeepLogFile(transcript + Environment.NewLine);
                 }
                 catch (Exception ex)
                 {
 
-                    (App.Current as App).KeepLogFile("Transcript write failed: " + ex.Message);
+                    App.KeepLogFile("Transcript write failed: " + ex.Message);
                 }
             }
 
@@ -5752,23 +6885,119 @@ namespace CallCRM_Maui
             // 6) UI update + summary gating (UI thread)
             //await Dispatcher.InvokeAsync(async () =>
             //{
+            long generation = Interlocked.Read(ref _callUiGeneration);
+            string completedCustomerName = _CallerName;
+            string completedPhoneNumber = Caller;
+
             try
             {
-                (App.Current as App).KeepLogFile("Before RunSummaryAsync");
+                App.KeepLogFile("[SUMMARY] Starting");
+
                 await MainThread.InvokeOnMainThreadAsync(async () =>
                 {
                     await RunSummaryAsync();
                 });
-                (App.Current as App).KeepLogFile("After RunSummaryAsync");
+
+                App.KeepLogFile("[SUMMARY] Completed");
+
+                // Display the summary and keep it visible briefly.
+                await MainThread.InvokeOnMainThreadAsync(() =>
+                {
+                    if (!IsCurrentCallUiSession(generation))
+                        return;
+
+                    string summary = ConversationSummary;
+
+                    ConversationSummary = $"{_completedCustomerName}-{_completedPhoneNumber} - {summary}";
+
+
+                    RaisePropertyChanged(nameof(ConversationSummary));
+                });
+
+                //await Task.Delay(SummaryDisplayMilliseconds);
+
+                //await MainThread.InvokeOnMainThreadAsync(() =>
+                //{
+                //    if (!IsCurrentCallUiSession(generation))
+                //        return;
+
+                //    ResetCallUI();
+                //});
+            }
+            catch (Exception ex)
+            {
+                App.KeepLogFile("[SUMMARY ERROR] " + ex);
             }
             finally
             {
                 _callLifecycleCompleted = true;
+
                 lock (_mediaLock)
                 {
                     _sttStarted = false;
                 }
             }
+
+            //try
+            //{
+            //    App.KeepLogFile("[SUMMARY] Starting");
+
+            //    await MainThread.InvokeOnMainThreadAsync(async () =>
+            //    {
+            //        await RunSummaryAsync();
+            //    });
+
+            //    App.KeepLogFile("[SUMMARY] Completed");
+            //}
+            //catch (Exception ex)
+            //{
+            //    App.KeepLogFile("[SUMMARY ERROR] " + ex);
+            //}
+            //finally
+            //{
+            //    _callLifecycleCompleted = true;
+
+            //    lock (_mediaLock)
+            //    {
+            //        _sttStarted = false;
+            //    }
+            //}
+
+            //try
+            //{
+            //    App.KeepLogFile("Before RunSummaryAsync");
+            //    if (SipCall != null || IncommingCall != null)
+            //    {
+            //        await MainThread.InvokeOnMainThreadAsync(async () =>
+            //        {
+            //            await RunSummaryAsync();
+            //        });
+            //    }
+            //    App.KeepLogFile("After RunSummaryAsync");
+
+            //    //// Remember which call owns the current screen.
+            //    //long generation = Interlocked.Read(ref _callUiGeneration);
+
+            //    //// Keep the completed summary visible.
+            //    //await Task.Delay(SummaryDisplayMilliseconds);
+
+            //    //// Reset only if another call has not arrived.
+            //    //await MainThread.InvokeOnMainThreadAsync(() =>
+            //    //{
+            //    //    if (!IsCurrentCallUiSession(generation))
+            //    //        return;
+
+            //    //    ResetCallUI();
+            //    //});
+            //}
+            //finally
+            //{
+            //    _callLifecycleCompleted = true;
+            //    lock (_mediaLock)
+            //    {
+            //        _sttStarted = false;
+            //    }
+            //}
 
             // Code below is commented out to skip these buttons created and summery always run
             //_detectedNonsense = detectedNonsense;
@@ -5873,8 +7102,37 @@ namespace CallCRM_Maui
         //    (sender as TextBox)?.ScrollToEnd();
         //}
 
+        private async Task FinishCallUiAsync(CompletedCallData completedCall, string summary)
+        {
+            long generation = completedCall.UiGeneration;
 
+            if (!IsCurrentCallUiSession(generation))
+                return;
 
+            await MainThread.InvokeOnMainThreadAsync(() =>
+            {
+                if (!IsCurrentCallUiSession(generation))
+                    return;
+
+                ConversationSummary = summary ?? string.Empty;
+
+                RaisePropertyChanged(nameof(ConversationSummary));
+            });
+
+            // Keep the summary visible for one second.
+            await Task.Delay(SummaryDisplayMilliseconds);
+
+            await MainThread.InvokeOnMainThreadAsync(() =>
+            {
+                // A newer call may have arrived during the delay.
+                if (!IsCurrentCallUiSession(generation))
+                    return;
+
+                ResetCallUI();
+            });
+        }
+
+        //private async Task RunSummaryAsync(CompletedCallData completedCall)
         private async Task RunSummaryAsync()
         {
 
@@ -5885,8 +7143,8 @@ namespace CallCRM_Maui
             if (string.IsNullOrWhiteSpace(_lastTranscriptText))
                 _lastTranscriptText = ConversationText.ToString() ?? string.Empty;
 
-            (App.Current as App).KeepLogFile($"_lastTranscriptText = {_lastTranscriptText}");
-            (App.Current as App).KeepLogFile($"endcalltime = {endCallTime:o} - startcalltime = {startCallTime:o}");
+            App.KeepLogFile($"_lastTranscriptText = {_lastTranscriptText}");
+            App.KeepLogFile($"endcalltime = {endCallTime:o} - startcalltime = {startCallTime:o}");
             var duration = (endCallTime - startCallTime).TotalSeconds;
             ConsumingTimeInSeconds = (int)Math.Max(0, duration);
             if (double.IsNaN(duration) || double.IsInfinity(duration))
@@ -5954,10 +7212,10 @@ namespace CallCRM_Maui
                 }
                 // Update state and DB (same as your existing code)
 
-                var analysis = JsonSerializer.Deserialize<ConversationAnalysis>(result.summary);
-                ConversationSummary = analysis.summary;
+                var analysis = System.Text.Json.JsonSerializer.Deserialize<ConversationAnalysis>(result.summary);
+                ConversationSummary = analysis?.summary ?? string.Empty;
 
-                (App.Current as App).KeepLogFile($"[SUMMARY] appointment_datetime={analysis.appointment_datetime}");
+                App.KeepLogFile($"[SUMMARY] appointment_datetime={analysis.appointment_datetime}");
 
                 if (!string.IsNullOrEmpty(analysis.appointment_datetime))
                 {
@@ -5965,12 +7223,12 @@ namespace CallCRM_Maui
 
                     if (_bookingOrchestrator != null)
                     {
-                        (App.Current as App).KeepLogFile($"[SUMMARY] Raising BookingConfirmed booking={booking}");
+                        App.KeepLogFile($"[SUMMARY] Raising BookingConfirmed booking={booking}");
                         _bookingOrchestrator.RaiseBookingConfirmed(booking, true);
                     }
                     else
                     {
-                        (App.Current as App).KeepLogFile($"[SUMMARY] Raising BookingConfirmed failed cause _bookingOrchestrator is NULL **** PROBLEM ****");
+                        App.KeepLogFile($"[SUMMARY] Raising BookingConfirmed failed cause _bookingOrchestrator is NULL **** PROBLEM ****");
 
                     }
                 }
@@ -6004,7 +7262,7 @@ namespace CallCRM_Maui
             catch (Exception ex)
             {
 
-                (App.Current as App).KeepLogFile($"RunSummaryAsync failed:  {ex}");
+                App.KeepLogFile($"RunSummaryAsync failed:  {ex}");
                 // keep the button visible for retry
             }
         }
@@ -6014,25 +7272,25 @@ namespace CallCRM_Maui
             try
             {
                 IncommingCall.CallEntity.totalDurationSec = (int)ConsumingTimeInSeconds;
-                (App.Current as App).KeepLogFile($"IncommingCall.CallEntity.totalDurationSec = {IncommingCall.CallEntity.totalDurationSec}");
+                App.KeepLogFile($"IncommingCall.CallEntity.totalDurationSec = {IncommingCall.CallEntity.totalDurationSec}");
 
                 IncommingCall.CallEntity.SpeechRecognitionText = _lastTranscriptText;
-                (App.Current as App).KeepLogFile($"IncommingCall.CallEntity.SpeechRecognitionText = {IncommingCall.CallEntity.SpeechRecognitionText}");
+                App.KeepLogFile($"IncommingCall.CallEntity.SpeechRecognitionText = {IncommingCall.CallEntity.SpeechRecognitionText}");
 
                 IncommingCall.CallEntity.SpeechRecognitionSummary = analysis?.summary ?? "";
-                (App.Current as App).KeepLogFile($"IncommingCall.CallEntity.SpeechRecognitionSummary = {IncommingCall.CallEntity.SpeechRecognitionSummary}");
+                App.KeepLogFile($"IncommingCall.CallEntity.SpeechRecognitionSummary = {IncommingCall.CallEntity.SpeechRecognitionSummary}");
 
                 IncommingCall.CallEntity.ResultId = analysis?.result_id ?? 0;
-                (App.Current as App).KeepLogFile($"IncommingCall.CallEntity.ResultId = {IncommingCall.CallEntity.ResultId}");
+                App.KeepLogFile($"IncommingCall.CallEntity.ResultId = {IncommingCall.CallEntity.ResultId}");
 
                 IncommingCall.CallEntity.Result_description = analysis?.result_description ?? "";
-                (App.Current as App).KeepLogFile($"IncommingCall.CallEntity.Result_description = {IncommingCall.CallEntity.Result_description}");
+                App.KeepLogFile($"IncommingCall.CallEntity.Result_description = {IncommingCall.CallEntity.Result_description}");
 
                 IncommingCall.CallEntity.Confidence = analysis?.confidence ?? 0;
-                (App.Current as App).KeepLogFile($"IncommingCall.CallEntity.Confidence = {IncommingCall.CallEntity.Confidence}");
+                App.KeepLogFile($"IncommingCall.CallEntity.Confidence = {IncommingCall.CallEntity.Confidence}");
 
                 IncommingCall.CallEntity.Tome = analysis?.tone ?? "";
-                (App.Current as App).KeepLogFile($"IncommingCall.CallEntity.Tome = {IncommingCall.CallEntity.Tome}");
+                App.KeepLogFile($"IncommingCall.CallEntity.Tome = {IncommingCall.CallEntity.Tome}");
 
 
                 if (analysis.callback_required != null)
@@ -6046,48 +7304,48 @@ namespace CallCRM_Maui
                 else
                     IncommingCall.CallEntity.CallBack = false;
 
-                (App.Current as App).KeepLogFile($"IncommingCall.CallEntity.CallBack = {IncommingCall.CallEntity.CallBack}");
+                App.KeepLogFile($"IncommingCall.CallEntity.CallBack = {IncommingCall.CallEntity.CallBack}");
 
                 //IncommingCall.CallEntity.Notes += IncommingCall.CallEntity.totalDurationSec > 0 ? " AI " : "";
                 IncommingCall.CallEntity.Notes += (IncommingCall.CallEntity.totalDurationSec > 0) ? $" AI - {CallingTask?.Identity}" : "";
-                (App.Current as App).KeepLogFile($"IncommingCall.CallEntity.Notes = {IncommingCall.CallEntity.Notes}");
+                App.KeepLogFile($"IncommingCall.CallEntity.Notes = {IncommingCall.CallEntity.Notes}");
 
 
 
                 IncommingCall.CallEntity.CallingPerson = Contact;
-                (App.Current as App).KeepLogFile($"IncommingCall.CallEntity.CallingPerson = {IncommingCall.CallEntity.CallingPerson}");
+                App.KeepLogFile($"IncommingCall.CallEntity.CallingPerson = {IncommingCall.CallEntity.CallingPerson}");
 
                 IncommingCall.CallEntity.User = (App.Current as App).CurrentUser;
-                (App.Current as App).KeepLogFile($"IncommingCall.CallEntity.User = {IncommingCall.CallEntity.User}");
+                App.KeepLogFile($"IncommingCall.CallEntity.User = {IncommingCall.CallEntity.User}");
 
                 IncommingCall.CallEntity.Answered = true;
-                (App.Current as App).KeepLogFile($"IncommingCall.CallEntity.Answered = {IncommingCall.CallEntity.Answered}");
+                App.KeepLogFile($"IncommingCall.CallEntity.Answered = {IncommingCall.CallEntity.Answered}");
 
 
 
             }
             catch (Exception ex)
             {
-                (App.Current as App).KeepLogFile($"Not all data properly added {ex}");
+                App.KeepLogFile($"Not all data properly added {ex}");
             }
 
             try
             {
                 App.database.CallSet.AddOrUpdate(IncommingCall.CallEntity);
-                (App.Current as App).KeepLogFile($"CallEntity.Id = {IncommingCall.CallEntity.Id}");
-                (App.Current as App).KeepLogFile($"DB TYPE = {App.database.GetType().FullName}");
+                App.KeepLogFile($"CallEntity.Id = {IncommingCall.CallEntity.Id}");
+                App.KeepLogFile($"DB TYPE = {App.database.GetType().FullName}");
                 var affected = App.database.SaveChanges();
-                (App.Current as App).KeepLogFile($"DB TYPE = {App.database.GetType().FullName}");
+                App.KeepLogFile($"DB TYPE = {App.database.GetType().FullName}");
             }
             catch (Exception ex)
             {
-                (App.Current as App).KeepLogFile($"error saving database  {ex}");
+                App.KeepLogFile($"error saving database  {ex}");
             }
         }
 
         private async void RunSummaryButton_Click(object sender, EventArgs e)
         {
-            await RunSummaryAsync();
+            //await RunSummaryAsync();
         }
 
 
@@ -6219,7 +7477,7 @@ namespace CallCRM_Maui
             if (string.IsNullOrWhiteSpace(text))
                 return;
             Interlocked.Increment(ref _agentUtteranceCount);
-            (App.Current as App).KeepLogFile("[AGENT FINAL] " + text);
+            App.KeepLogFile("[AGENT FINAL] " + text);
 
             var id = Interlocked.Increment(ref _uttSeq);
 
@@ -6432,7 +7690,7 @@ namespace CallCRM_Maui
         private async void CustomerRecognizedHandler(object sender, SpeechRecognitionEventArgs e)
         {
 
-            (App.Current as App).KeepLogFile("CUSTOMER_HANDLER_CALLED");
+            App.KeepLogFile("CUSTOMER_HANDLER_CALLED");
             if (!CallIsActive)
                 return;
 
@@ -6448,7 +7706,7 @@ namespace CallCRM_Maui
 
             ConversationText.AppendLine($"Customer: {text}");
 
-            (App.Current as App).KeepLogFile("[CUSTOMER FINAL] " + text);
+            App.KeepLogFile("[CUSTOMER FINAL] " + text);
 
             var id = Interlocked.Increment(ref _uttSeq);
 

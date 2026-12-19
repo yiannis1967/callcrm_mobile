@@ -1,6 +1,8 @@
 ﻿
 using CallCRM_Maui.Controllers;
+using CallCRM_Maui.Pages;
 using CallerIDEntities;
+using Microsoft.Data.SqlClient;
 using Microsoft.Graph;
 using Microsoft.Graph.Models;
 using Microsoft.Identity.Client;
@@ -10,16 +12,25 @@ using Microsoft.Identity.Client.NativeInterop;
 using Microsoft.Kiota.Abstractions;
 using Microsoft.Kiota.Abstractions.Authentication;
 using Microsoft.Maui.ApplicationModel.Communication;
+using Microsoft.Maui.Controls;
+using Microsoft.Owin.Hosting;
+using Microsoft.Win32;
+using Owin;
 using Serilog;
 using SipPhones;
-using SoftwareLock;
+using SoftwareLockNet;
 using System.Collections.Concurrent;
+using System.Configuration;
 using System.Diagnostics;
 using System.Net.Http.Headers;
+using System.Reflection;
 using System.Text.RegularExpressions;
+using System.Threading;
+using System.Web.Http;
 using static CallCRM_Maui.DatabaseConfig;
 using Application = Microsoft.Maui.Controls.Application;
 using User = CallerIDEntities.User;
+
 
 namespace CallCRM_Maui
 {
@@ -33,6 +44,9 @@ namespace CallCRM_Maui
         public App()
         {
             InitializeComponent();
+#if WINDOWS
+            NativeDllLoader.Initialize();
+#endif
             Task.Run(async () =>
             {
                 try
@@ -41,7 +55,12 @@ namespace CallCRM_Maui
                 }
                 catch (Exception ex)
                 {
-                    Debug.WriteLine(ex);
+                    KeepLogFile($"Error during app startup: {ex}");
+                }
+                finally
+                {
+                    //_startupCompletion.TrySetResult(SIPPhone != null);
+                    _startupCompletion.TrySetResult(SIPPhone?.Online == true);
                 }
             });
         }
@@ -55,7 +74,7 @@ namespace CallCRM_Maui
         public static ICallerIDContext database = null;
 
         private static bool _loggingEnabled;
-        public void KeepLogFile(string text, string title = "", bool AIInfo = false)
+        public static void KeepLogFile(string text, string title = "", bool AIInfo = false)
         {
             if (_loggingEnabled == false)
                 return;
@@ -166,66 +185,148 @@ namespace CallCRM_Maui
 
             return cacheHelper;
         }
-        private async Task<AuthenticationResult> GetTokenAsync(string[] scopes)
+
+
+        private static async Task<AuthenticationResult?> GetTokenAsync(string[] scopes)
         {
-            var account = OfficeAccount ??
-                          (await App.PublicClientApp.GetAccountsAsync())
-                          .FirstOrDefault();
-
-            if (account != null)
-            {
-                try
-                {
-                    return await App.PublicClientApp
-                        .AcquireTokenSilent(scopes, account)
-                        .ExecuteAsync();
-                }
-                catch (MsalUiRequiredException)
-                {
-                }
-            }
-
             await _interactiveAuthLock.WaitAsync();
 
             try
             {
-                var account2 = OfficeAccount ??
-                              (await App.PublicClientApp.GetAccountsAsync())
-                              .FirstOrDefault();
+                var accounts = await App.PublicClientApp.GetAccountsAsync();
+                var account = accounts.FirstOrDefault();
 
-                if (account2 != null)
+                if (account != null)
                 {
                     try
                     {
                         return await App.PublicClientApp
-                            .AcquireTokenSilent(scopes, account2)
+                            .AcquireTokenSilent(scopes, account)
                             .ExecuteAsync();
                     }
                     catch (MsalUiRequiredException)
                     {
+                        // Interactive authentication required.
                     }
                 }
 
-                var result = await App.PublicClientApp
+                var builder = App.PublicClientApp
                     .AcquireTokenInteractive(scopes)
+                    .WithPrompt(Microsoft.Identity.Client.Prompt.SelectAccount);
 
-                    .WithPrompt(Microsoft.Identity.Client.Prompt.SelectAccount)
-                    .ExecuteAsync();
+#if WINDOWS
+                IntPtr hwnd = await MainThread.InvokeOnMainThreadAsync(() =>
+                {
+                    var mauiWindow = Application.Current?
+                        .Windows.FirstOrDefault();
 
-                OfficeAccount = result.Account;
+                    if (mauiWindow?.Handler?.PlatformView
+                        is not Microsoft.UI.Xaml.Window nativeWindow)
+                    {
+                        throw new InvalidOperationException(
+                            "Windows window is not ready.");
+                    }
 
-                return result;
+                    return WinRT.Interop.WindowNative
+                        .GetWindowHandle(nativeWindow);
+                });
+
+                if (hwnd == IntPtr.Zero)
+                    throw new InvalidOperationException(
+                        "Invalid Windows window handle.");
+
+                builder = builder.WithParentActivityOrWindow(hwnd);
+
+#elif ANDROID
+        var activity = await MainThread.InvokeOnMainThreadAsync(
+            () => Microsoft.Maui.ApplicationModel.Platform.CurrentActivity);
+
+        if (activity == null)
+            throw new InvalidOperationException(
+                "Android Activity is not available.");
+
+        builder = builder.WithParentActivityOrWindow(activity);
+#endif
+
+                return await builder.ExecuteAsync();
+            }
+            catch (Exception ex)
+            {
+                KeepLogFile($"Authentication error: {ex}");
+
+                throw;
             }
             finally
             {
                 _interactiveAuthLock.Release();
             }
-
-
         }
+
+        //private async Task<AuthenticationResult> GetTokenAsync(string[] scopes)
+        //{
+        //    var account = OfficeAccount ??
+        //                  (await App.PublicClientApp.GetAccountsAsync())
+        //                  .FirstOrDefault();
+
+        //    if (account != null)
+        //    {
+        //        try
+        //        {
+        //            return await App.PublicClientApp
+        //                .AcquireTokenSilent(scopes, account)
+        //                .ExecuteAsync();
+        //        }
+        //        catch (MsalUiRequiredException)
+        //        {
+        //        }
+        //    }
+
+        //    await _interactiveAuthLock.WaitAsync();
+
+        //    try
+        //    {
+        //        var account2 = OfficeAccount ??
+        //                      (await App.PublicClientApp.GetAccountsAsync())
+        //                      .FirstOrDefault();
+
+        //        if (account2 != null)
+        //        {
+        //            try
+        //            {
+        //                return await App.PublicClientApp
+        //                    .AcquireTokenSilent(scopes, account2)
+        //                    .ExecuteAsync();
+        //            }
+        //            catch (MsalUiRequiredException)
+        //            {
+        //            }
+        //        }
+
+        //        var result = await App.PublicClientApp
+        //            .AcquireTokenInteractive(scopes)
+
+        //            .WithPrompt(Microsoft.Identity.Client.Prompt.SelectAccount)
+        //            .ExecuteAsync();
+
+        //        OfficeAccount = result.Account;
+
+        //        return result;
+        //    }
+        //    finally
+        //    {
+        //        _interactiveAuthLock.Release();
+        //    }
+
+
+
+
+        //}
 
         private async Task InitializeDatabase()
         {
+            if (SipClientSettings.Current.DataServer == null)
+                SipClientSettings.Current.DataServer = "cloud";
+
             if (SipClientSettings.Current.DataServer.ToLower().IndexOf("cloud") == -1)
             {
 
@@ -243,6 +344,12 @@ namespace CallCRM_Maui
             }
             else
             {
+
+
+
+
+
+
 
 
                 var client = new CloudDatabaseApiClient();
@@ -394,6 +501,8 @@ namespace CallCRM_Maui
         //    //}
         //}
 
+
+
         public async Task SignOutUser()
         {
 
@@ -409,7 +518,7 @@ namespace CallCRM_Maui
 
             string content = await response.Content.ReadAsStringAsync();
             this.SignedInUser = null;
-          //  NotifyIconViewModel.Current.Refresh();
+            //  NotifyIconViewModel.Current.Refresh();
             SignedInUserChanged?.Invoke(SignedInUser);
 
             if (OfficeAccount != null)
@@ -418,205 +527,258 @@ namespace CallCRM_Maui
                 OfficeAccount = null;
             }
         }
-
         public async Task SignInUser()
         {
-
-            if (OfficeAccount != null)
+            try
             {
-                var client = new HttpClient();
-                var request = new HttpRequestMessage(HttpMethod.Get, $"{SipClientSettings.Current.IPLocalServerForCalls}SignIn?username={OfficeAccount.Username}&password={OfficeAccount.HomeAccountId.ObjectId}");
-
-                //MessageBox.Show($"CalleridServer = {SipClientSettings.Current.IPLocalServerForCalls}SignIn?username={userName}&password={password}");
-
-                //var request = new HttpRequestMessage(HttpMethod.Get, $"{SipClientSettings.Current.CallerIDServer}SignIn?username={userName}&password={password}");
-                var response = await client.SendAsync(request);
-                response.EnsureSuccessStatusCode();
-
-                string content = await response.Content.ReadAsStringAsync();
-                (Application.Current as App).SignedInUser = Newtonsoft.Json.JsonConvert.DeserializeObject<SignedInUserData>(content);
-                //NotifyIconViewModel.Current.Refresh();
-                if (SignedInUser.UserID == null)
+                // Microsoft authentication only.
+                if (OfficeAccount == null)
                 {
-                    await SignUpUser(OfficeAccount.Username, OfficeAccount.HomeAccountId.ObjectId);
-
-                    await SignInUser(OfficeAccount.Username, OfficeAccount.HomeAccountId.ObjectId);
-                }
-                else
-                {
-                    int id = int.Parse(SignedInUser.UserID);
-                    CurrentUser = database.Users.Where(x => x.Id == id).FirstOrDefault();
-                    OnUserAuthenticated();
-
-
-                }
-                return;
-
-            }
-            else
-            {
-                if (App.PublicClientApp != null)
-                {
-                    var result = await GetTokenAsync(scopes);
-
-                    if (result != null)
+                    if (App.PublicClientApp == null)
                     {
-                        OfficeAccount = result.Account;
-                    }
-
-                    if (OfficeAccount != null)
-                    {
-                        await SignInUser(
-                            OfficeAccount.Username,
-                            OfficeAccount.HomeAccountId.ObjectId);
-
-                        if (SignedInUser?.UserID == null)
-                        {
-                            await SignUpUser(
-                                OfficeAccount.Username,
-                                OfficeAccount.HomeAccountId.ObjectId);
-
-                            await SignInUser(
-                                OfficeAccount.Username,
-                                OfficeAccount.HomeAccountId.ObjectId);
-                        }
-                        else
-                        {
-                            int id = int.Parse(SignedInUser.UserID);
-
-                            CurrentUser = database.Users
-                                .FirstOrDefault(x => x.Id == id);
-
-                            OnUserAuthenticated();
-                        }
-
+                        KeepLogFile("Microsoft authentication is not configured.");
                         return;
                     }
+
+                    var result = await GetTokenAsync(scopes);
+
+                    if (result == null)
+                    {
+                        KeepLogFile("Microsoft authentication cancelled.");
+                        return;
+                    }
+
+                    OfficeAccount = result.Account;
                 }
-                //if (App.PublicClientApp != null && this.MainWindow != null)
-                //{
-                //    IntPtr handle = IntPtr.Zero;
-                //    try
-                //    {
-                //        handle = new WindowInteropHelper(this.MainWindow).Handle;
-                //    }
-                //    catch (Exception error)
-                //    {
 
+                if (OfficeAccount == null)
+                    return;
 
-                //    }
+                KeepLogFile($"Microsoft user authenticated: {OfficeAccount.Username}");
 
-                //    if (handle != IntPtr.Zero && App.PublicClientApp != null)
-                //    {
-                //        //var result = await App.PublicClientApp.AcquireTokenInteractive(scopes)
-                //        //        .WithParentActivityOrWindow(handle) // WPF example
-                //        //        .ExecuteAsync();
-                //        var result = await GetTokenAsync(scopes, handle);
-                //        OfficeAccount = result.Account;
-                //    }
+                // Local server authentication temporarily disabled.
+                // No HTTP requests to IPLocalServerForCalls.
+                // No local SignIn or SignUp requests.
 
-                //    else
-                //    {
-                //        IntiatializePopUp intiatializePopUp = new IntiatializePopUp();
-                //        intiatializePopUp.ShowDialog();
+                // IMPORTANT:
+                // SignedInUser and CurrentUser are not populated here.
+                // Continue with functionality that only requires OfficeAccount.
 
-                //    }
-                //    if (OfficeAccount != null)
-                //    {
+                KeepLogFile("Microsoft authentication completed.");
 
-                //        await SignInUser(OfficeAccount.Username, OfficeAccount.HomeAccountId.ObjectId);
-                //        if (SignedInUser?.UserID == null)
-                //        {
-                //            await SignUpUser(OfficeAccount.Username, OfficeAccount.HomeAccountId.ObjectId);
-                //            await SignInUser(OfficeAccount.Username, OfficeAccount.HomeAccountId.ObjectId);
-                //        }
-                //        else
-                //        {
-                //            int id = int.Parse(SignedInUser.UserID);
-                //            CurrentUser = database.Users.Where(x => x.Id == id).FirstOrDefault();
-                //            OnUserAuthenticated();
-                //        }
-                //        return;
-                //    }
-
-
-                //    //var result = await app.AcquireTokenInteractive(scopes)
-                //    //      .WithPrompt(Prompt.SelectAccount)
-                //    //      .ExecuteAsync();
-
-                //}
             }
-            //SignInWindow signInWindow = new SignInWindow();
-            //signInWindow.ShowDialog();
-
-            await MainThread.InvokeOnMainThreadAsync(async () =>
+            catch (Exception ex)
             {
-                await Application.Current.MainPage.Navigation
-                    .PushModalAsync(new SignInWindow());
-            });
-
-            //signInWindow.Owner = this.MainWindow;
-            //if (signInWindow.Owner != null)
-            //    signInWindow.WindowStartupLocation = WindowStartupLocation.CenterOwner;
-            //else
-            //    signInWindow.WindowStartupLocation = WindowStartupLocation.CenterScreen;
-
-
-            //var client = new HttpClient();
-            //var request = new HttpRequestMessage(HttpMethod.Get, $"{SipClientSettings.Current.CallerIDServer}SignIn?username={signInWindow.UserName}&password={signInWindow.Password}");
-            //var response = await client.SendAsync(request);
-            //response.EnsureSuccessStatusCode();
-
-            //string content = await response.Content.ReadAsStringAsync();
-            //(Application.Current as App).SignedInUser = Newtonsoft.Json.JsonConvert.DeserializeObject<SignedInUserData>(content);
-            //if (SignedInUser.UserID == null)
-            //    SignedInUser = null;
-            //else
-            //{
-
-
-            //    //MicrosoftGraph.GraphHelper.InitializeGraphForUserAuth(SipClientSettings.Current, (info, cancel) =>
-            //    //{
-            //    //    // Display the device code message to
-            //    //    // the user. This tells them
-            //    //    // where to go to sign in and provides the
-            //    //    // code to use.
-            //    //    Console.WriteLine(info.Message);
-            //    //    return Task.FromResult(0);
-            //    //});
-
-            //}
-
-
-            //NotifyIconViewModel.Current.Refresh();
-
-            //SignedInUserChanged?.Invoke(SignedInUser);
-            if (SignedInUser?.UserID != null)
-            {
-                OnUserAuthenticated(); // ✅ HERE
+                KeepLogFile($"SignInUser error: {ex}");
+                throw;
             }
-
-
-
-
-
-
-            //List<CallerTask> callerTasks = await this.GetCallerTask(signInWindow.UserName, signInWindow.Password);
-
-
-
-            //public async Task<List<CallerIDEntities.CallerTask>> GetCallerTask(string userName, string password)
-            //{
-            //    var client = new HttpClient();
-            //    var request = new HttpRequestMessage(HttpMethod.Get, $"{SipClientSettings.Current.CallerIDServer}SignIn?username={userName}&password={password}");
-            //    var response = await client.SendAsync(request);
-            //    response.EnsureSuccessStatusCode();
-
-            //    string content = await response.Content.ReadAsStringAsync();
-            //    return Newtonsoft.Json.JsonConvert.DeserializeObject<List<CallerTask>>(content);
-            //}
-
         }
+        //public async Task SignInUser()
+        //{
+
+        //    if (OfficeAccount != null)
+        //    {
+        //        var client = new HttpClient();
+        //        var request = new HttpRequestMessage(HttpMethod.Get, $"{SipClientSettings.Current.IPLocalServerForCalls}SignIn?username={OfficeAccount.Username}&password={OfficeAccount.HomeAccountId.ObjectId}");
+
+        //        //MessageBox.Show($"CalleridServer = {SipClientSettings.Current.IPLocalServerForCalls}SignIn?username={userName}&password={password}");
+
+        //        //var request = new HttpRequestMessage(HttpMethod.Get, $"{SipClientSettings.Current.CallerIDServer}SignIn?username={userName}&password={password}");
+        //        var response = await client.SendAsync(request);
+        //        response.EnsureSuccessStatusCode();
+
+        //        string content = await response.Content.ReadAsStringAsync();
+        //        (Application.Current as App).SignedInUser = Newtonsoft.Json.JsonConvert.DeserializeObject<SignedInUserData>(content);
+        //        //NotifyIconViewModel.Current.Refresh();
+        //        if (SignedInUser.UserID == null)
+        //        {
+        //            await SignUpUser(OfficeAccount.Username, OfficeAccount.HomeAccountId.ObjectId);
+
+        //            await SignInUser(OfficeAccount.Username, OfficeAccount.HomeAccountId.ObjectId);
+        //        }
+        //        else
+        //        {
+        //            int id = int.Parse(SignedInUser.UserID);
+        //            CurrentUser = database.Users.Where(x => x.Id == id).FirstOrDefault();
+        //            OnUserAuthenticated();
+
+
+        //        }
+        //        return;
+
+        //    }
+        //    else
+        //    {
+        //        if (App.PublicClientApp != null)
+        //        {
+        //            try
+        //            {
+        //                var result = await GetTokenAsync(scopes);
+
+        //                if (result != null)
+        //                {
+        //                    OfficeAccount = result.Account;
+        //                }
+        //            }
+        //            catch (Exception exx)
+        //            {
+
+
+        //            }
+
+        //            if (OfficeAccount != null)
+        //            {
+        //                await SignInUser(
+        //                    OfficeAccount.Username,
+        //                    OfficeAccount.HomeAccountId.ObjectId);
+
+        //                if (SignedInUser?.UserID == null)
+        //                {
+        //                    await SignUpUser(
+        //                        OfficeAccount.Username,
+        //                        OfficeAccount.HomeAccountId.ObjectId);
+
+        //                    await SignInUser(
+        //                        OfficeAccount.Username,
+        //                        OfficeAccount.HomeAccountId.ObjectId);
+        //                }
+        //                else
+        //                {
+        //                    int id = int.Parse(SignedInUser.UserID);
+
+        //                    CurrentUser = database.Users
+        //                        .FirstOrDefault(x => x.Id == id);
+
+        //                    OnUserAuthenticated();
+        //                }
+
+        //                return;
+        //            }
+        //        }
+        //        //if (App.PublicClientApp != null && this.MainWindow != null)
+        //        //{
+        //        //    IntPtr handle = IntPtr.Zero;
+        //        //    try
+        //        //    {
+        //        //        handle = new WindowInteropHelper(this.MainWindow).Handle;
+        //        //    }
+        //        //    catch (Exception error)
+        //        //    {
+
+
+        //        //    }
+
+        //        //    if (handle != IntPtr.Zero && App.PublicClientApp != null)
+        //        //    {
+        //        //        //var result = await App.PublicClientApp.AcquireTokenInteractive(scopes)
+        //        //        //        .WithParentActivityOrWindow(handle) // WPF example
+        //        //        //        .ExecuteAsync();
+        //        //        var result = await GetTokenAsync(scopes, handle);
+        //        //        OfficeAccount = result.Account;
+        //        //    }
+
+        //        //    else
+        //        //    {
+        //        //        IntiatializePopUp intiatializePopUp = new IntiatializePopUp();
+        //        //        intiatializePopUp.ShowDialog();
+
+        //        //    }
+        //        //    if (OfficeAccount != null)
+        //        //    {
+
+        //        //        await SignInUser(OfficeAccount.Username, OfficeAccount.HomeAccountId.ObjectId);
+        //        //        if (SignedInUser?.UserID == null)
+        //        //        {
+        //        //            await SignUpUser(OfficeAccount.Username, OfficeAccount.HomeAccountId.ObjectId);
+        //        //            await SignInUser(OfficeAccount.Username, OfficeAccount.HomeAccountId.ObjectId);
+        //        //        }
+        //        //        else
+        //        //        {
+        //        //            int id = int.Parse(SignedInUser.UserID);
+        //        //            CurrentUser = database.Users.Where(x => x.Id == id).FirstOrDefault();
+        //        //            OnUserAuthenticated();
+        //        //        }
+        //        //        return;
+        //        //    }
+
+
+        //        //    //var result = await app.AcquireTokenInteractive(scopes)
+        //        //    //      .WithPrompt(Prompt.SelectAccount)
+        //        //    //      .ExecuteAsync();
+
+        //        //}
+        //    }
+        //    //SignInWindow signInWindow = new SignInWindow();
+        //    //signInWindow.ShowDialog();
+
+        //    await MainThread.InvokeOnMainThreadAsync(async () =>
+        //    {
+        //        await Application.Current.MainPage.Navigation
+        //            .PushModalAsync(new SignInWindow());
+        //    });
+
+        //    //signInWindow.Owner = this.MainWindow;
+        //    //if (signInWindow.Owner != null)
+        //    //    signInWindow.WindowStartupLocation = WindowStartupLocation.CenterOwner;
+        //    //else
+        //    //    signInWindow.WindowStartupLocation = WindowStartupLocation.CenterScreen;
+
+
+        //    //var client = new HttpClient();
+        //    //var request = new HttpRequestMessage(HttpMethod.Get, $"{SipClientSettings.Current.CallerIDServer}SignIn?username={signInWindow.UserName}&password={signInWindow.Password}");
+        //    //var response = await client.SendAsync(request);
+        //    //response.EnsureSuccessStatusCode();
+
+        //    //string content = await response.Content.ReadAsStringAsync();
+        //    //(Application.Current as App).SignedInUser = Newtonsoft.Json.JsonConvert.DeserializeObject<SignedInUserData>(content);
+        //    //if (SignedInUser.UserID == null)
+        //    //    SignedInUser = null;
+        //    //else
+        //    //{
+
+
+        //    //    //MicrosoftGraph.GraphHelper.InitializeGraphForUserAuth(SipClientSettings.Current, (info, cancel) =>
+        //    //    //{
+        //    //    //    // Display the device code message to
+        //    //    //    // the user. This tells them
+        //    //    //    // where to go to sign in and provides the
+        //    //    //    // code to use.
+        //    //    //    Console.WriteLine(info.Message);
+        //    //    //    return Task.FromResult(0);
+        //    //    //});
+
+        //    //}
+
+
+        //    //NotifyIconViewModel.Current.Refresh();
+
+        //    //SignedInUserChanged?.Invoke(SignedInUser);
+        //    if (SignedInUser?.UserID != null)
+        //    {
+        //        OnUserAuthenticated(); // ✅ HERE
+        //    }
+
+
+
+
+
+
+        //    //List<CallerTask> callerTasks = await this.GetCallerTask(signInWindow.UserName, signInWindow.Password);
+
+
+
+        //    //public async Task<List<CallerIDEntities.CallerTask>> GetCallerTask(string userName, string password)
+        //    //{
+        //    //    var client = new HttpClient();
+        //    //    var request = new HttpRequestMessage(HttpMethod.Get, $"{SipClientSettings.Current.CallerIDServer}SignIn?username={userName}&password={password}");
+        //    //    var response = await client.SendAsync(request);
+        //    //    response.EnsureSuccessStatusCode();
+
+        //    //    string content = await response.Content.ReadAsStringAsync();
+        //    //    return Newtonsoft.Json.JsonConvert.DeserializeObject<List<CallerTask>>(content);
+        //    //}
+
+        //}
         public async Task<SignedInUserData> SignInUser(string userName, string password)
         {
             try
@@ -658,23 +820,710 @@ namespace CallCRM_Maui
 
         }
 
+        private async Task<bool> IsLoggingEnabled()
+        {
+            try
+            {
+                bool ret_val = false;
+                using (var reg_value = Registry.CurrentUser.OpenSubKey(@"Software\ArionSoftware\CallCRM", true))
+                {
+                    if (reg_value == null)
+                    {
+                        await Application.Current.MainPage.DisplayAlert("Information", "Registry key for logging settings not found. Logging will be disabled. Please contact support to enable logging.", "Yes", "No");
+                        Microsoft.Win32.RegistryKey reg = Microsoft.Win32.Registry.CurrentUser.CreateSubKey(@"Software\ArionSoftware\CallCRM", true);
+                        if (reg != null)
+                        {
+                            await Application.Current.MainPage.DisplayAlert("Information", "reg is not null ", "Yes", "No");
+                            reg.SetValue("LogFileName", Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData) + @"\arionsoftware\callcrm\call_status.txt");
+                            reg.SetValue("CreateLogs", 0);
+                        }
+                        else
+                            await Application.Current.MainPage.DisplayAlert("Information", "reg = null", "Yes", "No");
+
+                        return false;
+                    }
+                    else
+                    {
+                        var value = reg_value.GetValue("CreateLogs");
+                        if (value == null)
+                        {
+                            reg_value.SetValue("LogFileName", Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData) + @"\arionsoftware\callcrm\call_status.txt");
+                            reg_value.SetValue("CreateLogs", 0);
+                        }
+                        ret_val = value != null;
+                    }
 
 
+                    return ret_val;
+                }
+            }
+            catch
+            {
+                await Application.Current.MainPage.DisplayAlert("Information", "Error reading registry for logging settings. Logging will be disabled.", "Yes", "No");
+                return false;
+            }
+        }
+
+
+        private void LogException(string source, Exception ex)
+        {
+            if (!_loggingEnabled)
+                return;
+            Log.Error(ex, source);
+        }
+        private async Task<bool> EnsureAppReady()
+        {
+            while (true)
+            {
+                if (!IsDatabaseConfigured())
+                {
+                    // ✅ IMPORTANT
+                    var settingsPage = new SipSettingsWindow()
+                    {
+                        //IsWizardMode = true
+                    };
+
+                    //if (settings.ShowDialog() != true)
+                    //    return false;
+                    await Application.Current.MainPage.Navigation.PushModalAsync(settingsPage);
+
+                    bool result = await settingsPage.ResultTask;
+
+                    if (!result)
+                        return false;
+                }
+
+                if (await TestDatabaseConnection())
+                    break;
+
+                //MessageBox.Show("Cannot connect to database. Please fix settings.");
+                await Application.Current.MainPage.DisplayAlert("Connection Error", "Cannot connect to database. Please fix settings.", "OK");
+            }
+
+            return true;
+        }
+        Guid productGuid = new Guid("{D32AA321-93EC-4D01-80B3-EB596A26C947}");
+        private bool IsDatabaseConfigured()
+        {
+            return !string.IsNullOrWhiteSpace(SipClientSettings.Current.DataServer);
+        }
+
+        private async Task<bool> TestDatabaseConnection()
+        {
+            try
+            {
+                var conn = new SqlConnection();
+                if (SipClientSettings.Current.DataServer.IndexOf("cloud") == -1)
+                {
+                    conn.ConnectionString =
+                        $"Server={SipClientSettings.Current.DataServer}\\{SipClientSettings.Current.DatabaseInstance};" +
+                        $"User Id={SipClientSettings.Current.user};Password={SipClientSettings.Current.DatabasePassword};" +
+                        $"Encrypt=True;TrustServerCertificate=True;";
+                }
+                else
+                {
+                    conn.ConnectionString =
+                        $"Data Source={Azure_EF6CodeConfig.SQLServer};Initial Catalog={Azure_EF6CodeConfig.SqlDatabaseName};User ID={Azure_EF6CodeConfig.SQLServerUserName};Password={Azure_EF6CodeConfig.SQLServerPassword};" +
+                        $"Encrypt=True;TrustServerCertificate=False;";
+                }
+                await conn.OpenAsync();
+                return true;
+            }
+            catch (Exception error)
+            {
+                return false;
+            }
+
+        }
+        bool AudioReady = false;
         private async Task StartupAsync()
         {
+            SipPhonesHelper.InitializeLogging();
+
+            _loggingEnabled = await IsLoggingEnabled();
+            if (_loggingEnabled)
+            {
+                string logFolder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "arionsoftware", "callcrm");
+
+                Directory.CreateDirectory(logFolder);
+
+                string logFile = Path.Combine(logFolder, "call_status.txt");
+
+                Log.Logger = new LoggerConfiguration()
+                .MinimumLevel.Debug()
+                .WriteTo.Async(a => a.File(
+                    logFile,
+                    shared: true,
+                    outputTemplate:
+                        "{Timestamp:yyyy-MM-dd HH:mm:ss.fff} [{Level:u3}] {Message:lj}{NewLine}{Exception}"))
+                .CreateLogger();
+            }
+
+            AppDomain.CurrentDomain.UnhandledException += (s, ex) =>
+            {
+                try
+                {
+                    var err = ex.ExceptionObject as Exception;
+
+                    Log.Fatal(err,
+                        @"UNHANDLED EXCEPTION IsTerminating: {IsTerminating}
+                            Message: {Message}
+                            Source: {Source}
+                            TargetSite: {TargetSite}
+                            StackTrace:
+                            {StackTrace}
+                            InnerException:
+                            {InnerException}",
+                        ex.IsTerminating,
+                        err?.Message,
+                        err?.Source,
+                        err?.TargetSite,
+                        err?.StackTrace,
+                        err?.InnerException);
+                    if (err != null)
+                    {
+                        LogException(err?.ToString(), err);
+                    }
+                }
+                catch
+                {
+                }
+
+                Log.CloseAndFlush();
+            };
+
+            //AppDomain.CurrentDomain.UnhandledException += (s, ex) =>
+            //{
+            //    LogException($"AppDomain with error {(ex.ExceptionObject as Exception).Message} Stack trace {(ex.ExceptionObject as Exception).StackTrace}", ex.ExceptionObject as Exception);
+            //    Log.CloseAndFlush();
+            //};
+
+            //DispatcherUnhandledException += (s, ex) =>
+            //{
+            //    LogException("Dispatcher", ex.Exception);
+            //    ex.Handled = true;
+            //};
+
+            TaskScheduler.UnobservedTaskException += (s, ex) =>
+            {
+                LogException("TaskScheduler", ex.Exception);
+                ex.SetObserved();
+            };
+
+            const string keyPath = @"SOFTWARE\ArionSoftware\CallCRM";
+            string assemblyQualifiedName = null;
+#if _DEBUG
+                await Task.Delay(8000);
+#endif
+
+            using (RegistryKey key = Registry.CurrentUser.OpenSubKey(keyPath))
+            {
+                if (key != null)
+                {
+                    object value = key.GetValue("CallCRMPlugin");
+                    assemblyQualifiedName = value?.ToString() ?? null;
+                }
+
+            }
+            //http://localhost/ArionApplicationsStore/api/ArionAppActivation/CloudDatabaseConfig?deviceID=424645424642464630303039303645415047554A4530464D564339424B504D584C393237345A4D44453832335F384641365F424635335F303030315F303031425F343434415F343432325F343145322E&appID=400
+
+
+            //string assemblyQualifiedName = "AutovisionExtension.AutovisionPlugin, AutovisionExtension, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null";
+
+
+            //var sss = Type.GetType("AutovisionExtension.AutovisionPlugin, AutovisionExtension, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null");
+            //bool createdNew;
+            //mutex = new System.Threading.Mutex(true, "MyUniqueAppName_Mutex", out createdNew);
+
+            //if (!createdNew)
+            //{
+            //    MessageBox.Show("The application is already running.", "Single Instance", MessageBoxButton.OK, MessageBoxImage.Information);
+            //    Shutdown();
+            //    return;
+            //}
+
+
+            Trace.Listeners.Clear();
+
+            // 2) Βάλε μόνο έναν default listener
+            Trace.Listeners.Add(new DefaultTraceListener { Name = "Default" });
+
+            // 3) (Προαιρετικό) Αν θες αρχείο log
+            // Debug.Listeners.Add(new TextWriterTraceListener("callcrm.log") { Name = "File" });
+            // Debug.AutoFlush = true;
+
+
+            KeepLogFile("[Boot] Debug listeners = " + Trace.Listeners.Count);
+
+
+
+
+            //System.Threading.Thread.CurrentThread.CurrentCulture = System.Globalization.CultureInfo.GetCultureInfo("el-GR");
+
+
+            // To start the server (e.g. in OnStartup or Main):
+
+            //this.DispatcherUnhandledException += App_DispatcherUnhandledException;
+
+            AppRegistry.ApplicationName = "CallerID";
+            //Guid productGuid = new Guid("{BC860FC6-91D8-4A86-BB28-72B2E61E33FC}");
+
+
+            var asm = typeof(SoftwareLockNet.Locker).Assembly;
+
+            Debug.WriteLine(asm.FullName);
+            Debug.WriteLine(asm.Location);
+
+            AppDomain.CurrentDomain.AssemblyResolve += (s, e) =>
+            {
+                Debug.WriteLine("Missing: " + e.Name);
+                return null;
+            };
+
+
+            SoftwareLockNet.Locker.LoadAppsLocks(productGuid);
+            WinFormUserIterface.UserInterfaceTranslator.ApplicationName = "CallerID";
+            WinFormUserIterface.UserInterfaceTranslator.ProductGuid = productGuid;
+            string baseAddress = "";
+
+#if _DEBUG
+                baseAddress = $"http://+:{SipClientSettings.Current.TCPPort}/";
+#else
+
+            baseAddress = $"http://{SipClientSettings.Current.IPLocalServerForCalls}:{SipClientSettings.Current.TCPPort}/";
+            baseAddress = $"http://+:{SipClientSettings.Current.TCPPort}/";
+#endif
+            //MessageBox.Show($"Starting CallerID Server at {baseAddress}");
+            try
+            {
+                Microsoft.Owin.Hosting.WebApp.Start<Startup>(url: baseAddress);
+            }
+            catch (Exception eorror)
+            {
+
+                //MessageBox.Show($"{CallerIDClient.Properties.Resource.InitializeWebAppTextError}{Environment.NewLine}baseAddress = {baseAddress}");
+                //MessageBox.Show(eorror.Message + Environment.NewLine + eorror.StackTrace);
+                string file = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData) + @"\arionsoftware\error.log";
+                //MessageBox.Show($"Error file = {file}");
+                KeepLogFile(eorror.ToString());
+            }
+
+            //MessageBox.Show("Start 1145");
+
+
+
+
+
             await InitializeDatabase();
+            if (!await EnsureAppReady())
+            {
+                Application.Current?.Quit();
+                //Shutdown();
+                return;
+            }
+
+
+
+            //if (!string.IsNullOrWhiteSpace(SipClientSettings.Current.ClientId))
+            ClientId = SipClientSettings.Current.ClientId;
+
+            //if (!string.IsNullOrWhiteSpace(SipClientSettings.Current.TenantId))
+            Tenant = SipClientSettings.Current.TenantId;
+            //MessageBox.Show($"ClientId={ClientId} Tenant={Tenant}");    
+            try
+            {
+                CreateApplication();
+            }
+            catch (Exception error)
+            {
+            }
+
+
+            if (!string.IsNullOrWhiteSpace(SipClientSettings.Current.DataServer))
+            {
+                if (SoftwareLockNet.Locker.CurrentAppLocker.IsLocked())
+                {
+                    var loginPage = new LicenseLoginPage();
+
+                    await MainThread.InvokeOnMainThreadAsync(async () =>
+                    {
+                        await Shell.Current.Navigation.PushModalAsync(loginPage);
+                    });
+
+                    Guid credentialId = await loginPage.ResultTask.Task;
+
+                    if (credentialId == Guid.Empty)
+                        return;
+
+                    string activationUrl = BuildActivationUrl(credentialId);
+
+                    var licensePage = new LicensePage(activationUrl);
+
+                    await MainThread.InvokeOnMainThreadAsync(async () =>
+                    {
+                        await Shell.Current.Navigation.PushModalAsync(licensePage);
+                    });
+
+                    await licensePage.ResultTask.Task;
+
+                    if (SoftwareLockNet.Locker.CurrentAppLocker.IsLocked())
+                        return;
+                }
+
+                //if (SoftwareLock.Locker.CurrentAppLocker.IsLocked())
+                //{
+                //    //#if DEBUG
+                //    SoftwareLock.AppLicense appLicense = new SoftwareLock.AppLicense();
+
+                //    System.Globalization.RegionInfo getRegionInfo = new System.Globalization.RegionInfo(System.Globalization.CultureInfo.CurrentCulture.LCID);
+                //    appLicense.ISORegionName = getRegionInfo.ThreeLetterISORegionName;
+                //    appLicense.ShowDialog();
+                //    if (SoftwareLock.Locker.CurrentAppLocker.IsLocked())
+                //        return;
+                //    //#endif
+                //}
+            }
+            //if (!SipClientSettings.Current.PJSipPhone)
+            //    StartSipSorcerySipPhone();
+
+
+
+            //            ServicBusID = ServiceBusManager.GetAssignedServiceBusID(Locker.CurrentAppLocker.GetLockCode(), Locker.GetDeviceID(), Locker.CurrentAppLocker.AppID);
+            //#if _DEBUG
+            //                ServicBusID = "b2d47631-1341-4fd0-9d65-bed0d5b04040";
+            //                //ServicBusID = "dc25c035-9138-4790-890a-dd24aece53c8";//Καλυτερος
+            //                //ServicBusID = "a0895fda-b39b-4357-9234-0a9a4a8e9f0b"; // Colosseo
+            //#endif
+
+            AzureAIConfig.Load("https://asfameazure.blob.core.windows.net/applications/CallCRM/ai.xml");
+
+            //await SipClientSettings.Current.GetSpeechTime();
+
+            _ = Task.Run(async () =>
+            {
+                try
+                {
+                    await SipClientSettings.Current.GetSpeechTime();
+                    KeepLogFile($"[AI CONFIG] SpeechTime={SipClientSettings.Current.SpeechTime}");
+                }
+                catch (Exception ex)
+                { KeepLogFile("[AI CONFIG ERROR] " + ex); }
+            });
+
+            //string initiateAi = SipClientSettings.Current.InitiateAI;
+            //string SummaryAI = SipClientSettings.Current.SummaryAI;
+
+            //extractor.LoadInspectionTypes("https://asfameazure.blob.core.windows.net/applications/CallCRM/KTEO/inspections.xml");
+
+            //MessageBox.Show($"start 12");
+            //MessageBox.Show("11");
+            //create the notifyicon (it's a resource declared in NotifyIconResources.xaml
+            //      notifyIcon = (TaskbarIcon)FindResource("NotifyIcon");
+            //var popup = new IntiatializePopUp();
+
+            //// ✅ assign BEFORE showing
+            ////this.MainWindow = popup;
+            //Application.Current.MainPage = popup;
+
+            ////popup.Show();
+            //await Application.Current.MainPage.Navigation.PushModalAsync(new IntiatializePopUp());
+            //// ✅ NOW SignIn will work
+
+
+
+
+
+
+            //await MainThread.InvokeOnMainThreadAsync(async () =>
+            //{
+            //    var popup = new IntiatializePopUp();
+
+            //    await Application.Current.MainPage.Navigation
+            //        .PushModalAsync(popup);
+            //});
+
+
+
+
+
+            try
+            {
+
+                _kteoDomain = KteoDomainLoader.Load(SipClientSettings.Current.ProductsXmlSasUrl, SipClientSettings.Current.DomainSasUrl);
+
+                //BuildAcronymMapFromDomain(_kteoDomain);
+
+            }
+            catch (Exception error)
+            {
+                App.KeepLogFile($"[SoftPhone] Error loading KTEO domain: {error}");
+
+            }
+
+
+            await SignInUser();
+            //try
+            //{
+            //    //CallerIDClient.IntiatializePopUp intiatializePopUp = new IntiatializePopUp();
+            //    //intiatializePopUp.ShowDialog();
+
+            //    //Dispatcher.BeginInvoke(new Action(() =>
+            //    //{
+            //    //    _initPopup = new IntiatializePopUp();
+            //    //    _initPopup.Show();
+            //    //}));
+
+
+            //    //bool sipPhoneOnline = false;
+            //    if (string.IsNullOrEmpty(SipClientSettings.Current.SipServer))
+            //    {
+            //        //NotifyIconViewModel.Current.theSipStatus = CallCRM_Maui.Properties.Resource.SipNoConfigMessage;
+            //        //NotifyIconViewModel.Current.UpdateIconGreen(false);
+
+            //        return;
+            //    }
+
+            //    if (!string.IsNullOrWhiteSpace(SipClientSettings.Current.SipUsername))
+            //    {
+            //        // NEW PJSIP ENGINE =====================================
+            //        SIPPhone = PjSipPhone.Instance;
+
+            //        // Hook events
+            //        SIPPhone.IncomingCall += SIPPhone_IncomingCall;
+            //        //SIPPhone.CallAnswered += SIPPhone_AnswerCall;
+            //        SIPPhone.CallEnded += SIPPhone_EndOfCall;
+
+            //        if (SipClientSettings.Current.CreateLogs)
+            //        {
+
+            //            string dir = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData) + @"\arionsoftware\callcrm";
+
+            //            if (!Directory.Exists(dir))
+            //                Directory.CreateDirectory(dir);
+            //            PjWrapperApi.pj_enable_file_logging(Path.Combine(dir, $"pjsip_log_{DateTime.Now.ToString("yyyyMMdd_HHmmss")}.txt"));
+            //        }
+
+            //        //      PjWrapperApi.pj_probe_audio_devices();
+
+            //        //      var (inIndex, outIndex) = AudioDeviceManager.ResolveSelectedDeviceIndices(SipClientSettings.Current.AudioInDevice, SipClientSettings.Current.AudioOutDevice);
+
+            //        //    PjWrapperApi.pj_wrapper_shutdown();
+
+            //        //     this.SIPPhone.SetAudioDevices(inIndex, outIndex);
+
+
+            //        //MMDevice inDev = SipClientSettings.Current.AudioInDevice;
+            //        //MMDevice outDev = SipClientSettings.Current.AudioOutDevice;
+
+            //        string inDevice = SipClientSettings.Current.AudioInDevice != null ? SipClientSettings.Current.AudioInDevice?.name : null;
+            //        string outDevice = SipClientSettings.Current.AudioOutDevice != null ? SipClientSettings.Current.AudioOutDevice?.name : null;
+
+            //        //if (string.IsNullOrEmpty(inDevice) || string.IsNullOrEmpty(outDevice))
+            //        //{
+            //        //    //NotifyIconViewModel.Current.theSipStatus = CallCRM_Maui.Properties.Resource.NoAudioDevices;// "No audio devices available";
+            //        //    //NotifyIconViewModel.Current.UpdateIconGreen(false);
+            //        //    //NotifyIconViewModel.Current.ShowBubble(CallCRM_Maui.Properties.Resource.NoAudioDevices, CallCRM_Maui.Properties.Resource.NoAudioDevicesText);
+            //        //    return;
+            //        //}
+
+            //        // Start PJSIP
+            //        SIPPhone.Start(
+            //            SipClientSettings.Current.TransportProtocol,
+            //            inDevice,
+            //            outDevice,
+            //            SipClientSettings.Current.SipUsername,
+            //            SipClientSettings.Current.AuthneticationID,
+            //            SipClientSettings.Current.Password,
+            //            SipClientSettings.Current.SipServer,
+            //            SipClientSettings.Current.pbxListeningPort,
+            //            SipClientSettings.Current.CreateLogs,
+            //            SipClientSettings.Current.GetEnabledCodecsOrdered(),
+            //            SipClientSettings.Current.STUNServerDetail,
+            //            SipClientSettings.Current.UseICE
+            //        );
+
+            //        if (SIPPhone.Online)
+            //        {
+            //            //NotifyIconViewModel.Current.theSipStatus = CallCRM_Maui.Properties.Resource.SipOnlineMessage;// "SIP: Online";
+            //            //NotifyIconViewModel.Current.UpdateIconGreen(true);
+            //            AudioReady = true;
+
+            //        }
+
+            //        else
+            //        {
+            //            //NotifyIconViewModel.Current.theSipStatus = CallCRM_Maui.Properties.Resource.SipOfflineMessage;// "SIP: Offline – Unable to connect";
+            //            //NotifyIconViewModel.Current.UpdateIconGreen(false);
+            //            //NotifyIconViewModel.Current.ShowBubble(CallCRM_Maui.Properties.Resource.SipOfflineMessage, CallCRM_Maui.Properties.Resource.SipOfflineBody);
+
+            //        }
+
+
+
+
+            //        //var (inIndex, outIndex) = AudioDeviceManager.ResolveSelectedDeviceIndices(SipClientSettings.Current.AudioInDevice, SipClientSettings.Current.AudioOutDevice);
+            //        //if (inIndex < 0 || outIndex < 0)
+            //        //{
+            //        //    NotifyIconViewModel.Current.theSipStatus = CallCRM_Maui.Properties.Resource.NoAudioDevices;// "No audio devices available";
+            //        //    NotifyIconViewModel.Current.UpdateIconGreen(false);
+            //        //    NotifyIconViewModel.Current.ShowBubble(CallCRM_Maui.Properties.Resource.NoAudioDevices, CallCRM_Maui.Properties.Resource.NoAudioDevicesText);
+            //        //}
+            //        //else
+            //        //{
+            //        //this.SIPPhone.SetAudioDevices(inIndex, outIndex);
+            //        //    AudioReady = true;
+            //        //}
+            //    }
+
+            //    //await SignInUser();
+
+            //    Task.Run(async () =>
+            //    {
+            //        while (true)
+            //        {
+            //            System.Threading.Thread.Sleep(200);
+
+            //            if (!AudioReady)
+            //            {
+            //                System.Threading.Thread.Sleep(200);
+            //                continue;
+            //            }
+
+            //            if (await IsOnline())
+            //            {
+
+
+            //                //ReadyToUse = SIPPhone.Online;
+
+            //                //if (ReadyToUse)
+            //                //{
+
+            //                await MainThread.InvokeOnMainThreadAsync(async () =>
+            //                {
+            //                    // await SignInUser();
+            //                });
+
+            //                //_ = Dispatcher.BeginInvoke(new Action(() =>
+            //                //{
+            //                //    //this.SignInUser();
+            //                //}));
+
+            //                //}
+
+            //                break;
+            //            }
+            //            else
+            //                System.Threading.Thread.Sleep(5000);
+            //        }
+
+            //    });
+
+            //}
+            //catch (Exception error)
+            //{
+            //    //if (error.InnerException != null)
+            //    //    MessageBox.Show("error here = " + error.InnerException.Message + Environment.NewLine + error.InnerException.StackTrace);
+            //    //else
+
+            //    //    MessageBox.Show("error there = " + error.Message + Environment.NewLine + error.StackTrace);
+            //}
+
+            if (!string.IsNullOrEmpty(assemblyQualifiedName))
+            {
+                string plugindll = (assemblyQualifiedName.Split(',')[1] + ".dll").Trim();
+                if (File.Exists(AppDomain.CurrentDomain.BaseDirectory + plugindll))
+                {
+                    try
+                    {
+
+                        string fullName = assemblyQualifiedName.Split(',')[0];
+
+                        var assembly = Assembly.LoadFrom(AppDomain.CurrentDomain.BaseDirectory + plugindll);
+
+                        var type = assembly.GetType(fullName);
+
+                        CallerIDPlugin = Activator.CreateInstance(type) as CallerIDExtensions.ICallerIDPlugin;
+
+                        CallerIDPlugin.Initialize(SipClientSettings.Current.PluginSettings);
+                        //var table = await CallerIDPlugin.GetCallerID("1212");
+                    }
+                    catch (Exception error)
+                    {
+                        //MessageBox.Show(error.Message + Environment.NewLine + error.StackTrace);
+                    }
+
+                    try
+                    {
+
+                    }
+                    catch (Exception error)
+                    {
+
+
+                    }
+                }
+            }
 
             StartSipPhone();
 
-            await SignInUser();
+            //_startupCompletion.TrySetResult(true);
+
+            //await SignInUser();
 
             await GetCalendar();
 
             LoadPlugins();
 
             //InitializeServiceBus();
+
+
+
         }
 
+        private string BuildActivationUrl(Guid credentialId)
+        {
+
+
+            string registerPage = SoftwareLockNet.Locker.RegistraitionPage;
+
+            registerPage = registerPage.Replace(
+                "MobileAppRegistrationPage.aspx",
+                "ActivateSoftwareLicense.aspx");
+
+            var region =
+                new System.Globalization.RegionInfo(
+                    System.Globalization.CultureInfo.CurrentCulture.LCID);
+
+            return registerPage +
+                   $"?SerialNumber={SoftwareLockNet.Locker.CurrentAppLocker.GetLockCode()}" +
+                   $"&DeviceID={SoftwareLockNet.Locker.GetWebDeviceID()}" +
+                   $"&AppGuid={{{productGuid}}}" +
+                   $"&CredentialID={credentialId}" +
+                   $"&Region={region.ThreeLetterISORegionName}";
+        }
+        public async Task<bool> IsOnline()
+        {
+            try
+            {
+                var client = new HttpClient();
+
+                var request = new HttpRequestMessage(HttpMethod.Get, $"{SipClientSettings.Current.IPLocalServerForCalls}Status");
+                //var request = new HttpRequestMessage(HttpMethod.Get, $"{SipClientSettings.Current.CallerIDServer}Status");
+                var response = await client.SendAsync(request);
+                response.EnsureSuccessStatusCode();
+
+                string content = await response.Content.ReadAsStringAsync();
+                return true;
+            }
+            catch (Exception error)
+            {
+
+                return false;
+            }
+
+
+
+        }
 
         private void LoadPlugins()
         {
@@ -1096,11 +1945,11 @@ namespace CallCRM_Maui
                         {
                             try
                             {
-                                (App.Current as App).KeepLogFile($"{DateTime.Now} - Exception in Incoming call  = {error.Message} - InnerException = {error.InnerException}{Environment.NewLine}");
+                                App.KeepLogFile($"{DateTime.Now} - Exception in Incoming call  = {error.Message} - InnerException = {error.InnerException}{Environment.NewLine}");
                             }
                             catch (Exception dsdsfsd)
                             {
-                                (App.Current as App).KeepLogFile($"{DateTime.Now} - incomi = {dsdsfsd.Message}  {Environment.NewLine}");
+                                App.KeepLogFile($"{DateTime.Now} - incomi = {dsdsfsd.Message}  {Environment.NewLine}");
                             }
                         }
                         if (callingTask != null)
@@ -1228,48 +2077,148 @@ namespace CallCRM_Maui
             }));
         }
 
+        public void InvokeCallAnswered(ICall call)
+        {
+            SIPPhone_AnswerCall(call);
+        }
+
+
+        private void SIPPhone_AnswerCall(ICall arg)
+        {
+
+            KeepLogFile($"[TRACE] CallAnswered event received. CallID={arg.CallID}");
+
+            MainThread.BeginInvokeOnMainThread(() =>
+            {
+                if (CurrentSoftPhone == null)
+                {
+                    KeepLogFile($"[TRACE] No active SoftPhone");
+                    return;
+                }
+
+                KeepLogFile($"[TRACE] Forwarding CallAnswered to active SoftPhone");
+
+                CurrentSoftPhone.CallAnswered(arg);
+            });
+
+
+            //_ = Dispatcher.Dispatch(new Action(() =>
+            //{
+            //    KeepLogFile($"[TRACE] MainWindow={Application.Current.MainWindow?.GetType().Name}");
+            //    if (Application.Current.MainWindow is CallCRM_Maui.SoftPhone)
+            //        (Application.Current.MainWindow as CallCRM_Maui.SoftPhone).CallAnswered(arg);
+
+            //}));
+
+
+            //return true;
+        }
         public static CallsHistory CallsHistory { get; } = new CallsHistory();
 
 
         public ICall _activeCall;
         Dictionary<string, CallCRM_Maui.SoftPhone> ActiveCalls = new Dictionary<string, CallCRM_Maui.SoftPhone>();
+
         private void SIPPhone_IncomingCall(ICall call)
         {
-            KeepLogFile($"[TRACE] SIPPhone_IncomingCall ENTER callId={call.CallID}");
+            KeepLogFile($"[INCOMING] CallID={call?.CallID}");
 
-            Dispatcher.Dispatch(new Action(() =>
+            if (call == null)
+                return;
+
+            MainThread.BeginInvokeOnMainThread(() =>
             {
                 try
                 {
-                    string raw = call.CallNumber;
+                    string raw = call.CallNumber ?? "";
                     string phone = Regex.Match(raw, @"\d+").Value;
-                    //string callID = call.CallID.ToString();
-                    string callUID = Guid.NewGuid().ToString("N");
+
                     _activeCall = call;
-                    this.OnIncommingCall(phone, callUID, call);
 
+                    var softPhone = CurrentSoftPhone;
 
+                    if (softPhone == null)
+                    {
+                        KeepLogFile("[INCOMING] SoftPhone not available");
+                        return;
+                    }
 
+                    KeepLogFile(
+                        $"[INCOMING] Updating existing SoftPhone: {phone}");
+
+                    softPhone.SetIncomingCall(call, phone);
                 }
                 catch (Exception ex)
                 {
-                    KeepLogFile($"[TRACE] Exception on SIPPhone_IncomingCallcallId={call.CallID}: {ex.Message}");
+                    KeepLogFile($"[INCOMING ERROR] {ex}");
                 }
-            }));
+            });
         }
 
-        private void SIPPhone_EndOfCall(ICall arg)
-        {
-            KeepLogFile($"[TRACE] EndOfCall callId={arg.CallID}");
+        //private void SIPPhone_IncomingCall(ICall call)
+        //{
+        //    KeepLogFile($"[TRACE] SIPPhone_IncomingCall ENTER callId={call.CallID}");
 
-            if (ActiveCalls.Remove(arg.CallID.ToString()))
+        //    Dispatcher.Dispatch(new Action(() =>
+        //    {
+        //        try
+        //        {
+        //            string raw = call.CallNumber;
+        //            string phone = Regex.Match(raw, @"\d+").Value;
+        //            //string callID = call.CallID.ToString();
+        //            string callUID = Guid.NewGuid().ToString("N");
+        //            _activeCall = call;
+        //            this.OnIncommingCall(phone, callUID, call);
+
+
+
+        //        }
+        //        catch (Exception ex)
+        //        {
+        //            KeepLogFile($"[TRACE] Exception on SIPPhone_IncomingCallcallId={call.CallID}: {ex.Message}");
+        //        }
+        //    }));
+        //}
+
+        private void SIPPhone_EndOfCall(ICall call)
+        {
+
+            if (call == null)
+                return;
+            KeepLogFile($"[TRACE] EndOfCall callId={call.CallID}");
+
+            if (ActiveCalls.Remove(call.CallID.ToString()))
             {
-                KeepLogFile($"[TRACE] Removed call {arg.CallID} from ActiveCalls");
+                KeepLogFile($"[TRACE] Removed call {call.CallID} from ActiveCalls");
             }
             else
             {
-                KeepLogFile($"[TRACE] Call {arg.CallID} NOT found in ActiveCalls");
+                KeepLogFile($"[TRACE] Call {call.CallID} NOT found in ActiveCalls");
             }
+
+
+            MainThread.BeginInvokeOnMainThread(() =>
+            {
+                var softPhone = CurrentSoftPhone;
+
+                if (softPhone == null)
+                {
+                    KeepLogFile("[APP CALL ENDED] SoftPhone is null");
+                    return;
+                }
+
+                KeepLogFile($"[APP CALL ENDED] CallID={call.CallID}, " + $"SoftPhoneCallID={softPhone.SipCall?.CallID}");
+
+                if (softPhone.SipCall?.CallID == call.CallID)
+                {
+                    softPhone.HandleCallEnded(call);
+                }
+                //if (CurrentSoftPhone?.SipCall?.CallID == call.CallID)
+                //{
+                //    CurrentSoftPhone.ResetCallUI();
+                //}
+            });
+
             //_ = Dispatcher.BeginInvoke(new Action(() =>
             //{ /* Your code here */
 
@@ -1303,22 +2252,42 @@ namespace CallCRM_Maui
 
         }
 
+
+        private readonly TaskCompletionSource<bool> _startupCompletion = new(TaskCreationOptions.RunContinuationsAsynchronously);
+
+        public Task<bool> StartupCompleted => _startupCompletion.Task;
+
         private void StartSipPhone()
         {
             try
             {
-                if (string.IsNullOrWhiteSpace(
-                        SipClientSettings.Current.SipServer))
+                if (string.IsNullOrWhiteSpace(SipClientSettings.Current.SipServer))
                     return;
 
-                if (string.IsNullOrWhiteSpace(
-                        SipClientSettings.Current.SipUsername))
+                if (string.IsNullOrWhiteSpace(SipClientSettings.Current.SipUsername))
                     return;
 
                 SIPPhone = PjSipPhone.Instance;
 
+                SIPPhone.DispatchToUI = action => Microsoft.Maui.ApplicationModel.MainThread.BeginInvokeOnMainThread(action);
+                SIPPhone.IncomingCall -= SIPPhone_IncomingCall;
                 SIPPhone.IncomingCall += SIPPhone_IncomingCall;
+
+                SIPPhone.CallEnded -= SIPPhone_EndOfCall;
                 SIPPhone.CallEnded += SIPPhone_EndOfCall;
+
+                SIPPhone.CallAnswered -= SIPPhone_AnswerCall;
+                SIPPhone.CallAnswered += SIPPhone_AnswerCall;
+
+
+                if (SIPPhone.Online)
+                {
+                    AudioReady = true;
+                    return;
+                }
+
+                //SIPPhone.IncomingCall += SIPPhone_IncomingCall;
+                //SIPPhone.CallEnded += SIPPhone_EndOfCall;
 
                 if (SipClientSettings.Current.CreateLogs)
                 {
@@ -1329,15 +2298,21 @@ namespace CallCRM_Maui
                     PjWrapperApi.pj_enable_file_logging(Path.Combine(dir, $"pjsip_{DateTime.Now:yyyyMMdd_HHmmss}.txt"));
                 }
 
+
+
                 string inDevice = null;
                 string outDevice = null;
+                int initResult = PjWrapperApi.pj_initialize(SipClientSettings.Current.STUNServerDetail, SipClientSettings.Current.UseICE, SipClientSettings.Current.CreateLogs);
+                if (initResult != 0)
+                {
+                    KeepLogFile($"PJSIP initialization failed: {initResult}");
+                    return;
+                }
 
 #if WINDOWS
-        inDevice =
-            SipClientSettings.Current.AudioInDevice?.name;
+                inDevice = SipClientSettings.Current.AudioInDevice?.name;
 
-        outDevice =
-            SipClientSettings.Current.AudioOutDevice?.name;
+                outDevice = SipClientSettings.Current.AudioOutDevice?.name;
 #endif
 
                 SIPPhone.Start(
@@ -1354,7 +2329,7 @@ namespace CallCRM_Maui
                     SipClientSettings.Current.STUNServerDetail,
                     SipClientSettings.Current.UseICE
                 );
-
+                AudioReady = SIPPhone.Online;
                 Log.Information($"SIP Online={SIPPhone.Online}");
             }
             catch (Exception error)
@@ -1563,6 +2538,33 @@ namespace CallCRM_Maui
             return null;
         }
 
+        public class Startup
+        {
+            public void Configuration(IAppBuilder appBuilder)
+            {
+                HttpConfiguration config = new HttpConfiguration();
+
+                // Enable attribute routing
+                config.MapHttpAttributeRoutes();
+
+                // Default route
+                config.Routes.MapHttpRoute(
+                    name: "DefaultApi",
+                    routeTemplate: "api/{controller}/{id}",
+                    defaults: new { id = RouteParameter.Optional }
+                );
+
+                // Enable Swagger
+                //config.EnableSwagger(c =>
+                //{
+                //    c.SingleApiVersion("v2", "SelfHost API");
+                //    c.ResolveConflictingActions(apiDescriptions => apiDescriptions.First());
+                //})
+                //.EnableSwaggerUi();
+
+                //appBuilder.UseWebApi(config);
+            }
+        }
     }
 
     public class QueuedCall

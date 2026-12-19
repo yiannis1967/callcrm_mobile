@@ -280,13 +280,13 @@ namespace CallerIDClient
 
                     Log.Fatal(err,
                         @"UNHANDLED EXCEPTION IsTerminating: {IsTerminating}
-                        Message: {Message}
-                        Source: {Source}
-                        TargetSite: {TargetSite}
-                        StackTrace:
-                        {StackTrace}
-                        InnerException:
-                        {InnerException}",
+                            Message: {Message}
+                            Source: {Source}
+                            TargetSite: {TargetSite}
+                            StackTrace:
+                            {StackTrace}
+                            InnerException:
+                            {InnerException}",
                         ex.IsTerminating,
                         err?.Message,
                         err?.Source,
@@ -332,7 +332,7 @@ namespace CallerIDClient
             const string keyPath = @"SOFTWARE\ArionSoftware\CallCRM";
             string assemblyQualifiedName = null;
 #if _DEBUG
-            await Task.Delay(8000);
+                await Task.Delay(8000);
 #endif
 
             using (RegistryKey key = Registry.CurrentUser.OpenSubKey(keyPath))
@@ -409,7 +409,7 @@ namespace CallerIDClient
             string baseAddress = "";
 
 #if _DEBUG
-            baseAddress = $"http://+:{SipClientSettings.Current.TCPPort}/";
+                baseAddress = $"http://+:{SipClientSettings.Current.TCPPort}/";
 #else
 
             baseAddress = $"http://{SipClientSettings.Current.IPLocalServerForCalls}:{SipClientSettings.Current.TCPPort}/";
@@ -563,9 +563,9 @@ namespace CallerIDClient
 
             ServicBusID = ServiceBusManager.GetAssignedServiceBusID(Locker.CurrentAppLocker.GetLockCode(), Locker.GetDeviceID(), Locker.CurrentAppLocker.AppID);
 #if _DEBUG
-            ServicBusID = "b2d47631-1341-4fd0-9d65-bed0d5b04040";
-            //ServicBusID = "dc25c035-9138-4790-890a-dd24aece53c8";//Καλυτερος
-            //ServicBusID = "a0895fda-b39b-4357-9234-0a9a4a8e9f0b"; // Colosseo
+                ServicBusID = "b2d47631-1341-4fd0-9d65-bed0d5b04040";
+                //ServicBusID = "dc25c035-9138-4790-890a-dd24aece53c8";//Καλυτερος
+                //ServicBusID = "a0895fda-b39b-4357-9234-0a9a4a8e9f0b"; // Colosseo
 #endif
 
             AzureAIConfig.Load("https://asfameazure.blob.core.windows.net/applications/CallCRM/ai.xml");
@@ -639,6 +639,9 @@ namespace CallerIDClient
                 {
                     // NEW PJSIP ENGINE =====================================
                     SIPPhone = PjSipPhone.Instance;
+
+                    SIPPhone.DispatchToUI = action => System.Windows.Application.Current.Dispatcher.BeginInvoke(action);
+
 
                     // Hook events
                     SIPPhone.IncomingCall += SIPPhone_IncomingCall;

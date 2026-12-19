@@ -52,7 +52,8 @@ namespace CallCRM_Maui
         {
 
             Codec = new Codec();
-
+            
+            
 
             var appRegkey = AppRegistry.OpenSubKey(@"Software\ArionSoftware", true);
             if (appRegkey != null)
@@ -106,7 +107,7 @@ namespace CallCRM_Maui
             }
             set
             {
-                (App.Current as App).KeepLogFile($"Calendar setter: {(value == null ? "NULL" : value.Name)}");
+                App.KeepLogFile($"Calendar setter: {(value == null ? "NULL" : value.Name)}");
                 if (string.IsNullOrEmpty(value?.Id))
                     return;
                 CalendarID = value?.Id;
@@ -1308,44 +1309,44 @@ namespace CallCRM_Maui
         //}
 
 
-        PjAudioDevice? _AudioOutDevice;
+        //PjAudioDevice? _AudioOutDevice;
 
-        public PjAudioDevice? AudioOutDevice
-        {
-            get
-            {
-                if (_AudioOutDevice != null)
-                    return _AudioOutDevice;
-                var appRegkey = AppRegistry.OpenSubKey(@"Software\ArionSoftware");
-                if (appRegkey == null)
-                    return null;
+        //public PjAudioDevice? AudioOutDevice
+        //{
+        //    get
+        //    {
+        //        if (_AudioOutDevice != null)
+        //            return _AudioOutDevice;
+        //        var appRegkey = AppRegistry.OpenSubKey(@"Software\ArionSoftware");
+        //        if (appRegkey == null)
+        //            return null;
 
-                object value = appRegkey.GetValue("AudioOutDevice");
+        //        object value = appRegkey.GetValue("AudioOutDevice");
 
-                if (value == null)
-                    return null;
+        //        if (value == null)
+        //            return null;
 
-                //int savedId = Convert.ToInt32(value);
+        //        //int savedId = Convert.ToInt32(value);
 
-                if (!int.TryParse(value.ToString(), out int savedId))
-                    return null;
+        //        if (!int.TryParse(value.ToString(), out int savedId))
+        //            return null;
 
-                if (savedId < 0)
-                    return null;
-                _AudioOutDevice = PjWrapperApi.GetAudioDevices()
-                    .FirstOrDefault(x => x.index == savedId);
+        //        if (savedId < 0)
+        //            return null;
+        //        _AudioOutDevice = PjWrapperApi.GetAudioDevices(STUNServerDetail, UseICE, CreateLogs)
+        //            .FirstOrDefault(x => x.index == savedId);
 
-                return _AudioOutDevice;
-            }
-            set
-            {
-                var appRegkey = AppRegistry.OpenSubKey(@"Software\ArionSoftware", true)
-                             ?? AppRegistry.CreateSubKey(@"Software\ArionSoftware");
+        //        return _AudioOutDevice;
+        //    }
+        //    set
+        //    {
+        //        var appRegkey = AppRegistry.OpenSubKey(@"Software\ArionSoftware", true)
+        //                     ?? AppRegistry.CreateSubKey(@"Software\ArionSoftware");
 
-                appRegkey.SetValue("AudioOutDevice", value?.index ?? -1);
-                _AudioOutDevice = value;
-            }
-        }
+        //        appRegkey.SetValue("AudioOutDevice", value?.index ?? -1);
+        //        _AudioOutDevice = value;
+        //    }
+        //}
 
         //public MMDevice AudioOutDevice
         //{
@@ -1382,41 +1383,41 @@ namespace CallCRM_Maui
         //    }
         //}
 
-        PjAudioDevice? _AudioInDevice;
-        public PjAudioDevice? AudioInDevice
-        {
-            get
-            {
-                if (_AudioInDevice != null)
-                    return _AudioInDevice;
-                var appRegkey = AppRegistry.OpenSubKey(@"Software\ArionSoftware");
-                if (appRegkey == null)
-                    return null;
+        //PjAudioDevice? _AudioInDevice;
+        //public PjAudioDevice? AudioInDevice
+        //{
+        //    get
+        //    {
+        //        if (_AudioInDevice != null)
+        //            return _AudioInDevice;
+        //        var appRegkey = AppRegistry.OpenSubKey(@"Software\ArionSoftware");
+        //        if (appRegkey == null)
+        //            return null;
 
-                object value = appRegkey.GetValue("AudioInDevice");
+        //        object value = appRegkey.GetValue("AudioInDevice");
 
-                if (value == null)
-                    return null;
+        //        if (value == null)
+        //            return null;
 
-                //int savedId = Convert.ToInt32(value);
+        //        //int savedId = Convert.ToInt32(value);
 
-                if (!int.TryParse(value.ToString(), out int savedId))
-                    return null;
-                if (savedId == -1)
-                    return null;
-                _AudioInDevice = PjWrapperApi.GetAudioDevices()
-                    .FirstOrDefault(x => x.index == savedId);
-                return _AudioInDevice;
-            }
-            set
-            {
-                var appRegkey = AppRegistry.OpenSubKey(@"Software\ArionSoftware", true)
-                             ?? AppRegistry.CreateSubKey(@"Software\ArionSoftware");
+        //        if (!int.TryParse(value.ToString(), out int savedId))
+        //            return null;
+        //        if (savedId == -1)
+        //            return null;
+        //        _AudioInDevice = PjWrapperApi.GetAudioDevices(STUNServerDetail, UseICE, CreateLogs)
+        //            .FirstOrDefault(x => x.index == savedId);
+        //        return _AudioInDevice;
+        //    }
+        //    set
+        //    {
+        //        var appRegkey = AppRegistry.OpenSubKey(@"Software\ArionSoftware", true)
+        //                     ?? AppRegistry.CreateSubKey(@"Software\ArionSoftware");
 
-                appRegkey.SetValue("AudioInDevice", value?.index ?? -1);
-                _AudioInDevice = value;
-            }
-        }
+        //        appRegkey.SetValue("AudioInDevice", value?.index ?? -1);
+        //        _AudioInDevice = value;
+        //    }
+        //}
 
         //public MMDevice AudioInDevice
         //{
@@ -1452,7 +1453,262 @@ namespace CallCRM_Maui
         //}
 
 
+        private List<PjAudioDevice> _audioDevices;
 
+        public List<PjAudioDevice> AudioDevices =>
+            _audioDevices ?? new List<PjAudioDevice>();
+
+        public void InitializeAudioDevices()
+        {
+            if (_audioDevices != null)
+                return;
+
+            var devices = PjWrapperApi.GetAudioDevices(
+                STUNServerDetail,
+                UseICE,
+                CreateLogs);
+
+            if (devices == null)
+                return;
+
+            _audioDevices = devices.ToList();
+
+            var appRegkey = AppRegistry.OpenSubKey(
+                @"Software\ArionSoftware");
+
+            int inputId = -1;
+            int outputId = -1;
+
+            if (appRegkey != null)
+            {
+                int.TryParse(
+                    appRegkey.GetValue("AudioInDevice")?.ToString(),
+                    out inputId);
+
+                int.TryParse(
+                    appRegkey.GetValue("AudioOutDevice")?.ToString(),
+                    out outputId);
+            }
+
+            var inputDevices = _audioDevices
+                .Where(x => x.has_input != 0)
+                .ToList();
+
+            var outputDevices = _audioDevices
+                .Where(x => x.has_output != 0)
+                .ToList();
+
+            _AudioInDevice = inputDevices
+                .Where(x => x.index == inputId)
+                .Select(x => (PjAudioDevice?)x)
+                .FirstOrDefault()
+                ?? inputDevices
+                    .Select(x => (PjAudioDevice?)x)
+                    .FirstOrDefault();
+
+            _AudioOutDevice = outputDevices
+                .Where(x => x.index == outputId)
+                .Select(x => (PjAudioDevice?)x)
+                .FirstOrDefault()
+                ?? outputDevices
+                    .Select(x => (PjAudioDevice?)x)
+                    .FirstOrDefault();
+        }
+        private PjAudioDevice? _AudioInDevice;
+
+        public PjAudioDevice? AudioInDevice
+        {
+            get => _AudioInDevice;
+
+            set
+            {
+                if (_AudioInDevice?.index == value?.index)
+                    return;
+
+                _AudioInDevice = value;
+
+                var appRegkey = AppRegistry.OpenSubKey(
+                    @"Software\ArionSoftware", true)
+                    ?? AppRegistry.CreateSubKey(
+                        @"Software\ArionSoftware");
+
+                appRegkey.SetValue(
+                    "AudioInDevice",
+                    value?.index ?? -1);
+            }
+        }
+
+        private PjAudioDevice? _AudioOutDevice;
+
+        public PjAudioDevice? AudioOutDevice
+        {
+            get => _AudioOutDevice;
+
+            set
+            {
+                if (_AudioOutDevice?.index == value?.index)
+                    return;
+
+                _AudioOutDevice = value;
+
+                var appRegkey = AppRegistry.OpenSubKey(
+                    @"Software\ArionSoftware", true)
+                    ?? AppRegistry.CreateSubKey(
+                        @"Software\ArionSoftware");
+
+                appRegkey.SetValue(
+                    "AudioOutDevice",
+                    value?.index ?? -1);
+            }
+        }
+
+        //PjAudioDevice? _AudioOutDevice;
+        //public PjAudioDevice? AudioOutDevice
+        //{
+        //    get
+        //    {
+        //        if (_AudioOutDevice != null)
+        //            return _AudioOutDevice;
+
+        //        // Initialize PJSUA and retrieve available devices.
+        //        var devices = PjWrapperApi.GetAudioDevices(
+        //            STUNServerDetail,
+        //            UseICE,
+        //            CreateLogs);
+
+        //        if (devices == null || devices.Count == 0)
+        //            return null;
+
+        //        var outputDevices = devices
+        //            .Where(x => x.has_output != 0)
+        //            .ToList();
+
+        //        if (outputDevices.Count == 0)
+        //            return null;
+
+        //        var appRegkey = AppRegistry.OpenSubKey(
+        //            @"Software\ArionSoftware");
+
+        //        int savedId = -1;
+
+        //        if (appRegkey != null)
+        //        {
+        //            object value = appRegkey.GetValue("AudioOutDevice");
+
+        //            if (value != null &&
+        //                int.TryParse(value.ToString(), out int id))
+        //            {
+        //                savedId = id;
+        //            }
+        //        }
+
+        //        // Use configured device when available.
+        //        if (savedId >= 0)
+        //        {
+        //            //_AudioOutDevice = outputDevices
+        //            //    .FirstOrDefault(x => x.index == savedId);
+        //            _AudioOutDevice = outputDevices.Where(x => x.index == savedId).Select(x => (PjAudioDevice?)x).FirstOrDefault();
+        //        }
+
+        //        // Fallback to first available speaker.
+        //        //_AudioOutDevice ??= outputDevices.FirstOrDefault();
+        //        _AudioOutDevice ??= outputDevices
+        //                .Where(x => x.has_output != 0 && x.has_input == 0)
+        //                .Select(x => (PjAudioDevice?)x)
+        //                .FirstOrDefault()
+        //                ?? outputDevices
+        //                    .Select(x => (PjAudioDevice?)x)
+        //                    .FirstOrDefault();
+
+        //        return _AudioOutDevice;
+        //    }
+
+        //    set
+        //    {
+        //        var appRegkey = AppRegistry.OpenSubKey(
+        //            @"Software\ArionSoftware", true)
+        //            ?? AppRegistry.CreateSubKey(
+        //                @"Software\ArionSoftware");
+
+        //        appRegkey.SetValue("AudioOutDevice", value?.index ?? -1);
+
+        //        _AudioOutDevice = value;
+        //    }
+        //}
+
+        //PjAudioDevice? _AudioInDevice;
+        //public PjAudioDevice? AudioInDevice
+        //{
+        //    get
+        //    {
+        //        if (_AudioInDevice != null)
+        //            return _AudioInDevice;
+
+        //        // Initialize PJSUA and retrieve available devices.
+        //        var devices = PjWrapperApi.GetAudioDevices(
+        //            STUNServerDetail,
+        //            UseICE,
+        //            CreateLogs);
+
+        //        if (devices == null || devices.Count == 0)
+        //            return null;
+
+        //        var inputDevices = devices
+        //            .Where(x => x.has_input != 0)
+        //            .ToList();
+
+        //        if (inputDevices.Count == 0)
+        //            return null;
+
+        //        var appRegkey = AppRegistry.OpenSubKey(
+        //            @"Software\ArionSoftware");
+
+        //        int savedId = -1;
+
+        //        if (appRegkey != null)
+        //        {
+        //            object value = appRegkey.GetValue("AudioInDevice");
+
+        //            if (value != null &&
+        //                int.TryParse(value.ToString(), out int id))
+        //            {
+        //                savedId = id;
+        //            }
+        //        }
+
+        //        // Use configured device when available.
+        //        if (savedId >= 0)
+        //        {
+        //            //_AudioInDevice = inputDevices
+        //            //    .FirstOrDefault(x => x.index == savedId);
+        //            _AudioInDevice = inputDevices.Where(x => x.index == savedId).Select(x => (PjAudioDevice?)x).FirstOrDefault();
+        //        }
+
+        //        // Fallback to first available microphone.
+        //        // _AudioInDevice ??= inputDevices.FirstOrDefault();
+        //        _AudioInDevice ??= inputDevices
+        //                    .Where(x => x.has_output == 0 && x.has_input != 0)
+        //                    .Select(x => (PjAudioDevice?)x)
+        //                    .FirstOrDefault()
+        //                    ?? inputDevices
+        //                        .Select(x => (PjAudioDevice?)x)
+        //                        .FirstOrDefault();
+
+        //        return _AudioInDevice;
+        //    }
+
+        //    set
+        //    {
+        //        var appRegkey = AppRegistry.OpenSubKey(
+        //            @"Software\ArionSoftware", true)
+        //            ?? AppRegistry.CreateSubKey(
+        //                @"Software\ArionSoftware");
+
+        //        appRegkey.SetValue("AudioInDevice", value?.index ?? -1);
+
+        //        _AudioInDevice = value;
+        //    }
+        //}
 
 
         public string Culture
@@ -1626,8 +1882,8 @@ namespace CallCRM_Maui
         {
             try
             {
-                string deviceID = SoftwareLock.Locker.GetWebDeviceID();
-                string appID = SoftwareLock.Locker.CurrentAppLocker.AppID;
+                string deviceID = SoftwareLockNet.Locker.GetWebDeviceID();
+                string appID = SoftwareLockNet.Locker.CurrentAppLocker.AppID;
 
                 //MessageBox.Show($"DeviceID: {deviceID}\nAppID: {appID} {SoftwareLock.Locker.CurrentAppLocker.UnLockKey}");
 

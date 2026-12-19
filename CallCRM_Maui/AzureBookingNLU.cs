@@ -44,7 +44,7 @@ namespace CallCRM_Maui
         private static string BuildPrompt(string type = "Classification")
         {
             string tt = aiDoc.Descendants("Prompts").Elements(type).Attributes("Prompt").FirstOrDefault()?.Value;
-            //(App.Current as App).KeepLogFile("[PROMPT]\r\n" + tt);
+            //App.KeepLogFile("[PROMPT]\r\n" + tt);
             return tt;
 
 
@@ -339,19 +339,19 @@ namespace CallCRM_Maui
                     string json = await reader.ReadToEndAsync();
 
                     var root = JObject.Parse(json);
-                    (App.Current as App).KeepLogFile($"[AI] End {sw.ElapsedMilliseconds}ms");
+                    App.KeepLogFile($"[AI] End {sw.ElapsedMilliseconds}ms");
                     return root["choices"]?[0]?["message"]?["content"]?.ToString();
                 }
 
             }
             catch
             {
-                (App.Current as App).KeepLogFile($"[AI] catch error {sw.ElapsedMilliseconds}ms");
+                App.KeepLogFile($"[AI] catch error {sw.ElapsedMilliseconds}ms");
                 return null;
             }
             finally
             {
-                (App.Current as App).KeepLogFile($"[AI] finally {sw.ElapsedMilliseconds}ms");
+                App.KeepLogFile($"[AI] finally {sw.ElapsedMilliseconds}ms");
                 cts?.Dispose();
             }
         }
@@ -410,13 +410,13 @@ namespace CallCRM_Maui
             //    req.Headers.Add("api-key", _apiKey);
             //    req.ContentType = "application/json";
             //    req.Timeout = defaultBudgetMs;
-            //    (App.Current as App).KeepLogFile("[DATE] Before GetRequestStreamAsync");
+            //    App.KeepLogFile("[DATE] Before GetRequestStreamAsync");
             //    using (var rs = await req.GetRequestStreamAsync())
             //    {
             //        var bytes = Encoding.UTF8.GetBytes(payload);
-            //        (App.Current as App).KeepLogFile("[DATE] Got RequestStream");
+            //        App.KeepLogFile("[DATE] Got RequestStream");
             //        await rs.WriteAsync(bytes, 0, bytes.Length);
-            //        (App.Current as App).KeepLogFile("[DATE] Payload Written");
+            //        App.KeepLogFile("[DATE] Payload Written");
             //    }
 
             //    using (var resp = (HttpWebResponse)await req.GetResponseAsync())

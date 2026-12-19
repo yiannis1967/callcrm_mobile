@@ -1,0 +1,106 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="CallCRM_Maui.IntiatializePopUp"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+        xmlns:resx="clr-namespace:CallCRM_Maui.Properties"
+    Shell.NavBarIsVisible="False"
+    BackgroundColor="#80000000">
+
+    <VerticalStackLayout
+        HorizontalOptions="Center"
+        VerticalOptions="Center">
+
+        <Border
+            BackgroundColor="White"
+            Stroke="#E5E7EB"
+            StrokeThickness="1"
+            Padding="28">
+
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="18"/>
+            </Border.StrokeShape>
+
+            <VerticalStackLayout WidthRequest="320">
+
+                <Label
+                    Text="{x:Static resx:Resource.StartingApplicationText}"
+                    FontSize="18"
+                    FontAttributes="Bold"
+                    TextColor="#222222"
+                    Margin="0,0,0,8"/>
+
+                <Label
+                    Text="{x:Static resx:Resource.StartupProcessText}"
+                    FontSize="13"
+                    TextColor="#666666"
+                    Margin="0,0,0,16"/>
+
+                <ProgressBar Progress="0">
+                    <!--<ProgressBar.Triggers>
+                        <EventTrigger Event="Loaded">
+                            --><!-- Optional animation --><!--
+                        </EventTrigger>
+                    </ProgressBar.Triggers>-->
+                </ProgressBar>
+
+                <ActivityIndicator
+                    IsRunning="True"
+                    Color="#2196F3"/>
+            </VerticalStackLayout>
+
+        </Border>
+
+    </VerticalStackLayout>
+
+</ContentPage>
+
+<!--<Window x:Class="CallerIDClient.IntiatializePopUp"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:resx="clr-namespace:CallerIDClient.Properties"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        AllowsTransparency="True"
+        Background="Transparent"
+        SizeToContent="WidthAndHeight">
+
+    <Border Background="White"
+            CornerRadius="18"
+            Padding="28"
+            BorderBrush="#E5E7EB"
+            BorderThickness="1">
+
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="25"
+                              ShadowDepth="0"
+                              Opacity="0.18"
+                              Color="Black"/>
+        </Border.Effect>
+
+        <StackPanel Width="320">
+
+            <TextBlock Text="{x:Static resx:Resource.StartingApplicationText}"
+                       FontSize="18"
+                       FontWeight="SemiBold"
+                       Foreground="#222222"
+                       Margin="0,0,0,8"/>
+
+            <TextBlock Text="{x:Static resx:Resource.StartupProcessText}"
+                       FontSize="13"
+                       Foreground="#666666"
+                       TextWrapping="Wrap"
+                       Margin="0,0,0,16"/>
+
+            <ProgressBar Height="6"
+                         IsIndeterminate="True"
+                         Background="#EAEAEA"
+                         Foreground="#2196F3"/>
+
+        </StackPanel>
+
+    </Border>
+</Window>-->

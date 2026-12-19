@@ -114,7 +114,7 @@ namespace CallCRM_Maui
             var response = await client.SendAsync(request);
             response.EnsureSuccessStatusCode();
 
-            (App.Current as App).KeepLogFile(await response.Content.ReadAsStringAsync());
+            App.KeepLogFile(await response.Content.ReadAsStringAsync());
 
         }
 

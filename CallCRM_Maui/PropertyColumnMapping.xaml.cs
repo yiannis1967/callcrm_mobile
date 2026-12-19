@@ -182,7 +182,7 @@ namespace CallCRM_Maui
             {
                 // Handle conversion or assignment errors if necessary
 
-                (App.Current as App).KeepLogFile($"Error setting property value: {ex.Message}");
+                App.KeepLogFile($"Error setting property value: {ex.Message}");
             }
         }
     }

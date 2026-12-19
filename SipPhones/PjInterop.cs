@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Runtime.InteropServices;
 
-namespace SipPhones.Interop   // ✅ adjust namespace to your project
+namespace SipPhones.Interop
 {
     [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Ansi)]
     public struct PjAudioDevice
@@ -13,11 +13,16 @@ namespace SipPhones.Interop   // ✅ adjust namespace to your project
 
         public int has_input;
         public int has_output;
+        public string FriendlyName => name;
     }
 
-    internal static class PjNative
+    public static class PjNative
     {
-        private const string DllName = "pjwrapper"; // pjwrapper.dll
+#if ANDROID
+        private const string DllName = "libpjwrapper.so";
+#else
+        private const string DllName = "pjwrapper.dll";
+#endif
 
         [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
         public static extern int pj_get_audio_devices_PJMEDIA(

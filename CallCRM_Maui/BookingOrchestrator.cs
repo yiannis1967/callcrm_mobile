@@ -105,12 +105,12 @@ namespace CallCRM_Maui
 
                     GlobalSemanticMap.LoadFromFile("https://asfameazure.blob.core.windows.net/applications/CallCRM/global.xml");
 
-                    (App.Current as App).KeepLogFile("[Semantic] GlobalSemantic.xml loaded from " + "https://asfameazure.blob.core.windows.net/applications/CallCRM/global.xml");
+                    App.KeepLogFile("[Semantic] GlobalSemantic.xml loaded from " + "https://asfameazure.blob.core.windows.net/applications/CallCRM/global.xml");
                 }
             }
             catch (Exception ex)
             {
-                (App.Current as App).KeepLogFile("[Semantic] Load failed: " + ex.Message);
+                App.KeepLogFile("[Semantic] Load failed: " + ex.Message);
             }
 
             _nluWorkerTimer = new System.Timers.Timer(450);  // it was 300ms debounce
@@ -253,14 +253,14 @@ namespace CallCRM_Maui
         //{
 
 
-        //    (App.Current as App).KeepLogFile($"[ORCH] enter ProcessNluResult {DateTime.Now:HH:mm:ss.fff}");
+        //    App.KeepLogFile($"[ORCH] enter ProcessNluResult {DateTime.Now:HH:mm:ss.fff}");
 
         //    if (res == null)
         //        return;
 
         //    if (dateIntent != null)
         //    {
-        //        (App.Current as App).KeepLogFile("[PROCESS DATE INTENT] " + Newtonsoft.Json.JsonConvert.SerializeObject(dateIntent));
+        //        App.KeepLogFile("[PROCESS DATE INTENT] " + Newtonsoft.Json.JsonConvert.SerializeObject(dateIntent));
         //    }
 
         //    if (res.requested_time == null)
@@ -274,7 +274,7 @@ namespace CallCRM_Maui
 
         //    if (semantic != null && semantic.IsNegativeExpression(text))
         //    {
-        //        (App.Current as App).KeepLogFile("[ORCH FIX] Negative detected (from semantic map) — ignoring time");
+        //        App.KeepLogFile("[ORCH FIX] Negative detected (from semantic map) — ignoring time");
         //        return;
         //    }
 
@@ -291,7 +291,7 @@ namespace CallCRM_Maui
         //    if (!string.IsNullOrWhiteSpace(res?.requested_time?.iso_start))
         //    {
 
-        //        (App.Current as App).KeepLogFile($"[NLU RAW ISO_START] [{res.requested_time.iso_start}]");
+        //        App.KeepLogFile($"[NLU RAW ISO_START] [{res.requested_time.iso_start}]");
 
         //        DayOfWeek? semanticWeekday = null;
 
@@ -299,7 +299,7 @@ namespace CallCRM_Maui
         //        {
         //            semanticWeekday = wd;
 
-        //            (App.Current as App).KeepLogFile($"[ORCH FIX] Semantic weekday → {semanticWeekday}");
+        //            App.KeepLogFile($"[ORCH FIX] Semantic weekday → {semanticWeekday}");
         //        }
 
 
@@ -311,7 +311,7 @@ namespace CallCRM_Maui
         //            {
         //                if (parsedv.DayOfWeek != semanticWeekday.Value)
         //                {
-        //                    (App.Current as App).KeepLogFile($"[ORCH FIX] Weekday mismatch: {parsedv:dddd} → fixing to {semanticWeekday}");
+        //                    App.KeepLogFile($"[ORCH FIX] Weekday mismatch: {parsedv:dddd} → fixing to {semanticWeekday}");
 
         //                    // reuse your own logic from SemanticMap ✅
         //                    int todayIndex = (int)DateTime.Today.DayOfWeek;
@@ -334,7 +334,7 @@ namespace CallCRM_Maui
         //                    );
 
 
-        //                    (App.Current as App).KeepLogFile($"[ORCH FIX] Corrected date → {parsedv:yyyy-MM-dd HH:mm}");
+        //                    App.KeepLogFile($"[ORCH FIX] Corrected date → {parsedv:yyyy-MM-dd HH:mm}");
         //                }
         //            }
 
@@ -357,7 +357,7 @@ namespace CallCRM_Maui
         //            // ✅ FIX YEAR (THIS IS THE REAL SOLUTION)
         //            if (parsedv.Year < DateTime.Now.Year)
         //            {
-        //                (App.Current as App).KeepLogFile($"[NLU FIX] Invalid year {parsedv.Year}, correcting.");
+        //                App.KeepLogFile($"[NLU FIX] Invalid year {parsedv.Year}, correcting.");
 
         //                parsedv = new DateTime(
         //                    DateTime.Now.Year,
@@ -382,7 +382,7 @@ namespace CallCRM_Maui
         //                clock = parsedv.TimeOfDay;
         //            }
 
-        //            (App.Current as App).KeepLogFile($"[ORCH] NLU date → {parsedv:yyyy-MM-dd HH:mm}");
+        //            App.KeepLogFile($"[ORCH] NLU date → {parsedv:yyyy-MM-dd HH:mm}");
         //        }
 
 
@@ -408,7 +408,7 @@ namespace CallCRM_Maui
         //        {
         //            dateOnlyLocal = forcedDate.Date;
 
-        //            (App.Current as App).KeepLogFile($"[ORCH FIX] Semantic fallback date → {forcedDate:yyyy-MM-dd}");
+        //            App.KeepLogFile($"[ORCH FIX] Semantic fallback date → {forcedDate:yyyy-MM-dd}");
         //        }
         //    }
 
@@ -416,7 +416,7 @@ namespace CallCRM_Maui
 
         //    if (!hasTimeSignal)
         //    {
-        //        (App.Current as App).KeepLogFile("[ORCH FIX] Ignoring weak NLU result (no time signal)");
+        //        App.KeepLogFile("[ORCH FIX] Ignoring weak NLU result (no time signal)");
         //        return;
         //    }
 
@@ -450,7 +450,7 @@ namespace CallCRM_Maui
         //            ShowFirstAvailableSlot?.Invoke();
 
 
-        //            (App.Current as App).KeepLogFile($"[ORCH] Emerging → Proposing {slot.Value:yyyy-MM-dd HH:mm}");
+        //            App.KeepLogFile($"[ORCH] Emerging → Proposing {slot.Value:yyyy-MM-dd HH:mm}");
         //        }
 
         //        return;  // ✅ VERY IMPORTANT: STOP HERE
@@ -526,7 +526,7 @@ namespace CallCRM_Maui
         //                clock = TimeSpan.FromHours(mappedHour);
 
 
-        //                (App.Current as App).KeepLogFile($"[ORCH FIX] Mapping NLU hour {inputHour} → {mappedHour}:00");
+        //                App.KeepLogFile($"[ORCH FIX] Mapping NLU hour {inputHour} → {mappedHour}:00");
         //            }
         //        }
         //    }
@@ -537,7 +537,7 @@ namespace CallCRM_Maui
         //        ClearPendingOffer();
         //        _ctx.ResetProposal();
 
-        //        (App.Current as App).KeepLogFile("[ORCH FIX] New explicit date → reset previous proposal");
+        //        App. KeepLogFile("[ORCH FIX] New explicit date → reset previous proposal");
 
         //        var anchor1 = TaskManager.BuildAnchorLocal(
         //            daypartKey,
@@ -690,7 +690,7 @@ namespace CallCRM_Maui
                 if (candidate.Hour >= openHour &&
                     candidate.Hour <= closeHour)
                 {
-                    (App.Current as App).KeepLogFile($"[TIME FIX] {dt:HH:mm} -> {candidate:HH:mm}");
+                    App.KeepLogFile($"[TIME FIX] {dt:HH:mm} -> {candidate:HH:mm}");
 
                     return candidate;
                 }
@@ -703,16 +703,16 @@ namespace CallCRM_Maui
 
         public void RaiseBookingConfirmed(DateTime bookingDate, bool confirmed)
         {
-            (App.Current as App).KeepLogFile($"[RAISE BOOKINGCONFIRMED BEFORE NORMALIZING] date={bookingDate} confirmed={confirmed}");
+            App.KeepLogFile($"[RAISE BOOKINGCONFIRMED BEFORE NORMALIZING] date={bookingDate} confirmed={confirmed}");
             bookingDate = NormalizeAmbiguousHour(bookingDate);
-            (App.Current as App).KeepLogFile($"[RAISE BOOKING NORMALIZINGCONFIRMED AFTER] date={bookingDate} confirmed={confirmed}");
+            App.KeepLogFile($"[RAISE BOOKING NORMALIZINGCONFIRMED AFTER] date={bookingDate} confirmed={confirmed}");
 
             while (bookingDate < DateTime.Now)
             {
                 bookingDate = bookingDate.AddYears(1);
             }
 
-            (App.Current as App).KeepLogFile($"[RAISE BOOKINGCONFIRMED AFTER] date={bookingDate} confirmed={confirmed}");
+            App.KeepLogFile($"[RAISE BOOKINGCONFIRMED AFTER] date={bookingDate} confirmed={confirmed}");
 
             BookingConfirmed?.Invoke(bookingDate, confirmed);
         }
@@ -735,38 +735,38 @@ namespace CallCRM_Maui
             {
                 var (speaker, text) = item;
 
-                (App.Current as App).KeepLogFile($"[NLU] start classify {sw.ElapsedMilliseconds}");
+                App.KeepLogFile($"[NLU] start classify {sw.ElapsedMilliseconds}");
                 // RUN CLASSIFY ASYNC OFF-THREAD
                 var intent = await _nlu.ClassifyAsync(text);
-                (App.Current as App).KeepLogFile($"[NLU] end classify {sw.ElapsedMilliseconds}");
+                App.KeepLogFile($"[NLU] end classify {sw.ElapsedMilliseconds}");
 
-                (App.Current as App).KeepLogFile("[CLASSIFY RESULT] " + Newtonsoft.Json.JsonConvert.SerializeObject(intent));
+                App.KeepLogFile("[CLASSIFY RESULT] " + Newtonsoft.Json.JsonConvert.SerializeObject(intent));
 
 
                 if (intent == null)
                     return;
 
-                (App.Current as App).KeepLogFile($"[NLU] intent.domain is {intent.Domain} {sw.ElapsedMilliseconds}");
+                App.KeepLogFile($"[NLU] intent.domain is {intent.Domain} {sw.ElapsedMilliseconds}");
 
-                (App.Current as App).KeepLogFile($"[NLU] intent.relative_period is {intent.RelativePeriod} {sw.ElapsedMilliseconds}");
+                App.KeepLogFile($"[NLU] intent.relative_period is {intent.RelativePeriod} {sw.ElapsedMilliseconds}");
 
-                (App.Current as App).KeepLogFile($"[NLU] intent.duration is {intent.Duration} {sw.ElapsedMilliseconds}");
+                App.KeepLogFile($"[NLU] intent.duration is {intent.Duration} {sw.ElapsedMilliseconds}");
 
                 switch (intent.Domain)
                 {
                     case "booking":
                         {
-                            (App.Current as App).KeepLogFile($"[NLU] intent.weekday = {intent.Weekday} and date = {intent.Date} in {sw.ElapsedMilliseconds}");
+                            App.KeepLogFile($"[NLU] intent.weekday = {intent.Weekday} and date = {intent.Date} in {sw.ElapsedMilliseconds}");
                             if (intent.Confidence < 60)
                             {
-                                (App.Current as App).KeepLogFile($"[NLU] intent.confidence is too low ({intent.Confidence}) {sw.ElapsedMilliseconds}");
+                                App.KeepLogFile($"[NLU] intent.confidence is too low ({intent.Confidence}) {sw.ElapsedMilliseconds}");
                                 return;
                             }
                             if (_pendingStartUtc.HasValue)
                             {
                                 if (intent.Polarity == "negative")
                                 {
-                                    (App.Current as App).KeepLogFile($"[NLU] intent.polarity is negative, clearing pending offer {sw.ElapsedMilliseconds}");
+                                    App.KeepLogFile($"[NLU] intent.polarity is negative, clearing pending offer {sw.ElapsedMilliseconds}");
                                     //ClearPendingOffer();
                                 }
                                 if (intent.Intent == "confirmation")
@@ -774,20 +774,20 @@ namespace CallCRM_Maui
 
                                     //if (_bookingAlreadyConfirmed)
                                     //{
-                                    //    (App.Current as App).KeepLogFile("Booking already confirmed. Ignoring.");
+                                    //    App.KeepLogFile("Booking already confirmed. Ignoring.");
                                     //    break;
                                     //}
                                     //_bookingAlreadyConfirmed = true;
 
 
-                                    (App.Current as App).KeepLogFile($"booking _pendingStartUtc is {_pendingStartUtc} {sw.ElapsedMilliseconds}");
+                                    App.KeepLogFile($"booking _pendingStartUtc is {_pendingStartUtc} {sw.ElapsedMilliseconds}");
                                     if (_pendingStartUtc.HasValue)
                                     {
-                                        (App.Current as App).KeepLogFile($"it is here to fire the event {_pendingStartUtc.Value.ToLocalTime()} {sw.ElapsedMilliseconds}");
+                                        App .KeepLogFile($"it is here to fire the event {_pendingStartUtc.Value.ToLocalTime()} {sw.ElapsedMilliseconds}");
                                         try
                                         {
-                                            (App.Current as App).KeepLogFile($"Before Invoke {_pendingStartUtc.Value.ToLocalTime()} {sw.ElapsedMilliseconds}");
-                                            (App.Current as App).KeepLogFile($"BookingConfirmed from text:  [{text}] and the intent here is {intent}");
+                                            App.KeepLogFile($"Before Invoke {_pendingStartUtc.Value.ToLocalTime()} {sw.ElapsedMilliseconds}");
+                                            App.KeepLogFile($"BookingConfirmed from text:  [{text}] and the intent here is {intent}");
 
 
                                             //BookingConfirmed?.Invoke(_pendingStartUtc.Value.ToLocalTime(), false);
@@ -795,18 +795,18 @@ namespace CallCRM_Maui
 
 
 
-                                            (App.Current as App).KeepLogFile($"After Invoke {_pendingStartUtc.Value.ToLocalTime()} {sw.ElapsedMilliseconds}");
+                                            App.KeepLogFile($"After Invoke {_pendingStartUtc.Value.ToLocalTime()} {sw.ElapsedMilliseconds}");
 
                                             _pendingStartUtc = null;
 
                                             //_bookingAlreadyConfirmed = true;
 
-                                            (App.Current as App).KeepLogFile($"After Invoke value initialized  {sw.ElapsedMilliseconds}");
+                                            App.KeepLogFile($"After Invoke value initialized  {sw.ElapsedMilliseconds}");
 
                                         }
                                         catch (Exception ex)
                                         {
-                                            (App.Current as App).KeepLogFile($"Exception at booking event with error {ex.Message} ans stack trace {ex.StackTrace}");
+                                            App.KeepLogFile($"Exception at booking event with error {ex.Message} ans stack trace {ex.StackTrace}");
 
 
                                         }
@@ -816,7 +816,7 @@ namespace CallCRM_Maui
 
                             }
 
-                            (App.Current as App).KeepLogFile($"[BEFORE BuildDateTime] with intent.Date {intent.Date}, intent.Time {intent.Time}, intent.Weekday {intent.Weekday}, intent.RelativePeriod {intent.RelativePeriod}, intent.Duration {intent.Duration} {sw.ElapsedMilliseconds}");
+                            App.KeepLogFile($"[BEFORE BuildDateTime] with intent.Date {intent.Date}, intent.Time {intent.Time}, intent.Weekday {intent.Weekday}, intent.RelativePeriod {intent.RelativePeriod}, intent.Duration {intent.Duration} {sw.ElapsedMilliseconds}");
                             //var dateIntent = await _nlu.GetDateAsync(text);
 
 
@@ -834,7 +834,7 @@ namespace CallCRM_Maui
 
 
                             var requestedDateTime = BuildDateTime(intent.Date, intent.Time, intent.Weekday, intent.RelativePeriod, intent.Duration);
-                            (App.Current as App).KeepLogFile($"[AFTER BuildDateTime] {sw.ElapsedMilliseconds}");
+                            App.KeepLogFile($"[AFTER BuildDateTime] {sw.ElapsedMilliseconds}");
 
                             if (
                                 (intent.Intent == "request_booking" || intent.Intent == "availability" || intent.Intent == "order_request" || intent.Intent == "order_change" || intent.Intent == "reschedule")
@@ -847,7 +847,7 @@ namespace CallCRM_Maui
 
                             //await HandleBookingIntent(requestedDateTime);
 
-                            (App.Current as App).KeepLogFile($"[HandleBookingIntent] {sw.ElapsedMilliseconds}");
+                            App.KeepLogFile($"[HandleBookingIntent] {sw.ElapsedMilliseconds}");
                             break;
                         }
                     case "product":
@@ -865,7 +865,7 @@ namespace CallCRM_Maui
                 //OrderIntent orderIntent = null;
 
 
-                (App.Current as App).KeepLogFile("[NLU RESPONSE] " + Newtonsoft.Json.JsonConvert.SerializeObject(intent));
+                App.KeepLogFile("[NLU RESPONSE] " + Newtonsoft.Json.JsonConvert.SerializeObject(intent));
 
 
 
@@ -893,18 +893,18 @@ namespace CallCRM_Maui
                 //     _stateScore = Math.Max(_stateScore, 2.0);
 
 
-                //     (App.Current as App).KeepLogFile("[ORCH] FORCED Business (time detected)");
+                //     App.KeepLogFile("[ORCH] FORCED Business (time detected)");
                 // }
 
 
-                // (App.Current as App).KeepLogFile($"[ORCH] Skipping heavy logic - state = {_convState}");
+                // App.KeepLogFile($"[ORCH] Skipping heavy logic - state = {_convState}");
 
                 // // and business logic
                 //await ProcessNluResult(res, dateIntent, text);
             }
             catch (Exception ex)
             {
-                (App.Current as App).KeepLogFile("NLU worker error: " + ex.Message);
+                App.KeepLogFile("NLU worker error: " + ex.Message);
             }
             finally
             {
@@ -924,7 +924,7 @@ namespace CallCRM_Maui
                     var parsedDate = DateTime.Parse(date);
                     if (parsedDate.DayOfWeek != day.DayOfWeek)
                     {
-                        (App.Current as App).KeepLogFile($"[WARNING] Date '{date}' conflicts with Weekday '{weekday}'. Using weekday.");
+                        App.KeepLogFile($"[WARNING] Date '{date}' conflicts with Weekday '{weekday}'. Using weekday.");
                     }
                 }
             }
@@ -1010,9 +1010,9 @@ namespace CallCRM_Maui
 
             //dateTime = NormalizeAmbiguousHour(dateTime);
             var slots = await TaskManager.Current.GetTimeSlots(dateTime.Date);
-            (App.Current as App).KeepLogFile($"[TIME for slots starts] {sw.ElapsedMilliseconds}");
+            App.KeepLogFile($"[TIME for slots starts] {sw.ElapsedMilliseconds}");
             bool exists = slots.Any(s => s.DateTime.Hour == dateTime.Hour && s.DateTime.Minute == dateTime.Minute);
-            (App.Current as App).KeepLogFile($"[TIME for slots ended] {sw.ElapsedMilliseconds}");
+            App.KeepLogFile($"[TIME for slots ended] {sw.ElapsedMilliseconds}");
 
             if (!exists && dateTime.Hour >= 1 && dateTime.Hour <= 6)
             {
@@ -1024,29 +1024,29 @@ namespace CallCRM_Maui
 
                 if (candidateExists)
                 {
-                    (App.Current as App).KeepLogFile($"[TIME FIX] {dateTime:HH:mm} -> {candidate:HH:mm}");
+                    App.KeepLogFile($"[TIME FIX] {dateTime:HH:mm} -> {candidate:HH:mm}");
 
                     dateTime = candidate;
                 }
             }
 
-            (App.Current as App).KeepLogFile($"[BOOKING] FIRE ShowFirstAvailableSlot {sw.ElapsedMilliseconds}");
+            App.KeepLogFile($"[BOOKING] FIRE ShowFirstAvailableSlot {sw.ElapsedMilliseconds}");
             //var slot = await TaskManager.GetFirstAvailableSlot(anchorDate.Value);
             var slot = await TaskManager.GetFirstAvailableSlot(dateTime);
 
-            (App.Current as App).KeepLogFile($"[BOOKING] SLOT={slot} {sw.ElapsedMilliseconds}");
+            App.KeepLogFile($"[BOOKING] SLOT={slot} {sw.ElapsedMilliseconds}");
             if (!slot.SlotTime.HasValue)
                 return;
-            
-            (App.Current as App).KeepLogFile($"[TIME MarkSlotAsProposed starts ] _ctx={_ctx.GetHashCode()} {sw.ElapsedMilliseconds}");
+
+            App.KeepLogFile($"[TIME MarkSlotAsProposed starts ] _ctx={_ctx.GetHashCode()} {sw.ElapsedMilliseconds}");
             MarkSlotAsProposed(slot.SlotTime.Value);
-            (App.Current as App).KeepLogFile($"[TIME MarkSlotAsProposed end] {sw.ElapsedMilliseconds}");
+            App.KeepLogFile($"[TIME MarkSlotAsProposed end] {sw.ElapsedMilliseconds}");
 
             _ctx.SetProposal(slot.SlotTime.Value);
-            (App.Current as App).KeepLogFile($"[UPDATE UI] proposed={_ctx.ProposedDate} {_ctx.ProposedTime} {sw.ElapsedMilliseconds}");
+            App.KeepLogFile($"[UPDATE UI] proposed={_ctx.ProposedDate} {_ctx.ProposedTime} {sw.ElapsedMilliseconds}");
 
             ProposedStart?.Invoke(slot.SlotTime.Value);
-            (App.Current as App).KeepLogFile($"[BOOKING] FIRE ShowFirstAvailableSlot {sw.ElapsedMilliseconds}");
+            App.KeepLogFile($"[BOOKING] FIRE ShowFirstAvailableSlot {sw.ElapsedMilliseconds}");
             ShowFirstAvailableSlot?.Invoke(slot.SlotTime.Value, slot.BookedCount);
 
         }
@@ -1164,7 +1164,7 @@ namespace CallCRM_Maui
             if (!string.Equals(speaker, "customer", StringComparison.OrdinalIgnoreCase))
             {
                 _lastAgentUtterance = sentence;
-                (App.Current as App).KeepLogFile($"[ORCH BLOCK] Ignoring non-customer input: {speaker}");
+                App.KeepLogFile($"[ORCH BLOCK] Ignoring non-customer input: {speaker}");
                 return;
             }
 
@@ -1173,7 +1173,7 @@ namespace CallCRM_Maui
             sentence = combined;
 
 
-            (App.Current as App).KeepLogFile($"[ORCH IN] speaker={speaker}, text='{sentence}'");
+            App.KeepLogFile($"[ORCH IN] speaker={speaker}, text='{sentence}'");
 
             // A) CUSTOMER-ONLY NLU (prevents flooding & misclassification)
             //if (!string.Equals(speaker, "customer", StringComparison.OrdinalIgnoreCase))
@@ -1200,7 +1200,7 @@ namespace CallCRM_Maui
             // 3) Throttle (e.g., at most ~1 call per 700ms)
             //if ((DateTime.UtcNow - _lastCall) < TimeSpan.FromMilliseconds(250)) 
 
-            (App.Current as App).KeepLogFile($"[ORCH DEBUG] before throttle: '{windowText}' delta={(DateTime.UtcNow - _lastCall).TotalMilliseconds}");
+            App.KeepLogFile($"[ORCH DEBUG] before throttle: '{windowText}' delta={(DateTime.UtcNow - _lastCall).TotalMilliseconds}");
 
 
             //if ((DateTime.UtcNow - _lastCall) < TimeSpan.FromMilliseconds(250) && windowText.Length < 6)
@@ -1209,7 +1209,7 @@ namespace CallCRM_Maui
 
             if (deltaMs < 250)
             {
-                (App.Current as App).KeepLogFile($"[ORCH THROTTLED] '{windowText}' Δ={deltaMs}ms");
+                App.KeepLogFile($"[ORCH THROTTLED] '{windowText}' Δ={deltaMs}ms");
 
                 // ✅ Allow important sentences through
                 if (windowText.Length < 6)
@@ -1221,8 +1221,8 @@ namespace CallCRM_Maui
 
             if (ct.IsCancellationRequested)
             {
-                (App.Current as App).KeepLogFile("[Orchestrator] CT is already canceled before NLU call.");
-                (App.Current as App).KeepLogFile($"[NLU] enq {DateTime.Now:HH:mm:ss.fff} text='{windowText}'");
+                App.KeepLogFile("[Orchestrator] CT is already canceled before NLU call.");
+                App.KeepLogFile($"[NLU] enq {DateTime.Now:HH:mm:ss.fff} text='{windowText}'");
                 return;
             }
 
@@ -1237,8 +1237,8 @@ namespace CallCRM_Maui
 
             // 4) Call NLU
 
-            (App.Current as App).KeepLogFile($"[ORCH] Calling NLU with text windowText : {windowText}");
-            (App.Current as App).KeepLogFile($"[ORCH] Calling NLU with text userTextForNlu: {userTextForNlu}");
+            App.KeepLogFile($"[ORCH] Calling NLU with text windowText : {windowText}");
+            App.KeepLogFile($"[ORCH] Calling NLU with text userTextForNlu: {userTextForNlu}");
 
             while (_nluWorkQueue.Count > 1)
                 _nluWorkQueue.TryDequeue(out _);

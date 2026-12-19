@@ -24,6 +24,7 @@ static CALLBACK_PCM_FRAME g_onPcmFrame = nullptr;
 static int g_capture_dev = PJMEDIA_AUD_DEFAULT_CAPTURE_DEV;
 static int g_playback_dev = PJMEDIA_AUD_DEFAULT_PLAYBACK_DEV;
 static bool g_audio_activated = false;
+static bool g_pjsua_initialized = false;
 
 static void (*managed_log_callback)(const char* text) = nullptr;
 
@@ -174,35 +175,56 @@ void pj_request_answer(int call_id, int code)
 //	return written;
 //}
 
+//static bool g_audio_enum_initialized = false;
+//
+//extern "C" __declspec(dllexport)
+//int pj_initialize_audio_enumeration()
+//{
+//	if (g_audio_enum_initialized)
+//		return PJ_SUCCESS;
+//
+//	pj_status_t status = pjmedia_aud_subsys_init(NULL);
+//
+//	if (status != PJ_SUCCESS)
+//		return status;
+//
+//	g_audio_enum_initialized = true;
+//
+//	return PJ_SUCCESS;
+//}
+
 extern "C" __declspec(dllexport)
-int pj_get_audio_devices_PJMEDIA(PjAudioDevice* outDevices, int maxCount)
+int pj_get_audio_devices_PJMEDIA(
+	PjAudioDevice* outDevices,
+	int maxCount)
 {
+	if (!g_pjsua_initialized)
+		return 0;
+
+	if (!outDevices || maxCount <= 0)
+		return 0;
+
 	unsigned count = pjmedia_aud_dev_count();
-
-
 
 	int written = 0;
 
-	for (unsigned i = 0; i < count && written < maxCount; ++i)
+	for (unsigned i = 0;
+		i < count && written < maxCount;
+		++i)
 	{
 		pjmedia_aud_dev_info info;
 
-		if (pjmedia_aud_dev_get_info(i, &info) != PJ_SUCCESS)
-		{
+		if (pjmedia_aud_dev_get_info(i, &info)
+			!= PJ_SUCCESS)
 			continue;
-		}
 
 		outDevices[written].index = (int)i;
 
-		strncpy(
+		strncpy_s(
 			outDevices[written].name,
+			sizeof(outDevices[written].name),
 			info.name,
-			sizeof(outDevices[written].name) - 1);
-
-		outDevices[written]
-			.name[
-				sizeof(outDevices[written].name) - 1
-			] = '\0';
+			_TRUNCATE);
 
 		outDevices[written].has_input =
 			info.input_count > 0;
@@ -216,14 +238,133 @@ int pj_get_audio_devices_PJMEDIA(PjAudioDevice* outDevices, int maxCount)
 	return written;
 }
 
+//extern "C" __declspec(dllexport)
+//int pj_get_audio_devices_PJMEDIA(PjAudioDevice* outDevices, int maxCount)
+//{
+//	if (!outDevices || maxCount <= 0)
+//		return 0;
+//
+//	pj_status_t status = pj_initialize_audio_enumeration();
+//
+//	if (status != PJ_SUCCESS)
+//		return 0;
+//
+//	unsigned count = pjmedia_aud_dev_count();
+//
+//	int written = 0;
+//
+//	for (unsigned i = 0;
+//		i < count && written < maxCount;
+//		++i)
+//	{
+//		pjmedia_aud_dev_info info;
+//
+//		if (pjmedia_aud_dev_get_info(i, &info)
+//			!= PJ_SUCCESS)
+//			continue;
+//
+//		outDevices[written].index = (int)i;
+//
+//		strncpy_s(
+//			outDevices[written].name,
+//			sizeof(outDevices[written].name),
+//			info.name,
+//			_TRUNCATE);
+//
+//		outDevices[written].has_input =
+//			info.input_count > 0;
+//
+//		outDevices[written].has_output =
+//			info.output_count > 0;
+//
+//		++written;
+//	}
+//
+//	return written;
+//}
+
+//extern "C" __declspec(dllexport)
+//int pj_get_audio_devices_PJMEDIA(PjAudioDevice* outDevices, int maxCount)
+//{
+//	unsigned count = pjmedia_aud_dev_count();
+//
+//	int written = 0;
+//
+//	for (unsigned i = 0; i < count && written < maxCount; ++i)
+//	{
+//		pjmedia_aud_dev_info info;
+//
+//		if (pjmedia_aud_dev_get_info(i, &info) != PJ_SUCCESS)
+//		{
+//			continue;
+//		}
+//
+//		outDevices[written].index = (int)i;
+//
+//		strncpy(
+//			outDevices[written].name,
+//			info.name,
+//			sizeof(outDevices[written].name) - 1);
+//
+//		outDevices[written]
+//			.name[
+//				sizeof(outDevices[written].name) - 1
+//			] = '\0';
+//
+//		outDevices[written].has_input =
+//			info.input_count > 0;
+//
+//		outDevices[written].has_output =
+//			info.output_count > 0;
+//
+//		++written;
+//	}
+//
+//	return written;
+//}
+
 static bool g_is_registered = false;
+
+//extern "C" __declspec(dllexport)
+//int pj_is_registered()
+//{
+//	return g_is_registered ? 1 : 0;
+//}
+
+void ensure_thread_registered()
+{
+	if (!pj_thread_is_registered())
+	{
+		static thread_local pj_thread_desc desc;
+		static thread_local pj_thread_t* thread;
+
+		pj_bzero(&desc, sizeof(desc));
+		pj_thread_register("csharp_thread", desc, &thread);
+	}
+}
+
 
 extern "C" __declspec(dllexport)
 int pj_is_registered()
 {
-	return g_is_registered ? 1 : 0;
-}
+	if (!g_pjsua_initialized)
+		return 0;
 
+	ensure_thread_registered();
+
+	if (g_acc == PJSUA_INVALID_ID)
+		return 0;
+
+	pjsua_acc_info ai;
+	pj_status_t status = pjsua_acc_get_info(g_acc, &ai);
+
+	if (status != PJ_SUCCESS)
+		return 0;
+
+	return ai.has_registration &&
+		ai.status == PJSIP_SC_OK &&
+		ai.expires > 0 ? 1 : 0;
+}
 
 static void on_reg_state2(pjsua_acc_id acc_id, pjsua_reg_info* info)
 {
@@ -815,18 +956,38 @@ void pj_connect_call_audio(int call_id)
 extern "C" __declspec(dllexport)
 void pj_dump_call_media(int call_id)
 {
-	pjsua_call_info ci;
-
-	if (pjsua_call_get_info(call_id, &ci) != PJ_SUCCESS)
+	if (!g_pjsua_initialized || call_id < 0)
 		return;
 
-	PJ_LOG(5, ("MEDIA",
-		"MEDIA_CNT=%u STATE=%d",
-		ci.media_cnt,
-		ci.state));
+	// Register the actual calling thread.
+	ensure_thread_registered();
 
-	for (unsigned i = 0; i < ci.media_cnt; i++)
+	if (!pjsua_call_is_active(call_id))
+		return;
+
+	pjsua_call_info ci;
+	pj_bzero(&ci, sizeof(ci));
+
+	pj_status_t status =
+		pjsua_call_get_info(call_id, &ci);
+
+	if (status != PJ_SUCCESS)
 	{
+		PJ_LOG(3, ("MEDIA",
+			"Cannot get call info: call=%d status=%d",
+			call_id, status));
+		return;
+	}
+
+	PJ_LOG(5, ("MEDIA",
+		"CALL=%d MEDIA_CNT=%u STATE=%d",
+		call_id, ci.media_cnt, ci.state));
+
+	for (unsigned i = 0; i < ci.media_cnt; ++i)
+	{
+		if (ci.media[i].type != PJMEDIA_TYPE_AUDIO)
+			continue;
+
 		PJ_LOG(5, ("MEDIA",
 			"media[%u] type=%d status=%d slot=%d",
 			i,
@@ -835,6 +996,31 @@ void pj_dump_call_media(int call_id)
 			ci.media[i].stream.aud.conf_slot));
 	}
 }
+
+
+//extern "C" __declspec(dllexport)
+//void pj_dump_call_media(int call_id)
+//{
+//	pjsua_call_info ci;
+//
+//	if (pjsua_call_get_info(call_id, &ci) != PJ_SUCCESS)
+//		return;
+//
+//	PJ_LOG(5, ("MEDIA",
+//		"MEDIA_CNT=%u STATE=%d",
+//		ci.media_cnt,
+//		ci.state));
+//
+//	for (unsigned i = 0; i < ci.media_cnt; i++)
+//	{
+//		PJ_LOG(5, ("MEDIA",
+//			"media[%u] type=%d status=%d slot=%d",
+//			i,
+//			ci.media[i].type,
+//			ci.media[i].status,
+//			ci.media[i].stream.aud.conf_slot));
+//	}
+//}
 
 // ===================================
 // AUDIO – PCM STREAMING (optional)
@@ -901,70 +1087,120 @@ static bool name_matches(const char* a, const char* b)
 	return strstr(la, lb) || strstr(lb, la);
 }
 
-
 static pj_status_t resolve_audio_by_name(
 	const char* cap_name,
 	const char* play_name,
 	int* cap_idx,
-	int* play_idx
-)
+	int* play_idx)
 {
-	PJ_LOG(5, ("AUDIO", "***** ENTER resolve_audio_by_name *****"));
+	if (!cap_idx || !play_idx)
+		return PJ_EINVAL;
+
 	unsigned count = pjmedia_aud_dev_count();
 
 	if (count == 0)
-	{
-		PJ_LOG(5, ("AUDIO", "***** Count = 0 *****"));
 		return PJ_ENOTFOUND;
-	}
-	PJ_LOG(5, ("AUDIO", "Trying capture='%s'", cap_name));
-	PJ_LOG(5, ("AUDIO", "Trying playback='%s'", play_name));
 
+	*cap_idx = PJMEDIA_AUD_DEFAULT_CAPTURE_DEV;
+	*play_idx = PJMEDIA_AUD_DEFAULT_PLAYBACK_DEV;
+
+	bool findCapture =
+		cap_name && *cap_name;
+
+	bool findPlayback =
+		play_name && *play_name;
 
 	pjmedia_aud_dev_info info;
-	*cap_idx = -1;
-	*play_idx = -1;
 
 	for (unsigned i = 0; i < count; ++i)
 	{
-		pjmedia_aud_dev_get_info(i, &info);
+		if (pjmedia_aud_dev_get_info(i, &info)
+			!= PJ_SUCCESS)
+			continue;
 
-		PJ_LOG(5, ("AUDIO", "Enumerated device idx=%u name='%s' inputs=%d outputs=%d", i, info.name, info.input_count, info.output_count));
-
-		if (info.input_count > 0 && *cap_idx < 0 && name_matches(info.name, cap_name))
+		if (findCapture &&
+			info.input_count > 0 &&
+			name_matches(info.name, cap_name))
 		{
-			*cap_idx = i;
-
-			PJ_LOG(5, ("AUDIO", "Matched CAPTURE device '%s' → idx=%d", info.name, i));
-
-		}
-		if (info.output_count > 0 && *play_idx < 0 && name_matches(info.name, play_name))
-		{
-			*play_idx = i;
-
-			PJ_LOG(5, ("AUDIO", "Matched PLAYBACK device '%s' → idx=%d", info.name, i));
-
-		}
-		/*if (info.input_count > 0 &&
-			*cap_idx < 0 &&
-			strcmp(info.name, cap_name) == 0)
-		{
-			*cap_idx = i;
+			*cap_idx = static_cast<int>(i);
+			findCapture = false;
 		}
 
-		if (info.output_count > 0 &&
-			*play_idx < 0 &&
-			strcmp(info.name, play_name) == 0)
+		if (findPlayback &&
+			info.output_count > 0 &&
+			name_matches(info.name, play_name))
 		{
-			*play_idx = i;
-		}*/
+			*play_idx = static_cast<int>(i);
+			findPlayback = false;
+		}
 	}
 
-	if (*cap_idx < 0 || *play_idx < 0)
-		return PJ_ENOTFOUND;
-	PJ_LOG(5, ("AUDIO", "Resolved cap=%d play=%d", *cap_idx, *play_idx));
 	return PJ_SUCCESS;
 }
+
+//static pj_status_t resolve_audio_by_name(
+//	const char* cap_name,
+//	const char* play_name,
+//	int* cap_idx,
+//	int* play_idx
+//)
+//{
+//	PJ_LOG(5, ("AUDIO", "***** ENTER resolve_audio_by_name *****"));
+//	unsigned count = pjmedia_aud_dev_count();
+//
+//	if (count == 0)
+//	{
+//		PJ_LOG(5, ("AUDIO", "***** Count = 0 *****"));
+//		return PJ_ENOTFOUND;
+//	}
+//	PJ_LOG(5, ("AUDIO", "Trying capture='%s'", cap_name));
+//	PJ_LOG(5, ("AUDIO", "Trying playback='%s'", play_name));
+//
+//
+//	pjmedia_aud_dev_info info;
+//	*cap_idx = -1;
+//	*play_idx = -1;
+//
+//	for (unsigned i = 0; i < count; ++i)
+//	{
+//		pjmedia_aud_dev_get_info(i, &info);
+//
+//		PJ_LOG(5, ("AUDIO", "Enumerated device idx=%u name='%s' inputs=%d outputs=%d", i, info.name, info.input_count, info.output_count));
+//
+//		if (info.input_count > 0 && *cap_idx < 0 && name_matches(info.name, cap_name))
+//		{
+//			*cap_idx = i;
+//
+//			PJ_LOG(5, ("AUDIO", "Matched CAPTURE device '%s' → idx=%d", info.name, i));
+//
+//		}
+//		if (info.output_count > 0 && *play_idx < 0 && name_matches(info.name, play_name))
+//		{
+//			*play_idx = i;
+//
+//			PJ_LOG(5, ("AUDIO", "Matched PLAYBACK device '%s' → idx=%d", info.name, i));
+//
+//		}
+//		/*if (info.input_count > 0 &&
+//			*cap_idx < 0 &&
+//			strcmp(info.name, cap_name) == 0)
+//		{
+//			*cap_idx = i;
+//		}
+//
+//		if (info.output_count > 0 &&
+//			*play_idx < 0 &&
+//			strcmp(info.name, play_name) == 0)
+//		{
+//			*play_idx = i;
+//		}*/
+//	}
+//
+//	if (*cap_idx < 0 || *play_idx < 0)
+//		return PJ_ENOTFOUND;
+//	PJ_LOG(5, ("AUDIO", "Resolved cap=%d play=%d", *cap_idx, *play_idx));
+//	return PJ_SUCCESS;
+//}
 
 static pjsua_logging_config log_cfg;
 
@@ -1011,7 +1247,176 @@ static void on_call_sdp_created(
 
 }
 
+//static bool g_pjsua_initialized = false;
 
+extern "C" __declspec(dllexport)
+int pj_initialize(const char* STUNServer, bool useICE, bool enableLogging)
+{
+	if (g_pjsua_initialized)
+		return PJ_SUCCESS;
+
+	pj_status_t status = pjsua_create();
+
+	if (status != PJ_SUCCESS)
+		return status;
+
+	// ==================================
+	// PJSUA CONFIGURATION
+	// ==================================
+
+	pjsua_config cfg;
+	pjsua_config_default(&cfg);
+
+	cfg.cb.on_call_sdp_created = &on_call_sdp_created;
+	cfg.cb.on_incoming_call = &on_incoming_call;
+	cfg.cb.on_call_state = &on_call_state;
+	cfg.cb.on_call_media_state = &on_call_media_state;
+	cfg.cb.on_reg_state2 = &on_reg_state2;
+
+	// STUN
+	if (STUNServer && *STUNServer)
+	{
+		cfg.stun_srv_cnt = 1;
+		cfg.stun_srv[0] =
+			pj_str(const_cast<char*>(STUNServer));
+	}
+	else
+	{
+		cfg.stun_srv_cnt = 0;
+	}
+
+	// ==================================
+	// LOGGING
+	// ==================================
+
+	pjsua_logging_config log_cfg;
+	pjsua_logging_config_default(&log_cfg);
+
+	if (enableLogging)
+	{
+		pj_log_set_log_func(&my_log_writer);
+		pj_log_set_level(6);
+
+		log_cfg.console_level = 6;
+		log_cfg.level = 6;
+		log_cfg.msg_logging = PJ_TRUE;
+	}
+
+	// ==================================
+	// MEDIA CONFIGURATION
+	// ==================================
+
+	pjsua_media_config media_cfg;
+	pjsua_media_config_default(&media_cfg);
+
+	media_cfg.enable_ice =
+		useICE ? PJ_TRUE : PJ_FALSE;
+
+	media_cfg.ice_no_rtcp = PJ_FALSE;
+	media_cfg.enable_turn = PJ_FALSE;
+
+	media_cfg.clock_rate = 8000;
+	media_cfg.snd_clock_rate = 8000;
+	media_cfg.channel_count = 1;
+
+	media_cfg.ec_tail_len = 0;
+	media_cfg.snd_auto_close_time = 0;
+	media_cfg.no_vad = PJ_FALSE;
+
+	// ==================================
+	// INITIALIZE PJSUA
+	// ==================================
+
+	status = pjsua_init(
+		&cfg,
+		&log_cfg,
+		&media_cfg);
+
+	if (status != PJ_SUCCESS)
+	{
+		pjsua_destroy();
+		return status;
+	}
+
+	g_pjsua_initialized = true;
+
+	PJ_LOG(4, ("INIT", "PJSUA initialized successfully"));
+
+	return PJ_SUCCESS;
+}
+
+//extern "C" __declspec(dllexport)
+//int pj_initialize(const char* STUNServer, bool useICE, bool enableLogging)
+//{
+//	if (g_pjsua_initialized)
+//		return PJ_SUCCESS;
+//
+//	pj_status_t status;
+//
+//	// STEP 1: Create PJSUA
+//	status = pjsua_create();
+//
+//	if (status != PJ_SUCCESS)
+//		return status;
+//
+//	// STEP 2: Configure PJSUA
+//	pjsua_config cfg;
+//	pjsua_config_default(&cfg);
+//
+//	if (STUNServer && *STUNServer)
+//	{
+//		cfg.stun_srv_cnt = 1;
+//		cfg.stun_srv[0] = pj_str(
+//			const_cast<char*>(STUNServer));
+//	}
+//	else
+//	{
+//		cfg.stun_srv_cnt = 0;
+//	}
+//
+//	// Register existing callbacks
+//	cfg.cb.on_call_sdp_created = &on_call_sdp_created;
+//	cfg.cb.on_incoming_call = &on_incoming_call;
+//	cfg.cb.on_call_state = &on_call_state;
+//	cfg.cb.on_call_media_state = &on_call_media_state;
+//	cfg.cb.on_reg_state2 = &on_reg_state2;
+//
+//	// STEP 3: Logging configuration
+//	pjsua_logging_config log_cfg;
+//	pjsua_logging_config_default(&log_cfg);
+//
+//	// STEP 4: Media configuration
+//	pjsua_media_config media_cfg;
+//	pjsua_media_config_default(&media_cfg);
+//
+//
+//	media_cfg.enable_ice = useICE ? PJ_TRUE : PJ_FALSE;
+//	media_cfg.ice_no_rtcp = PJ_FALSE;
+//	media_cfg.enable_turn = PJ_FALSE;
+//	media_cfg.no_vad = PJ_FALSE;
+//
+//	media_cfg.clock_rate = 8000;
+//	media_cfg.snd_clock_rate = 8000;
+//	media_cfg.channel_count = 1;
+//	media_cfg.ec_tail_len = 0;
+//	media_cfg.snd_auto_close_time = 0;
+//
+//	// STEP 5: Initialize PJSUA
+//	status = pjsua_init(
+//		&cfg,
+//		&log_cfg,
+//		&media_cfg);
+//
+//	if (status != PJ_SUCCESS)
+//	{
+//		pjsua_destroy();
+//		return status;
+//	}
+//
+//	g_pjsua_initialized = true;
+//
+//	return PJ_SUCCESS;
+//}
 
 // ===================================
 // STARTUP
@@ -1066,37 +1471,44 @@ int pj_start(
 	}
 	//MessageBoxA(NULL, "STEP 1\n", "Info", MB_OK);
 
+
+	if (!g_pjsua_initialized)
+	{
+		return PJ_EINVALIDOP;
+	}
+
+
 	pj_status_t status;
 
-	if ((status = pjsua_create()) != PJ_SUCCESS)
-		return status;
+	/*if ((status = pjsua_create()) != PJ_SUCCESS)
+		return status;*/
 
 	PJ_LOG(5, ("START", "pjsua_created successfully"));
 
 	//MessageBoxA(NULL, "STEP 2\n", "Info", MB_OK);
-	pjsua_config cfg;
-	pjsua_config_default(&cfg);
+	//pjsua_config cfg;
+	//pjsua_config_default(&cfg);
 
 
-	cfg.cb.on_call_sdp_created = &on_call_sdp_created;
-	cfg.cb.on_incoming_call = &on_incoming_call;
-	cfg.cb.on_call_state = &on_call_state;
-	cfg.cb.on_call_media_state = &on_call_media_state;
-	cfg.cb.on_reg_state2 = &on_reg_state2;
+	//cfg.cb.on_call_sdp_created = &on_call_sdp_created;
+	//cfg.cb.on_incoming_call = &on_incoming_call;
+	//cfg.cb.on_call_state = &on_call_state;
+	//cfg.cb.on_call_media_state = &on_call_media_state;
+	//cfg.cb.on_reg_state2 = &on_reg_state2;
 
 	//MessageBoxA(NULL, "STEP 3\n", "Info", MB_OK);
 
 	// ✅ STUN for NAT traversal
-	if (useStun)
-	{
-		cfg.stun_srv_cnt = 1;
-		cfg.stun_srv[0] = pj_str((char*)STUNServer);
-	}
-	else
-	{
-		cfg.stun_srv_cnt = 0;
+	//if (useStun)
+	//{
+	//	cfg.stun_srv_cnt = 1;
+	//	cfg.stun_srv[0] = pj_str((char*)STUNServer);
+	//}
+	//else
+	//{
+	//	cfg.stun_srv_cnt = 0;
 
-	}
+	//}
 	//cfg.stun_srv_cnt = 1;
 	//cfg.stun_srv[0] = pj_str((char*)"stun.l.google.com:19302");
 
@@ -1113,37 +1525,34 @@ int pj_start(
 
 
 	// enable full SIP messages
-	pjsua_media_config media_cfg;
-	pjsua_media_config_default(&media_cfg);
+	//pjsua_media_config media_cfg;
+	//pjsua_media_config_default(&media_cfg);
 
-	// ✅ safer defaults behind NAT
-	media_cfg.enable_ice = useICE;   // keep simple for now
-	media_cfg.ice_no_rtcp = PJ_FALSE;
+	//// ✅ safer defaults behind NAT
+	//media_cfg.enable_ice = useICE;   // keep simple for now
+	//media_cfg.ice_no_rtcp = PJ_FALSE;
 
-	media_cfg.enable_turn = PJ_FALSE;
-
-
-	media_cfg.clock_rate = 8000;
+	//media_cfg.enable_turn = PJ_FALSE;
 
 
-	media_cfg.snd_clock_rate = 8000;
-	media_cfg.channel_count = 1;
-	media_cfg.ec_tail_len = 0;
-	media_cfg.snd_auto_close_time = -1;
+	//media_cfg.clock_rate = 8000;
 
-	// ✅ CRITICAL for UDP behind NAT
-	media_cfg.snd_auto_close_time = 0;
-	media_cfg.no_vad = PJ_FALSE;
 
-	printf("STEP 5 useICE=%d useStun=%d codecCount=%d\n",
-		useICE,
-		useStun,
-		codecCount);
+	//media_cfg.snd_clock_rate = 8000;
+	//media_cfg.channel_count = 1;
+	//media_cfg.ec_tail_len = 0;
+	//media_cfg.snd_auto_close_time = -1;
+
+	//// ✅ CRITICAL for UDP behind NAT
+	//media_cfg.snd_auto_close_time = 0;
+	//media_cfg.no_vad = PJ_FALSE;
+
+	printf("STEP 5 useICE=%d useStun=%d codecCount=%d\n", useICE, useStun, codecCount);
 
 
 
-	if ((status = pjsua_init(&cfg, &log_cfg, &media_cfg)) != PJ_SUCCESS)
-		return status;
+	//if ((status = pjsua_init(&cfg, &log_cfg, &media_cfg)) != PJ_SUCCESS)
+	//	return status;
 
 
 
@@ -1378,46 +1787,82 @@ int pj_start(
 	printf("STEP 9\n");
 	pjmedia_aud_dev_info info;
 
-	// capture
-	pjmedia_aud_dev_get_info(g_capture_dev, &info);
-	if (info.input_count <= 0)
+	// Validate explicit capture device
+	if (g_capture_dev >= 0)
 	{
-		PJ_LOG(5, ("AUDIO", "INVALID CAPTURE DEVICE"));
-		return PJ_EINVAL;
+		status = pjmedia_aud_dev_get_info(
+			g_capture_dev, &info);
+
+		if (status != PJ_SUCCESS ||
+			info.input_count <= 0)
+		{
+			return PJ_EINVAL;
+		}
 	}
 
-	// playback
-	pjmedia_aud_dev_get_info(g_playback_dev, &info);
-	if (info.output_count <= 0)
+	// Validate explicit playback device
+	if (g_playback_dev >= 0)
 	{
-		PJ_LOG(5, ("AUDIO", "INVALID PLAYBACK DEVICE"));
-		return PJ_EINVAL;
+		status = pjmedia_aud_dev_get_info(
+			g_playback_dev, &info);
+
+		if (status != PJ_SUCCESS ||
+			info.output_count <= 0)
+		{
+			return PJ_EINVAL;
+		}
 	}
+	//pjmedia_aud_dev_info info;
+
+	//// capture
+	//pjmedia_aud_dev_get_info(g_capture_dev, &info);
+	//if (info.input_count <= 0)
+	//{
+	//	PJ_LOG(5, ("AUDIO", "INVALID CAPTURE DEVICE"));
+	//	return PJ_EINVAL;
+	//}
+
+	//// playback
+	//pjmedia_aud_dev_get_info(g_playback_dev, &info);
+	//if (info.output_count <= 0)
+	//{
+	//	PJ_LOG(5, ("AUDIO", "INVALID PLAYBACK DEVICE"));
+	//	return PJ_EINVAL;
+	//}
 
 
 	//pjsua_set_null_snd_dev();  // ✅ initializes conference bridge
 
-	/*pj_status_t st = pjsua_set_snd_dev(g_capture_dev, g_playback_dev);
+	pj_status_t st = pjsua_set_snd_dev(g_capture_dev, g_playback_dev);
 	if (st != PJ_SUCCESS)
 	{
+		g_audio_activated = false;
 		PJ_LOG(5, ("AUDIO", "Failed to set initial sound device: %d", st));
 		return st;
 
-	}*/
+	}
+	g_audio_activated = true;
 
-	printf("STEP 10\n");
 
-	int real_cap, real_play;
+	int real_cap = -1;
+	int  real_play = -1;
 	pjsua_get_snd_dev(&real_cap, &real_play);
 
 	PJ_LOG(5, ("AUDIO", "Requested cap=%d play=%d | Active cap=%d play=%d", g_capture_dev, g_playback_dev, real_cap, real_play));
+	if (status != PJ_SUCCESS)
+	{
+		g_audio_activated = false;
 
+		PJ_LOG(5, ("AUDIO", "Failed to set sound devices: %d", status));
+
+		return status;
+	}
 
 	//pjsua_conf_connect(0, 0);
 
-	pj_status_t st = pjsua_set_ec(8000, 0);
+	//pj_status_t st = pjsua_set_ec(8000, 0);
 
-	g_audio_activated = true;
+	//g_audio_activated = true;
 	PJ_LOG(5, ("AUDIO", "Sound devices set after pjsua_start"));
 
 
@@ -1499,7 +1944,10 @@ int pj_start(
 
 	status = pjsua_acc_add(&acc_cfg, PJ_TRUE, &g_acc);
 	if (status != PJ_SUCCESS)
+	{
 		PJ_LOG(5, ("START", "Failed to add account, status=%d", status));
+		return status;
+	}
 	else
 		PJ_LOG(5, ("START", "pjsua_acc_add"));
 
@@ -1579,34 +2027,39 @@ extern "C" void pj_wrapper_shutdown()
 	g_is_registered = false;
 
 	pjsua_destroy();
+	g_pjsua_initialized = false;
 }
 
-extern "C" __declspec(dllexport) int pj_register_current_thread()
+extern "C" __declspec(dllexport)
+int pj_register_current_thread()
 {
-	pj_thread_desc desc;
-	pj_thread_t* thread = NULL;
+	if (pj_thread_is_registered())
+		return PJ_SUCCESS;
 
-	pj_bzero(&desc, sizeof(desc)); // ensure initialized if required by lib
-	pj_status_t rc = pj_thread_register("dotnet-thread", desc, &thread);
-	if (rc != PJ_SUCCESS) {
-		return (int)rc;
-	}
+	static thread_local pj_thread_desc desc;
+	static thread_local pj_thread_t* thread = nullptr;
 
-	// success
-	return 0;
+	pj_bzero(&desc, sizeof(desc));
+
+	return pj_thread_register("dotnet-thread", desc, &thread);
 }
 
-void ensure_thread_registered()
-{
-	if (!pj_thread_is_registered())
-	{
-		static thread_local pj_thread_desc desc;
-		static thread_local pj_thread_t* thread;
 
-		pj_bzero(&desc, sizeof(desc));
-		pj_thread_register("csharp_thread", desc, &thread);
-	}
-}
+//extern "C" __declspec(dllexport) int pj_register_current_thread()
+//{
+//	pj_thread_desc desc;
+//	pj_thread_t* thread = NULL;
+//
+//	pj_bzero(&desc, sizeof(desc)); // ensure initialized if required by lib
+//	pj_status_t rc = pj_thread_register("dotnet-thread", desc, &thread);
+//	if (rc != PJ_SUCCESS) {
+//		return (int)rc;
+//	}
+//
+//	// success
+//	return 0;
+//}
+
 
 
 
@@ -1658,11 +2111,7 @@ extern "C" int pj_make_call(const char* targetUri)
 	//MessageBoxA(NULL, "STEP 3", "PJWRAPPER", MB_OK);
 
 
-	strncpy_s(
-		uriCopy,
-		sizeof(uriCopy),
-		targetUri,
-		_TRUNCATE);
+	strncpy_s(uriCopy, sizeof(uriCopy), targetUri, _TRUNCATE);
 	printf(">>> ENTER pj_make_call after strncpy_s\n");
 	// ✅ SAFETY CHECK — authoritative account state
 
@@ -1675,10 +2124,34 @@ extern "C" int pj_make_call(const char* targetUri)
 	printf("URI after register=%s\n", targetUri);
 
 	//MessageBoxA(NULL, "STEP 5", "PJWRAPPER", MB_OK);
+
+
+	if (!g_pjsua_initialized)
+	{
+		OutputDebugStringA("PJSIP NOT INITIALIZED\n");
+		return -1;
+	}
+
+	if (g_acc == PJSUA_INVALID_ID)
+	{
+		OutputDebugStringA("INVALID SIP ACCOUNT\n");
+		return -1;
+	}
+
+	if (!pjsua_acc_is_valid(g_acc))
+	{
+		OutputDebugStringA("SIP ACCOUNT DOES NOT EXIST\n");
+		return -1;
+	}
+
+
 	pjsua_acc_info ai;
 	memset(&ai, 0, sizeof(ai));
 
 	printf("sizeof(pjsua_acc_info)=%zu\n", sizeof(pjsua_acc_info));
+
+
+
 
 	pj_status_t st = pjsua_acc_get_info(g_acc, &ai);
 
@@ -1737,7 +2210,7 @@ extern "C" int pj_make_call(const char* targetUri)
 	//call_opt.aud_cnt = 1;
 	//call_opt.vid_cnt = 0;
 
-	pj_thread_sleep(200);  // 200ms
+	//pj_thread_sleep(200);  // 200ms
 
 	PJ_LOG(5, ("MAKECALL", "About to call: acc=%d, aud_dev=%d/%d", g_acc, g_capture_dev, g_playback_dev));
 

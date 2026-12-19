@@ -25,6 +25,7 @@ namespace SipPhones
         private readonly PjWrapperApi.CallMediaDelegate mediaCb;
 
         public bool IsRegistered => PjWrapperApi.pj_is_registered() == 1;
+        private readonly ConcurrentDictionary<int, int> _pendingCallStates = new ConcurrentDictionary<int, int>();
 
 
 
@@ -47,7 +48,7 @@ namespace SipPhones
         }
 
 
-        private readonly SynchronizationContext _uiContext;
+        //private readonly SynchronizationContext _uiContext;
 
         public bool Online { get; private set; } = false;
 
@@ -57,7 +58,7 @@ namespace SipPhones
             stateCb = OnCallState;
             mediaCb = OnCallMedia;
 
-            _uiContext = SynchronizationContext.Current; // ✅ CRITICAL
+            //_uiContext = SynchronizationContext.Current; // ✅ CRITICAL
         }
 
         private void OnPcmFrame(int channel, IntPtr buffer, int samples)
@@ -225,7 +226,8 @@ namespace SipPhones
         private void OnIncomingCall(int callId, string from)
         {
             SipPhonesHelper.KeepLogFile($"OnIncomingCall ENTER callId={callId}");
-            _uiContext.Post(_ =>
+            //_uiContext.Post(_ =>
+            RunOnUI(() =>
             {
 
 
@@ -243,7 +245,8 @@ namespace SipPhones
                 IncomingCall?.Invoke(_currentCall);
 
 
-            }, null);
+                //}, null);
+            });
         }
 
         public void Cancel(ICall call)
@@ -400,11 +403,31 @@ namespace SipPhones
             });
         }
 
+        public Action<Action> DispatchToUI { get; set; }
+
+        private void RunOnUI(Action action)
+        {
+            if (DispatchToUI != null)
+            {
+                DispatchToUI(action);
+            }
+            else
+            {
+                SipPhonesHelper.KeepLogFile(
+                    "WARNING: UI dispatcher not configured.");
+
+                // Do not execute UI callbacks on the SIP thread.
+            }
+        }
+
         private void OnCallState(int callId, int state)
         {
             SipPhonesHelper.KeepLogFile($"STATE RAW: callId={callId} state={state}");
 
-            _uiContext.Post(_ =>
+            _pendingCallStates[callId] = state;
+
+            //_uiContext.Post(_ =>
+            RunOnUI(() =>
             {
 
 
@@ -467,12 +490,9 @@ namespace SipPhones
 
                     ////CallAnswered?.Invoke(call);
                 }
-                else
-                if (state == 6) // PJSIP_INV_STATE_DISCONNECTED
+                else if (state == 6) // PJSIP_INV_STATE_DISCONNECTED
                 {
-
-                    SipPhonesHelper.KeepLogFile($"❌ Call disconnected: {callId}");
-
+                    SipPhonesHelper.KeepLogFile($"[DISCONNECTED] callId={callId}");
 
                     if (callId == _session.CallA)
                         _session.CallA = -1;
@@ -482,17 +502,57 @@ namespace SipPhones
 
                     _session.IsInTransfer = false;
 
+                    ICall endedCall = _currentCall;
 
-                    if (_currentCall != null && _currentCall.CallID == callId)
+                    if (endedCall == null || endedCall.CallID != callId)
                     {
-                        _currentCall = null;
-                        _activeCallId = -1;
+                        SipPhonesHelper.KeepLogFile($"[DISCONNECTED] No matching call object. " + $"Expected={callId}, Actual={endedCall?.CallID}");
+                        return;
                     }
 
-                    //_isTransferring = false; // Reset transfer flag on call end
-                    CallEnded?.Invoke(call);
+                    _currentCall = null;
+                    _activeCallId = -1;
+
+                    try
+                    {
+                        SipPhonesHelper.KeepLogFile($"[DISCONNECTED] BEFORE CallEnded: {callId}");
+
+                        CallEnded?.Invoke(endedCall);
+
+                        SipPhonesHelper.KeepLogFile($"[DISCONNECTED] AFTER CallEnded: {callId}");
+                    }
+                    catch (Exception ex)
+                    {
+                        SipPhonesHelper.KeepLogFile($"[DISCONNECTED] CallEnded exception: {ex}");
+                    }
                 }
-            }, null);
+                //else
+                //if (state == 6) // PJSIP_INV_STATE_DISCONNECTED
+                //{
+
+                //    SipPhonesHelper.KeepLogFile($"❌ Call disconnected: {callId}");
+
+
+                //    if (callId == _session.CallA)
+                //        _session.CallA = -1;
+
+                //    if (callId == _session.CallB)
+                //        _session.CallB = -1;
+
+                //    _session.IsInTransfer = false;
+
+
+                //    if (_currentCall != null && _currentCall.CallID == callId)
+                //    {
+                //        _currentCall = null;
+                //        _activeCallId = -1;
+                //    }
+
+                //    //_isTransferring = false; // Reset transfer flag on call end
+                //    CallEnded?.Invoke(call);
+                //}
+                //}, null);
+            });
         }
 
         private void OnCallMedia(int callId)
@@ -529,15 +589,17 @@ namespace SipPhones
                 _activeCallId = callId;
             }
 
-            _uiContext.Post(_ =>
-                 {
-                     if (_currentCall != null && _currentCall.CallID == callId)
-                     {
+            //_uiContext.Post(_ =>
+            RunOnUI(() =>
+            {
+                if (_currentCall != null && _currentCall.CallID == callId)
+                {
 
-                         // ✅ Raise media active event to SoftPhone
-                         MediaActive?.Invoke(new PJCall(this, callId, ""));
-                     }
-                 }, null);
+                    // ✅ Raise media active event to SoftPhone
+                    MediaActive?.Invoke(new PJCall(this, callId, ""));
+                }
+                //}, null);
+            });
         }
 
 
@@ -560,66 +622,187 @@ namespace SipPhones
             });
         }
 
+        public Task<ICall> MakeCallAsync(string uri, ICallAudioMediaStream stream)
+        {
+            var tcs = new TaskCompletionSource<ICall>(TaskCreationOptions.RunContinuationsAsynchronously);
+
+            if (!Online || !IsRegistered)
+            {
+                tcs.TrySetResult(null);
+                return tcs.Task;
+            }
+
+            RunSip(() =>
+            {
+                try
+                {
+                    SipPhonesHelper.KeepLogFile($"MakeCallAsync: calling {uri}");
+
+                    int id = PjWrapperApi.pj_make_call(uri);
+
+                    if (id < 0)
+                    {
+                        SipPhonesHelper.KeepLogFile($"MakeCallAsync failed: id={id}");
+
+                        tcs.TrySetResult(null);
+                        return;
+                    }
+
+                    var call = new PJCall(this, id, uri, stream);
+
+                    _currentCall = call;
+                    _activeCallId = id;
+                    if (_pendingCallStates.TryRemove(id, out int state))
+                    {
+                        SipPhonesHelper.KeepLogFile($"Early state received: callId={id}, state={state}");
+                    }
+                    SipPhonesHelper.KeepLogFile($"MakeCallAsync created call ID={id}");
+
+                    tcs.TrySetResult(call);
+                }
+                catch (Exception ex)
+                {
+                    SipPhonesHelper.KeepLogFile($"MakeCallAsync exception: {ex}");
+
+                    tcs.TrySetException(ex);
+                }
+            });
+
+            return tcs.Task;
+        }
 
 
         public ICall MakeCall(string uri, ICallAudioMediaStream stream)
         {
-            if (!IsRegistered)
-                return null;
-
-            //int id = PjWrapperApi.pj_make_call(uri);
-            int id = -1;
-
-            var done = new ManualResetEvent(false);
-
-            RunSip(() =>
+            if (!Online || !IsRegistered)
             {
-                ////PjWrapperApi.pj_register_current_thread();
-                //id = PjWrapperApi.pj_make_call(uri);
-                //done.Set();
-
-
-
-
-                SipPhonesHelper.KeepLogFile($"✅ MakeCall on SIP thread: {uri}");
-
-                IntPtr uriPtr = IntPtr.Zero;
-
-                try
-                {
-                    uriPtr = Marshal.StringToHGlobalAnsi(uri);
-
-                    SipPhonesHelper.KeepLogFile("Before native");
-
-                    id = PjWrapperApi.pj_make_call(uri);
-
-                    SipPhonesHelper.KeepLogFile($"After native {id}");
-                }
-                finally
-                {
-                    if (uriPtr != IntPtr.Zero)
-                        Marshal.FreeHGlobal(uriPtr);
-                }
-
-                done.Set();
-
-
-            });
-
-            done.WaitOne(); // Wait for the SIP thread to complete the call initiation
-
-
-            if (id < 0)
-            {
-                // PJ_EBUSY or other error
+                SipPhonesHelper.KeepLogFile($"MakeCall rejected: Online={Online}, Registered={IsRegistered}");
                 return null;
             }
 
+            int id = -1;
+            Exception error = null;
+
+            //using var done = new ManualResetEventSlim(false);
+
+            //RunSip(() =>
+            //{
+            //    try
+            //    {
+            //        SipPhonesHelper.KeepLogFile("MakeCall: SIP thread entered");
+
+            //        id = PjWrapperApi.pj_make_call(uri);
+
+            //        SipPhonesHelper.KeepLogFile(                        $"MakeCall: native returned {id}");
+            //    }
+            //    catch (Exception ex)
+            //    {
+            //        error = ex;
+            //        SipPhonesHelper.KeepLogFile(                        $"MakeCall exception: {ex}");
+            //    }
+            //    finally
+            //    {
+            //        done.Set();
+            //    }
+            //});
+            using (var done = new ManualResetEventSlim(false))
+            {
+                RunSip(() =>
+                {
+                    try
+                    {
+                        SipPhonesHelper.KeepLogFile("MakeCall: SIP thread entered");
+
+                        id = PjWrapperApi.pj_make_call(uri);
+
+                        SipPhonesHelper.KeepLogFile($"MakeCall: native returned {id}");
+                    }
+                    catch (Exception ex)
+                    {
+                        error = ex;
+                        SipPhonesHelper.KeepLogFile($"MakeCall exception: {ex}");
+                    }
+                    finally
+                    {
+                        done.Set();
+                    }
+                });
+
+                if (!done.Wait(TimeSpan.FromSeconds(10)))
+                {
+                    SipPhonesHelper.KeepLogFile("MakeCall TIMEOUT: SIP thread did not finish.");
+
+                    return null;
+                }
+            }
+
+            if (error != null || id < 0)
+                return null;
+
             _currentCall = new PJCall(this, id, uri, stream);
             _activeCallId = id;
-            _currentCall.CallAudioMediaStream = stream;
+
             return _currentCall;
         }
+
+        //public ICall MakeCall(string uri, ICallAudioMediaStream stream)
+        //{
+        //    if (!IsRegistered)
+        //        return null;
+
+        //    //int id = PjWrapperApi.pj_make_call(uri);
+        //    int id = -1;
+
+        //    var done = new ManualResetEvent(false);
+
+        //    RunSip(() =>
+        //    {
+        //        ////PjWrapperApi.pj_register_current_thread();
+        //        //id = PjWrapperApi.pj_make_call(uri);
+        //        //done.Set();
+
+
+
+
+        //        SipPhonesHelper.KeepLogFile($"✅ MakeCall on SIP thread: {uri}");
+
+        //        IntPtr uriPtr = IntPtr.Zero;
+
+        //        try
+        //        {
+        //            uriPtr = Marshal.StringToHGlobalAnsi(uri);
+
+        //            SipPhonesHelper.KeepLogFile("Before native");
+
+        //            id = PjWrapperApi.pj_make_call(uri);
+
+        //            SipPhonesHelper.KeepLogFile($"After native {id}");
+        //        }
+        //        finally
+        //        {
+        //            if (uriPtr != IntPtr.Zero)
+        //                Marshal.FreeHGlobal(uriPtr);
+        //        }
+
+        //        done.Set();
+
+
+        //    });
+
+        //    done.WaitOne(); // Wait for the SIP thread to complete the call initiation
+
+
+        //    if (id < 0)
+        //    {
+        //        // PJ_EBUSY or other error
+        //        return null;
+        //    }
+
+        //    _currentCall = new PJCall(this, id, uri, stream);
+        //    _activeCallId = id;
+        //    _currentCall.CallAudioMediaStream = stream;
+        //    return _currentCall;
+        //}
         public void Reject(ICall call)
         {
             if (call != null)

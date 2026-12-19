@@ -259,7 +259,7 @@ namespace CallCRM_Maui
                 var permissions = await App.GraphClient.Me.Calendars[CalendarID].CalendarPermissions.GetAsync();
                 foreach (var perm in permissions.Value)
                 {
-                    (App.Current as App).KeepLogFile($"Role: {perm.Role}, User: {perm.EmailAddress?.Address}");
+                    App.KeepLogFile($"Role: {perm.Role}, User: {perm.EmailAddress?.Address}");
                 }
 
 
@@ -310,11 +310,11 @@ namespace CallCRM_Maui
                     .Events[eventId]
                     .DeleteAsync();
 
-                (App.Current as App).KeepLogFile($"[HOLD] Deleted hold event {eventId}");
+                App.KeepLogFile($"[HOLD] Deleted hold event {eventId}");
             }
             catch (Exception ex)
             {
-                (App.Current as App).KeepLogFile($"[HOLD] Delete failed: {ex}");
+                App.KeepLogFile($"[HOLD] Delete failed: {ex}");
             }
         }
 
@@ -581,7 +581,7 @@ namespace CallCRM_Maui
             catch (Exception ex)
             {
 
-                (App.Current as App).KeepLogFile("[GetFirstAvailable] IsHolidayOrClosedAsync error: " + ex.Message);
+                App.KeepLogFile("[GetFirstAvailable] IsHolidayOrClosedAsync error: " + ex.Message);
                 // In case of error, do not block the day
             }
 
@@ -617,7 +617,7 @@ namespace CallCRM_Maui
         /// </summary>
         public static async Task<(DateTime? SlotTime, int BookedCount)> GetFirstAvailableSlot(DateTime from)
         {
-            (App.Current as App).KeepLogFile($"[GetFirstAvailableSlot] Start search from {from:yyyy-MM-dd HH:mm}");
+            App.KeepLogFile($"[GetFirstAvailableSlot] Start search from {from:yyyy-MM-dd HH:mm}");
             //-----------------------------------------------------------------------
             // 1) Determine calendar to search
             //-----------------------------------------------------------------------
@@ -646,7 +646,7 @@ namespace CallCRM_Maui
             var activeDays = TaskManager.Current.GetActiveDays();
 
 
-            (App.Current as App).KeepLogFile($"In GetavailableSlots for date {from:yyyy-MM-dd HH:mm}");
+            App.KeepLogFile($"In GetavailableSlots for date {from:yyyy-MM-dd HH:mm}");
 
 
             //-----------------------------------------------------------------------
@@ -658,7 +658,7 @@ namespace CallCRM_Maui
 
             while (true) // no daysLookAhead limit anymore
             {
-                (App.Current as App).KeepLogFile($"[GetFirstAvailableSlot] Checking {date:yyyy-MM-dd} (earliestAllowed={earliestAllowed:HH:mm})");
+                App.KeepLogFile($"[GetFirstAvailableSlot] Checking {date:yyyy-MM-dd} (earliestAllowed={earliestAllowed:HH:mm})");
 
                 //-------------------------------------------------------------------
                 // 4a) Skip non-working weekdays
@@ -677,7 +677,7 @@ namespace CallCRM_Maui
                 {
 
 
-                    (App.Current as App).KeepLogFile($"[GetFirstAvailableSlot] {date:yyyy-MM-dd} is holiday/closed → skipping");
+                    App .KeepLogFile($"[GetFirstAvailableSlot] {date:yyyy-MM-dd} is holiday/closed → skipping");
 
                     date = date.AddDays(1);
                     earliestAllowed = date;
@@ -687,11 +687,11 @@ namespace CallCRM_Maui
                 //-------------------------------------------------------------------
                 // 4c) Retrieve time slots for this day from this calendar
                 //-------------------------------------------------------------------
-                (App.Current as App).KeepLogFile($"[Before GetTimeSlots for ] {date} ");
+                App.KeepLogFile($"[Before GetTimeSlots for ] {date} ");
 
                 var slots = await TaskManager.Current.GetTimeSlots(date);
 
-                (App.Current as App).KeepLogFile($"[After GetTimeSlots for ] {date} - {slots?.Count ?? 0} slots");
+                App.KeepLogFile($"[After GetTimeSlots for ] {date} - {slots?.Count ?? 0} slots");
 
                 if (slots != null)
                 {
@@ -981,7 +981,7 @@ namespace CallCRM_Maui
             {
 
 
-                (App.Current as App).KeepLogFile($"No calendar found");
+                App.KeepLogFile($"No calendar found");
 
                 App myApp = (App.Current as App);
                 CalendarID = SipClientSettings.Current.CalendarID;// (await myApp.GetCalendar(this)).Id;
@@ -1056,8 +1056,8 @@ namespace CallCRM_Maui
 
             } while (--slots > 0);
 
-            (App.Current as App).KeepLogFile($"[SLOTS] day={dateTime:yyyy-MM-dd} Hour={Hour} WorkingHours={WorkingHours}");
-            (App.Current as App).KeepLogFile($"[SLOTS] produced={timeSlots.Count}");
+            App.KeepLogFile($"[SLOTS] day={dateTime:yyyy-MM-dd} Hour={Hour} WorkingHours={WorkingHours}");
+            App.KeepLogFile($"[SLOTS] produced={timeSlots.Count}");
 
             return timeSlots;
         }

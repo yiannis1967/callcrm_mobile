@@ -1,0 +1,27 @@
+{
+  "ExtendedData": {
+    "inputs": [
+      "http://localhost/ArionApplicationsStore/AppPolicyInfo.svc"
+    ],
+    "collectionTypes": [
+      "System.Array",
+      "System.Collections.Generic.Dictionary`2"
+    ],
+    "namespaceMappings": [
+      "*, AppPolicyInfoService"
+    ],
+    "references": [
+      "System.CodeDom, {System.CodeDom, 11.0.0}",
+      "System.DirectoryServices, {System.DirectoryServices, 11.0.0}",
+      "System.IO.FileSystem.AccessControl, {System.IO.FileSystem.AccessControl, 5.0.0}",
+      "System.Management, {System.Management, 11.0.0}",
+      "System.Security.AccessControl, {System.Security.AccessControl, 6.0.0}",
+      "System.Security.Principal.Windows, {System.Security.Principal.Windows, 5.0.0}",
+      "System.ServiceModel.NetFramingBase, {System.ServiceModel.NetFramingBase, 8.1.2}",
+      "System.ServiceModel.NetTcp, {System.ServiceModel.NetTcp, 8.1.2}",
+      "System.ServiceModel.Security, {System.ServiceModel.Security, 6.0.0}"
+    ],
+    "targetFramework": "net9.0",
+    "typeReuseMode": "All"
+  }
+}

@@ -460,7 +460,7 @@ namespace CallCRM_Maui
                         var doc = new HtmlAgilityPack.HtmlDocument();
                         doc.LoadHtml(ev.Body.Content);
 
-                        (App.Current as App).KeepLogFile($"ev.Body.Content {ev.Body.Content}");
+                        App.KeepLogFile($"ev.Body.Content {ev.Body.Content}");
 
                         var ptags = doc.DocumentNode.DescendantNodes().Where(x => x.Name == "p" && x.Attributes.Any(y => y.Name == "id" && y.Value == "TaskID")).ToArray();
 

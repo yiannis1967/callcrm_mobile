@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SoftwareLockNet.LoginPage"
+             Title="Sign in">
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="12" MaximumWidthRequest="460">
+            <Label x:Name="SignInLabel" Text="Sign in your account using your credentials or" />
+            <Button x:Name="CreateAccountButton" Text="Create account" Clicked="OnCreateAccountClicked" />
+            <Label Text="Email" />
+            <Entry x:Name="UserName" Keyboard="Email" Placeholder="Email" Unfocused="OnEmailUnfocused" />
+            <Label Text="Password" />
+            <Entry x:Name="Password" IsPassword="True" Placeholder="Password" />
+            <Button x:Name="LoginButton" Text="Sign in" Clicked="OnLoginClicked" />
+            <VerticalStackLayout x:Name="NewUserPanel" IsVisible="False" Spacing="10">
+                <Label Text="Retype password" />
+                <Entry x:Name="ConfirmPassword" IsPassword="True" />
+                <Label Text="Verification code" />
+                <Entry x:Name="ActivationCode" Keyboard="Numeric" />
+                <Button x:Name="NoMailReceived" Text="I haven't received the verification email" IsVisible="False" Clicked="OnResendCodeClicked" />
+                <Label Text="Company" />
+                <Entry x:Name="OrganizationName" />
+                <Label Text="VAT" />
+                <Entry x:Name="Vat" />
+                <Label Text="Address" />
+                <Entry x:Name="Address" />
+                <Button Text="Create account" Clicked="OnRegisterClicked" />
+                <Button Text="Cancel" Clicked="OnExistingAccountClicked" />
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

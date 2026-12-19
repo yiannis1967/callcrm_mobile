@@ -63,12 +63,13 @@
 	  <Compile Remove="NotifyIconViewModel.cs" />
 	</ItemGroup>
 
+  <ItemGroup Condition="'$(TargetFramework)' == 'net9.0-android'">
 
+    <AndroidNativeLibrary
+        Include="D:\CallerIDApp\Android_wrapper\app\build\intermediates\stripped_native_libs\release\stripReleaseDebugSymbols\out\lib\arm64-v8a\libpjwrapper.so"
+        Link="lib\arm64-v8a\libpjwrapper.so" />
 
-
-
-
-
+  </ItemGroup>
 
 
 	<ItemGroup>
@@ -88,48 +89,26 @@
 		<PackageReference Include="Microsoft.Identity.Client.Extensions.Msal" Version="4.92.0" />
 		<PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
 		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="9.0.9" />
+		<PackageReference Include="Microsoft.Owin" Version="4.2.3" />
+		<PackageReference Include="Microsoft.Owin.Hosting" Version="4.2.3" />
 		<PackageReference Include="Microsoft.Recognizers.Text" Version="1.8.13" />
 		<PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
 		<PackageReference Include="Serilog" Version="4.2.0" />
+		<PackageReference Include="Serilog.Sinks.Async" Version="2.1.0" />
+		<PackageReference Include="Serilog.Sinks.File" Version="7.0.0" />
+		<PackageReference Include="System.ServiceModel.Http" Version="8.1.2" />
+		<PackageReference Include="System.ServiceModel.Primitives" Version="8.1.2" />
 	</ItemGroup>
 
 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-	
-
-
-
-
-
-
-
-
-
-
-
-
-
 	<ItemGroup>
-	  <ProjectReference Include="..\..\Commerce2013\IDGenerator\IDGenerator.csproj" />
-	  <ProjectReference Include="..\..\Commerce2013\SoftwareLock\SoftwareLock.csproj" />
 	  <ProjectReference Include="..\CallerIDEntities\CallerIDEntities.csproj" />
 	  <ProjectReference Include="..\CallerIDExtensions\CallerIDExtensions.csproj" />
 	  <ProjectReference Include="..\SipPhones\SipPhones.csproj" />
+	  <ProjectReference Include="..\SoftwareLockNet\SoftwareLockNet.csproj" />
 	</ItemGroup>
 
 	<ItemGroup>
@@ -138,6 +117,8 @@
 	    <Generator></Generator>
 	  </EmbeddedResource>
 	</ItemGroup>
+
+
 
 
 </Project>

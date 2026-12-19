@@ -235,7 +235,7 @@ namespace CallCRM_Maui
                     }
                     catch (Exception error)
                     {
-                        (App.Current as App).KeepLogFile($"{DateTime.Now} - Error in CallNextCommand = {error.Message} - InnerException = {error.InnerException} {Environment.NewLine}");
+                        App.KeepLogFile($"{DateTime.Now} - Error in CallNextCommand = {error.Message} - InnerException = {error.InnerException} {Environment.NewLine}");
 
                     }
 
@@ -289,7 +289,7 @@ namespace CallCRM_Maui
             }
             catch (Exception ex)
             {
-                (App.Current as App).KeepLogFile(ex.ToString());
+                App.KeepLogFile(ex.ToString());
             }
         }
 
@@ -559,7 +559,7 @@ namespace CallCRM_Maui
             }
             catch (Exception ex)
             {
-                (App.Current as App).KeepLogFile(ex.ToString());
+                App.KeepLogFile(ex.ToString());
             }
 
             (Application.Current as App).SignedInUserChanged -= CallingTasksWindow_SignedInUserChanged;
@@ -757,7 +757,7 @@ namespace CallCRM_Maui
 
             string content = await response.Content.ReadAsStringAsync();
 
-            (App.Current as App).KeepLogFile($"TaskCompleted %%%%%%%%%%%%%%%=  {content}");
+            App.KeepLogFile($"TaskCompleted %%%%%%%%%%%%%%%=  {content}");
             return Newtonsoft.Json.JsonConvert.DeserializeObject<List<CallerTask>>(content);
         }
 
@@ -770,7 +770,7 @@ namespace CallCRM_Maui
             response.EnsureSuccessStatusCode();
             string content = await response.Content.ReadAsStringAsync();
 
-            (App.Current as App).KeepLogFile($"SkipTask %%%%%%%%%%%%%%%% {content}");
+            App.KeepLogFile($"SkipTask %%%%%%%%%%%%%%%% {content}");
 
 
             return Newtonsoft.Json.JsonConvert.DeserializeObject<List<CallerTask>>(content);

@@ -21,10 +21,16 @@
         </VerticalStackLayout>
     </Shell.FlyoutHeader>
 
-    <FlyoutItem Title="Home">
+    <!--<FlyoutItem Title="Home">
         <ShellContent
             Title="Home"
             ContentTemplate="{DataTemplate views:MainPage}" />
+    </FlyoutItem>-->
+
+    <FlyoutItem Title="SoftPhone" Route="SoftPhone">
+        <ShellContent
+        Title="SoftPhone"
+        ContentTemplate="{DataTemplate views:SoftPhone}" />
     </FlyoutItem>
 
     <FlyoutItem Title="Settings">
@@ -38,5 +44,18 @@
             Title="Import Contacts"
             ContentTemplate="{DataTemplate views:ImportContacts}" />
     </FlyoutItem>
+
+    <FlyoutItem Title="Tasks">
+        <ShellContent
+            Title="Tasks"
+            ContentTemplate="{DataTemplate views:CallingTasksWindow}" />
+    </FlyoutItem>
+
+    <!--<FlyoutItem Title="Dial">
+        <ShellContent
+            Title="Dial"
+            ContentTemplate="{DataTemplate views:SoftPhone}" />
+    </FlyoutItem>-->
+
 
 </Shell>
