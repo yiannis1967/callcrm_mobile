@@ -365,3 +365,4 @@ FodyWeavers.xsd
 test/
 test1/
 /pjproject-2.13.1/pjsip-apps/src/samples/android_sample/NUL
+/ai.xml
