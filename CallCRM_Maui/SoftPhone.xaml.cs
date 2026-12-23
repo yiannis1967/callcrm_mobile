@@ -6090,6 +6090,8 @@ namespace CallCRM_Maui
 
         public SoftPhoneDisplayMode DisplayMode { get; private set; } = SoftPhoneDisplayMode.Normal;
 
+
+
         //public bool IsTaskSoftPhone => DisplayMode == SoftPhoneDisplayMode.CallingTask;
 
 
