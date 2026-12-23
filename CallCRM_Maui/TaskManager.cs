@@ -7,11 +7,16 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.Linq;
-
-using System.Threading.Tasks;
-using System.Windows;
 using System.Windows.Input;
+using System.Threading.Tasks;
+
+
 using Location = Microsoft.Graph.Models.Location;
+
+using System.Data;
+using System.Data.Entity;
+using System.Data.Entity.Migrations;
+using CallCRM_Maui.Controllers;
 
 
 namespace CallCRM_Maui
@@ -20,17 +25,20 @@ namespace CallCRM_Maui
     {
         public static TaskManager Instance { get; } = new TaskManager();
 
-        static TaskManager _Current;
-        public static TaskManager Current
-        {
-            get
-            {
-                if (_Current == null)
-                    _Current = new TaskManager();
-                return _Current;
+        public static TaskManager Current => Instance;
+        //public static TaskManager Instance { get; } = new TaskManager();
 
-            }
-        }
+        //static TaskManager _Current;
+        //public static TaskManager Current
+        //{
+        //    get
+        //    {
+        //        if (_Current == null)
+        //            _Current = new TaskManager();
+        //        return _Current;
+
+        //    }
+        //}
 
         //public async Task<TimeSlot> GetNextAvailableSlot(DateTime dateTime, TimeSpan timeSpan)
         //{
@@ -677,7 +685,7 @@ namespace CallCRM_Maui
                 {
 
 
-                    App .KeepLogFile($"[GetFirstAvailableSlot] {date:yyyy-MM-dd} is holiday/closed → skipping");
+                    App.KeepLogFile($"[GetFirstAvailableSlot] {date:yyyy-MM-dd} is holiday/closed → skipping");
 
                     date = date.AddDays(1);
                     earliestAllowed = date;
@@ -1061,6 +1069,227 @@ namespace CallCRM_Maui
 
             return timeSlots;
         }
+
+
+        #region Calling Tasks Management
+
+        private const int MaxAssignedCallingTasks = 10;
+
+        // =====================================================
+        // GET PENDING TASKS SUMMARY
+        // =====================================================
+
+        public UserTasksResponse GetPendingTasksSummary()
+        {
+            using (var database = App.database.NewDBContext())
+            {
+                var pending = database.CallerTask
+                    .Where(x => x.CallUID == null);
+
+                return new UserTasksResponse
+                {
+                    Tasks = new List<CallerTask>(),
+
+                    TotalPendingTasks = pending.Count(),
+
+                    FirstPendingTaskDate = pending
+                        .Min(x => (DateTime?)x.DueDate)
+                };
+            }
+        }
+
+
+        // =====================================================
+        // GET AND ASSIGN USER CALLING TASKS
+        // =====================================================
+
+        public List<CallerTask> GetUserCallingTasks(
+            int userId,
+            DateTime selectedDate)
+        {
+            DateTime fromDate = selectedDate.Date;
+            DateTime tillDate = fromDate.AddDays(1);
+
+            using (var database = App.database.NewDBContext())
+            {
+                //using (var transaction = database.Database.BeginTransaction(                    IsolationLevel.Serializable))
+                using (var transaction = ((DbContext)database).Database.BeginTransaction(IsolationLevel.Serializable))
+                {
+                    var user = database.Users
+                        .FirstOrDefault(x => x.Id == userId);
+
+                    if (user == null)
+                        throw new InvalidOperationException("Calling task user not found.");
+
+                    var tasks = database.CallerTask
+                        .Where(x =>
+                            x.User_Id == userId &&
+                            x.CallUID == null &&
+                            x.DueDate >= fromDate &&
+                            x.DueDate < tillDate)
+                        .OrderBy(x => x.ImportDate)
+                        .ThenBy(x => x.Id)
+                        .ToList();
+
+                    int remaining = Math.Max(0, MaxAssignedCallingTasks - tasks.Count);
+
+                    if (remaining > 0)
+                    {
+                        var available = database.CallerTask
+                            .Where(x =>
+                                x.User_Id == null &&
+                                x.CallUID == null &&
+                                x.DueDate >= fromDate &&
+                                x.DueDate < tillDate)
+                            .OrderBy(x => x.ImportDate)
+                            .ThenBy(x => x.Id)
+                            .Take(remaining)
+                            .ToList();
+
+                        foreach (var task in available)
+                        {
+                            task.User_Id = userId;
+                        }
+
+                        database.SaveChanges();
+
+                        tasks.AddRange(available);
+                    }
+
+                    transaction.Commit();
+
+                    return tasks
+                        .OrderBy(x => x.ImportDate)
+                        .ThenBy(x => x.Id)
+                        .ToList();
+                }
+            }
+        }
+
+
+        // =====================================================
+        // COMPLETE CALLING TASK
+        // =====================================================
+
+        public bool CompleteCallingTask(int taskId, string callUid, int userId)
+        {
+            if (string.IsNullOrWhiteSpace(callUid))
+                return false;
+
+            using (var database = App.database.NewDBContext())
+            {
+                //using (var transaction = database.Database.BeginTransaction(                    IsolationLevel.Serializable))
+                using (var transaction = ((DbContext)database).Database.BeginTransaction(IsolationLevel.Serializable))
+                {
+                    var task = database.CallerTask
+                        .FirstOrDefault(x =>
+                            x.Id == taskId &&
+                            x.User_Id == userId &&
+                            x.CallUID == null);
+
+                    if (task == null)
+                        return false;
+
+                    task.CallUID = callUid;
+
+                    database.SaveChanges();
+
+                    transaction.Commit();
+
+                    App.KeepLogFile($"[TASK COMPLETED] Task={taskId}, User={userId}");
+
+                    return true;
+                }
+            }
+        }
+
+
+        // =====================================================
+        // SKIP CALLING TASK
+        // =====================================================
+
+        public bool SkipCallingTask(int taskId, int userId)
+        {
+            using (var database = App.database.NewDBContext())
+            {
+                //using (var transaction = database.Database.BeginTransaction(                    IsolationLevel.Serializable))
+                using (var transaction = ((DbContext)database).Database.BeginTransaction(IsolationLevel.Serializable))
+                {
+                    var task = database.CallerTask
+                        .FirstOrDefault(x =>
+                            x.Id == taskId &&
+                            x.User_Id == userId &&
+                            x.CallUID == null);
+
+                    if (task == null)
+                        return false;
+
+                    DateTime? lastImportDate = database.CallerTask
+                        .Where(x => x.CallUID == null)
+                        .Max(x => (DateTime?)x.ImportDate);
+
+                    DateTime nextPosition =
+                        lastImportDate.HasValue
+                            ? lastImportDate.Value.AddSeconds(30)
+                            : DateTime.UtcNow.AddSeconds(30);
+
+                    task.ImportDate = nextPosition;
+
+                    task.User_Id = null;
+
+                    database.SaveChanges();
+
+                    transaction.Commit();
+
+                    App.KeepLogFile($"[TASK SKIPPED] Task={taskId}, User={userId}");
+
+                    return true;
+                }
+            }
+        }
+
+
+        // =====================================================
+        // RELEASE USER CALLING TASKS
+        // =====================================================
+
+        public void ReleaseCallingTasks(int userId)
+        {
+            using (var database = App.database.NewDBContext())
+            {
+                //using (var transaction = database.Database.BeginTransaction(                    IsolationLevel.Serializable))
+                using (var transaction = ((DbContext)database).Database.BeginTransaction(IsolationLevel.Serializable))
+                {
+                    var tasks = database.CallerTask
+                        .Where(x =>
+                            x.User_Id == userId &&
+                            x.CallUID == null)
+                        .ToList();
+
+                    foreach (var task in tasks)
+                    {
+                        task.User_Id = null;
+                    }
+
+                    database.SaveChanges();
+
+                    transaction.Commit();
+
+                    App.KeepLogFile($"[TASKS RELEASED] User={userId}, Count={tasks.Count}");
+                }
+            }
+        }
+
+        #endregion
+
+
+
+
+
+
+
+
+
 
     }
 

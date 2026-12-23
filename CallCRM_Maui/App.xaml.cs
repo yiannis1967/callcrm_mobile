@@ -527,16 +527,17 @@ namespace CallCRM_Maui
                 OfficeAccount = null;
             }
         }
+
         public async Task SignInUser()
         {
             try
             {
-                // Microsoft authentication only.
+                // Microsoft authentication.
                 if (OfficeAccount == null)
                 {
                     if (App.PublicClientApp == null)
                     {
-                        KeepLogFile("Microsoft authentication is not configured.");
+                        KeepLogFile("[AUTH] Microsoft authentication is not configured.");
                         return;
                     }
 
@@ -544,7 +545,7 @@ namespace CallCRM_Maui
 
                     if (result == null)
                     {
-                        KeepLogFile("Microsoft authentication cancelled.");
+                        KeepLogFile("[AUTH] Microsoft authentication cancelled.");
                         return;
                     }
 
@@ -554,25 +555,110 @@ namespace CallCRM_Maui
                 if (OfficeAccount == null)
                     return;
 
-                KeepLogFile($"Microsoft user authenticated: {OfficeAccount.Username}");
+                KeepLogFile($"[AUTH] Microsoft user authenticated: {OfficeAccount.Username}");
 
-                // Local server authentication temporarily disabled.
-                // No HTTP requests to IPLocalServerForCalls.
-                // No local SignIn or SignUp requests.
+                // Find the corresponding application user.
+                if (App.database == null)
+                    throw new InvalidOperationException("Application database is not initialized.");
 
-                // IMPORTANT:
-                // SignedInUser and CurrentUser are not populated here.
-                // Continue with functionality that only requires OfficeAccount.
+                string username = OfficeAccount.Username;
 
-                KeepLogFile("Microsoft authentication completed.");
+                using (var db = App.database.NewDBContext())
+                {
+                    var user = db.Users
+                        .FirstOrDefault(x => x.UserName == username);
 
+                    if (user == null)
+                    {
+                        CurrentUser = null;
+                        SignedInUser = null;
+
+                        KeepLogFile($"[AUTH] User not found in database: {username}");
+
+                        SignedInUserChanged?.Invoke(null);
+                        return;
+                    }
+
+                    CurrentUser = user;
+
+                    SignedInUser = new SignedInUserData
+                    {
+                        UserID = user.Id.ToString(),
+                        UserName = user.UserName
+                    };
+                }
+
+                // Application authentication completed.
+                OnUserAuthenticated();
+
+                // Notify all subscribed windows.
+                SignedInUserChanged?.Invoke(SignedInUser);
+
+                KeepLogFile($"[AUTH] Application user initialized: " + $"{SignedInUser.UserName}, ID={SignedInUser.UserID}");
             }
             catch (Exception ex)
             {
-                KeepLogFile($"SignInUser error: {ex}");
+                KeepLogFile($"[AUTH ERROR] {ex}");
                 throw;
             }
         }
+
+        //public async Task SignInUser()
+        //{
+        //    try
+        //    {
+        //        // Microsoft authentication only.
+        //        if (OfficeAccount == null)
+        //        {
+        //            if (App.PublicClientApp == null)
+        //            {
+        //                KeepLogFile("Microsoft authentication is not configured.");
+        //                return;
+        //            }
+
+        //            var result = await GetTokenAsync(scopes);
+
+        //            if (result == null)
+        //            {
+        //                KeepLogFile("Microsoft authentication cancelled.");
+        //                return;
+        //            }
+
+        //            OfficeAccount = result.Account;
+        //        }
+
+        //        if (OfficeAccount == null)
+        //            return;
+
+        //        KeepLogFile($"Microsoft user authenticated: {OfficeAccount.Username}");
+
+        //        // Local server authentication temporarily disabled.
+        //        // No HTTP requests to IPLocalServerForCalls.
+        //        // No local SignIn or SignUp requests.
+
+        //        // IMPORTANT:
+        //        // SignedInUser and CurrentUser are not populated here.
+        //        // Continue with functionality that only requires OfficeAccount.
+
+        //        var user = await SignInUser(OfficeAccount.Username, OfficeAccount.HomeAccountId.ObjectId);
+
+        //        if (user?.UserID == null)
+        //        {
+        //            KeepLogFile("[AUTH] Application user authentication failed.");
+        //            return;
+        //        }
+
+        //        OnUserAuthenticated();
+
+        //        KeepLogFile($"[AUTH] Application user authenticated: {user.UserID}");
+
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        KeepLogFile($"SignInUser error: {ex}");
+        //        throw;
+        //    }
+        //}
         //public async Task SignInUser()
         //{
 
@@ -1597,6 +1683,27 @@ namespace CallCRM_Maui
         }
 
         public PjSipPhone SIPPhone { get; private set; }
+
+        public SoftPhone MainSoftPhone { get; private set; }
+
+        public void RegisterMainSoftPhone(SoftPhone phone)
+        {
+            if (phone == null)
+                return;
+
+            if (phone.DisplayMode != SoftPhoneDisplayMode.Normal)
+                return;
+
+            if (MainSoftPhone != null)
+                return;
+
+            MainSoftPhone = phone;
+
+            if (CurrentSoftPhone == null)
+                CurrentSoftPhone = phone;
+
+            KeepLogFile($"[MAIN SOFTPHONE] Registered: {phone.GetHashCode()}");
+        }
         public SoftPhone CurrentSoftPhone { get; set; }
         public SoftPhone CloseWindowOnHungUp { get; private set; }
         public async Task<CallerIDEntities.CallerTask> GetTaakForIncommingCall(string callingNumber)
@@ -2082,47 +2189,201 @@ namespace CallCRM_Maui
             SIPPhone_AnswerCall(call);
         }
 
-
-        private void SIPPhone_AnswerCall(ICall arg)
+        private void SIPPhone_AnswerCall(ICall call)
         {
-
-            KeepLogFile($"[TRACE] CallAnswered event received. CallID={arg.CallID}");
+            if (call == null)
+                return;
 
             MainThread.BeginInvokeOnMainThread(() =>
             {
-                if (CurrentSoftPhone == null)
+                var phone = GetCallSoftPhone(call);
+
+                if (phone == null)
                 {
-                    KeepLogFile($"[TRACE] No active SoftPhone");
+                    KeepLogFile($"[ANSWER] No registered SoftPhone for {call.CallID}");
                     return;
                 }
 
-                KeepLogFile($"[TRACE] Forwarding CallAnswered to active SoftPhone");
+                KeepLogFile($"[ANSWER] CallID={call.CallID}, Phone={phone.GetHashCode()}");
 
-                CurrentSoftPhone.CallAnswered(arg);
+                phone.CallAnswered(call);
             });
-
-
-            //_ = Dispatcher.Dispatch(new Action(() =>
-            //{
-            //    KeepLogFile($"[TRACE] MainWindow={Application.Current.MainWindow?.GetType().Name}");
-            //    if (Application.Current.MainWindow is CallCRM_Maui.SoftPhone)
-            //        (Application.Current.MainWindow as CallCRM_Maui.SoftPhone).CallAnswered(arg);
-
-            //}));
-
-
-            //return true;
         }
+
+        //private void SIPPhone_AnswerCall(ICall arg)
+        //{
+
+        //    KeepLogFile($"[TRACE] CallAnswered event received. CallID={arg.CallID}");
+
+        //    MainThread.BeginInvokeOnMainThread(() =>
+        //    {
+        //        if (CurrentSoftPhone == null)
+        //        {
+        //            KeepLogFile($"[TRACE] No active SoftPhone");
+        //            return;
+        //        }
+
+        //        KeepLogFile($"[TRACE] Forwarding CallAnswered to active SoftPhone");
+
+        //        CurrentSoftPhone.CallAnswered(arg);
+        //    });
+
+
+        //    //_ = Dispatcher.Dispatch(new Action(() =>
+        //    //{
+        //    //    KeepLogFile($"[TRACE] MainWindow={Application.Current.MainWindow?.GetType().Name}");
+        //    //    if (Application.Current.MainWindow is CallCRM_Maui.SoftPhone)
+        //    //        (Application.Current.MainWindow as CallCRM_Maui.SoftPhone).CallAnswered(arg);
+
+        //    //}));
+
+
+        //    //return true;
+        //}
         public static CallsHistory CallsHistory { get; } = new CallsHistory();
 
 
         public ICall _activeCall;
-        Dictionary<string, CallCRM_Maui.SoftPhone> ActiveCalls = new Dictionary<string, CallCRM_Maui.SoftPhone>();
+        //Dictionary<string, CallCRM_Maui.SoftPhone> ActiveCalls = new Dictionary<string, CallCRM_Maui.SoftPhone>();
+
+        private readonly ConcurrentDictionary<string, SoftPhone> ActiveCalls = new ConcurrentDictionary<string, SoftPhone>();
+
+        private readonly ConcurrentDictionary<string, SoftPhone> ProcessingCalls = new ConcurrentDictionary<string, SoftPhone>();
+
+        public void RegisterActiveCall(ICall call, SoftPhone phone)
+        {
+            if (call == null || phone == null)
+                return;
+
+            string id = call.CallID.ToString();
+
+            ActiveCalls[id] = phone;
+
+            KeepLogFile(
+                $"[CALL REGISTER] CallID={id}, Phone={phone.GetHashCode()}");
+        }
+
+        public SoftPhone GetCallSoftPhone(ICall call)
+        {
+            if (call == null)
+                return null;
+
+            ActiveCalls.TryGetValue(call.CallID.ToString(), out var phone);
+
+            return phone;
+        }
+
+        public void MoveCallToProcessing(ICall call)
+        {
+            if (call == null)
+                return;
+
+            string id = call.CallID.ToString();
+
+            if (ActiveCalls.TryRemove(id, out var phone))
+            {
+                ProcessingCalls[id] = phone;
+
+                KeepLogFile($"[CALL PROCESSING] CallID={id}");
+            }
+        }
+
+        public void FinishCallProcessing(ICall call)
+        {
+            if (call == null)
+                return;
+
+            string id = call.CallID.ToString();
+
+            ProcessingCalls.TryRemove(id, out _);
+
+            KeepLogFile($"[CALL FINISHED] CallID={id}");
+        }
+        public async Task DismissTemporarySoftPhoneAsync(SoftPhone phone)
+        {
+            if (phone == null || phone.DisplayMode != SoftPhoneDisplayMode.CallingTask)
+                return;
+
+            await RequestSoftPhoneDismissalAsync(phone);
+        }
+
+        //public async Task DismissTemporarySoftPhoneAsync(SoftPhone phone)
+        //{
+        //    if (phone == null || !phone.IsTemporarySoftPhone)
+        //        return;
+
+        //    await MainThread.InvokeOnMainThreadAsync(async () =>
+        //    {
+        //        await _temporaryNavigationLock.WaitAsync();
+
+        //        try
+        //        {
+        //            _pendingTemporaryDismissals.Add(phone);
+
+        //            var navigation = Application.Current.MainPage.Navigation;
+
+        //            while (navigation.ModalStack.Count > 0)
+        //            {
+        //                var top = navigation.ModalStack.LastOrDefault()
+        //                    as SoftPhone;
+
+        //                if (top == null ||                            !_pendingTemporaryDismissals.Contains(top))
+        //                {
+        //                    break;
+        //                }
+
+        //                _pendingTemporaryDismissals.Remove(top);
+
+        //                await navigation.PopModalAsync();
+
+        //                if (CurrentSoftPhone == top)
+        //                    CurrentSoftPhone = top.PreviousSoftPhone;
+
+        //                top.NotifyTemporaryPageDismissed();
+
+        //                KeepLogFile(                            $"[TEMP PHONE DISMISSED] {top.GetHashCode()}");
+        //            }
+        //        }
+        //        catch (Exception ex)
+        //        {
+        //            KeepLogFile($"[TEMP NAVIGATION ERROR] {ex}");
+        //        }
+        //        finally
+        //        {
+        //            _temporaryNavigationLock.Release();
+        //        }
+        //    });
+        //}
+
+        //public async Task DismissTemporarySoftPhoneAsync(SoftPhone phone)
+        //{
+        //    if (phone == null || !phone.IsTemporarySoftPhone)
+        //        return;
+
+        //    await MainThread.InvokeOnMainThreadAsync(async () =>
+        //    {
+        //        var navigation = Application.Current.MainPage.Navigation;
+
+        //        if (navigation.ModalStack.LastOrDefault() != phone)
+        //        {
+        //            KeepLogFile($"[TEMP PHONE] Not topmost: {phone.GetHashCode()}");
+
+        //            return;
+        //        }
+
+        //        await navigation.PopModalAsync();
+
+        //        if (CurrentSoftPhone == phone)
+        //            CurrentSoftPhone = phone.PreviousSoftPhone;
+
+        //        KeepLogFile(
+        //            $"[TEMP PHONE] Dismissed: {phone.GetHashCode()}");
+        //    });
+        //}
+
 
         private void SIPPhone_IncomingCall(ICall call)
         {
-            KeepLogFile($"[INCOMING] CallID={call?.CallID}");
-
             if (call == null)
                 return;
 
@@ -2133,20 +2394,52 @@ namespace CallCRM_Maui
                     string raw = call.CallNumber ?? "";
                     string phone = Regex.Match(raw, @"\d+").Value;
 
-                    _activeCall = call;
+                    KeepLogFile($"[INCOMING] CallID={call.CallID}, Phone={phone}");
 
-                    var softPhone = CurrentSoftPhone;
+                    // Prevent duplicate handling.
+                    if (GetCallSoftPhone(call) != null)
+                        return;
 
-                    if (softPhone == null)
+                    SoftPhone target = CurrentSoftPhone;
+
+                    // Phase 1: Only one active call is supported.
+                    bool occupied = ActiveCalls.Values.Any() || ProcessingCalls.Values.Any();
+
+                    if (occupied)
                     {
-                        KeepLogFile("[INCOMING] SoftPhone not available");
+                        KeepLogFile($"[INCOMING] Additional call {call.CallID} " +
+                            "received while another call is active or processing.");
+
+                        // TODO: Implement SIP busy/reject handling.
+                        // Do not create another SoftPhone.
                         return;
                     }
 
-                    KeepLogFile(
-                        $"[INCOMING] Updating existing SoftPhone: {phone}");
+                    // No SoftPhone available.
+                    if (target == null)
+                    {
+                        KeepLogFile("[INCOMING] No SoftPhone available.");
 
-                    softPhone.SetIncomingCall(call, phone);
+                        return;
+                    }
+
+                    // Do not reuse a CallingTask SoftPhone.
+                    if (target.DisplayMode ==
+                        SoftPhoneDisplayMode.CallingTask)
+                    {
+                        KeepLogFile("[INCOMING] CallingTask SoftPhone is open.");
+
+                        return;
+                    }
+
+                    // Reuse the existing Main SoftPhone.
+                    _activeCall = call;
+
+                    target.SetIncomingCall(call, phone);
+
+                    RegisterActiveCall(call, target);
+
+                    KeepLogFile($"[INCOMING] Reusing Main SoftPhone " + $"{target.GetHashCode()}");
                 }
                 catch (Exception ex)
                 {
@@ -2154,6 +2447,115 @@ namespace CallCRM_Maui
                 }
             });
         }
+
+        //private void SIPPhone_IncomingCall(ICall call)
+        //{
+        //    if (call == null)
+        //        return;
+
+        //    MainThread.BeginInvokeOnMainThread(async () =>
+        //    {
+        //        try
+        //        {
+        //            string raw = call.CallNumber ?? "";
+        //            string phone = Regex.Match(raw, @"\d+").Value;
+
+        //            _activeCall = call;
+
+        //            KeepLogFile($"[INCOMING] CallID={call.CallID}, Phone={phone}");
+
+        //            // Prevent duplicate handling of the same SIP call.
+        //            if (GetCallSoftPhone(call) != null)
+        //            {
+        //                KeepLogFile($"[INCOMING] Already registered: {call.CallID}");
+        //                return;
+        //            }
+
+        //            SoftPhone target = CurrentSoftPhone;
+
+        //            // An existing registered call means this SoftPhone
+        //            // cannot be reused for the incoming call.
+        //            bool occupied = target != null && ActiveCalls.Values.Any(p => ReferenceEquals(p, target)) || ProcessingCalls.Values.Any(p => ReferenceEquals(p, target));
+
+        //            if (target == null || occupied)
+        //            {
+        //                // Create a separate instance for the new call.
+        //                //target = new SoftPhone();
+
+        //                SoftPhone previous = CurrentSoftPhone;
+
+        //                target = new SoftPhone
+        //                {
+        //                    IsTemporarySoftPhone = true,
+        //                    PreviousSoftPhone = previous
+        //                };
+
+
+
+
+        //                KeepLogFile($"[INCOMING] Created temporary SoftPhone {target.GetHashCode()}");
+
+        //                // The constructor sets CurrentSoftPhone.
+        //                // This instance becomes the visible call interface.
+        //                CurrentSoftPhone = target;
+
+        //                target.SetIncomingCall(call, phone);
+        //                RegisterActiveCall(call, target);
+
+        //                await Application.Current.MainPage.Navigation
+        //                    .PushModalAsync(target);
+        //            }
+        //            else
+        //            {
+        //                // Reuse the existing idle SoftPhone.
+        //                target.SetIncomingCall(call, phone);
+        //                RegisterActiveCall(call, target);
+
+        //                KeepLogFile($"[INCOMING] Reusing SoftPhone {target.GetHashCode()}");
+        //            }
+        //        }
+        //        catch (Exception ex)
+        //        {
+        //            KeepLogFile($"[INCOMING ERROR] {ex}");
+        //        }
+        //    });
+        //}
+
+        //private void SIPPhone_IncomingCall(ICall call)
+        //{
+        //    KeepLogFile($"[INCOMING] CallID={call?.CallID}");
+
+        //    if (call == null)
+        //        return;
+
+        //    MainThread.BeginInvokeOnMainThread(() =>
+        //    {
+        //        try
+        //        {
+        //            string raw = call.CallNumber ?? "";
+        //            string phone = Regex.Match(raw, @"\d+").Value;
+
+        //            _activeCall = call;
+
+        //            var softPhone = CurrentSoftPhone;
+
+        //            if (softPhone == null)
+        //            {
+        //                KeepLogFile("[INCOMING] SoftPhone not available");
+        //                return;
+        //            }
+
+        //            KeepLogFile(
+        //                $"[INCOMING] Updating existing SoftPhone: {phone}");
+
+        //            softPhone.SetIncomingCall(call, phone);
+        //        }
+        //        catch (Exception ex)
+        //        {
+        //            KeepLogFile($"[INCOMING ERROR] {ex}");
+        //        }
+        //    });
+        //}
 
         //private void SIPPhone_IncomingCall(ICall call)
         //{
@@ -2182,75 +2584,161 @@ namespace CallCRM_Maui
 
         private void SIPPhone_EndOfCall(ICall call)
         {
-
             if (call == null)
                 return;
-            KeepLogFile($"[TRACE] EndOfCall callId={call.CallID}");
-
-            if (ActiveCalls.Remove(call.CallID.ToString()))
-            {
-                KeepLogFile($"[TRACE] Removed call {call.CallID} from ActiveCalls");
-            }
-            else
-            {
-                KeepLogFile($"[TRACE] Call {call.CallID} NOT found in ActiveCalls");
-            }
-
 
             MainThread.BeginInvokeOnMainThread(() =>
             {
-                var softPhone = CurrentSoftPhone;
+                var phone = GetCallSoftPhone(call);
 
-                if (softPhone == null)
+                if (phone == null)
                 {
-                    KeepLogFile("[APP CALL ENDED] SoftPhone is null");
+                    KeepLogFile($"[END] No registered SoftPhone for {call.CallID}");
                     return;
                 }
 
-                KeepLogFile($"[APP CALL ENDED] CallID={call.CallID}, " + $"SoftPhoneCallID={softPhone.SipCall?.CallID}");
+                KeepLogFile($"[END] CallID={call.CallID}, Phone={phone.GetHashCode()}");
 
-                if (softPhone.SipCall?.CallID == call.CallID)
-                {
-                    softPhone.HandleCallEnded(call);
-                }
-                //if (CurrentSoftPhone?.SipCall?.CallID == call.CallID)
-                //{
-                //    CurrentSoftPhone.ResetCallUI();
-                //}
+                MoveCallToProcessing(call);
+
+                phone.HandleCallEnded(call);
             });
-
-            //_ = Dispatcher.BeginInvoke(new Action(() =>
-            //{ /* Your code here */
-
-            //    //if (!SipClientSettings.Current.KeepPopupOpen)
-            //    //{
-            //    if (Application.Current.MainWindow != null)
-            //    {
-            //        if (Application.Current.MainWindow == CloseWindowOnHungUp)
-            //        {
-            //            if (CloseWindowOnHungUp?.IncommingCall?.Αnswered == false)
-            //            {
-
-            //                Application.Current.MainWindow.Close();
-            //                Application.Current.MainWindow = null;
-            //                CloseWindowOnHungUp = null;
-            //            }
-            //        }
-            //        if (Application.Current.MainWindow is CallerIDClient.SoftPhone)
-            //        {
-
-
-
-            //            (Application.Current.MainWindow as CallerIDClient.SoftPhone).CallEnded(arg);
-            //            //(App.Current as App).CurrentSoftPhone = null;
-            //            //OpenNextQueuedCall();
-            //        }
-            //    }
-            //    //}
-            //}));
-            //return true;
-
         }
+
+        private readonly HashSet<SoftPhone> _pendingSoftPhoneDismissals = new HashSet<SoftPhone>();
+
+        private readonly SemaphoreSlim _temporaryNavigationLock = new SemaphoreSlim(1, 1);
+
+        public async Task RequestSoftPhoneDismissalAsync(SoftPhone phone)
+        {
+            if (phone == null || phone.DisplayMode != SoftPhoneDisplayMode.CallingTask)
+                return;
+
+            await MainThread.InvokeOnMainThreadAsync(async () =>
+            {
+                await _temporaryNavigationLock.WaitAsync();
+
+                try
+                {
+                    var navigation = Application.Current.MainPage.Navigation;
+
+                    _pendingSoftPhoneDismissals.Add(phone);
+
+                    while (navigation.ModalStack.Count > 0)
+                    {
+                        var top = navigation.ModalStack.LastOrDefault()
+                            as SoftPhone;
+
+                        if (top == null)
+                            break;
+
+                        if (!_pendingSoftPhoneDismissals.Contains(top))
+                            break;
+
+                        await navigation.PopModalAsync();
+
+                        _pendingSoftPhoneDismissals.Remove(top);
+                        if (CurrentSoftPhone == top)
+                        {
+                            CurrentSoftPhone = top.PreviousSoftPhone ?? MainSoftPhone;
+                        }
+
+                        KeepLogFile(
+                            $"[SOFTPHONE RESTORED] " +
+                            $"Current={CurrentSoftPhone?.GetHashCode()}, " +
+                            $"Main={MainSoftPhone?.GetHashCode()}");
+                        //if (CurrentSoftPhone == top)
+                        //    CurrentSoftPhone = top.PreviousSoftPhone;
+
+                        //if (top.IsTemporarySoftPhone)
+                        top.NotifyTemporaryPageDismissed();
+
+                        KeepLogFile(
+                            $"[NAVIGATION] Dismissed SoftPhone {top.GetHashCode()}");
+                    }
+                }
+                catch (Exception ex)
+                {
+                    KeepLogFile($"[NAVIGATION ERROR] {ex}");
+                }
+                finally
+                {
+                    _temporaryNavigationLock.Release();
+                }
+            });
+        }
+
+        //private void SIPPhone_EndOfCall(ICall call)
+        //{
+
+        //    if (call == null)
+        //        return;
+        //    KeepLogFile($"[TRACE] EndOfCall callId={call.CallID}");
+
+        //    if (ActiveCalls.Remove(call.CallID.ToString()))
+        //    {
+        //        KeepLogFile($"[TRACE] Removed call {call.CallID} from ActiveCalls");
+        //    }
+        //    else
+        //    {
+        //        KeepLogFile($"[TRACE] Call {call.CallID} NOT found in ActiveCalls");
+        //    }
+
+
+        //    MainThread.BeginInvokeOnMainThread(() =>
+        //    {
+        //        var softPhone = CurrentSoftPhone;
+
+        //        if (softPhone == null)
+        //        {
+        //            KeepLogFile("[APP CALL ENDED] SoftPhone is null");
+        //            return;
+        //        }
+
+        //        KeepLogFile($"[APP CALL ENDED] CallID={call.CallID}, " + $"SoftPhoneCallID={softPhone.SipCall?.CallID}");
+
+        //        if (softPhone.SipCall?.CallID == call.CallID)
+        //        {
+        //            softPhone.HandleCallEnded(call);
+        //        }
+        //        //if (CurrentSoftPhone?.SipCall?.CallID == call.CallID)
+        //        //{
+        //        //    CurrentSoftPhone.ResetCallUI();
+        //        //}
+        //    });
+
+        //    //_ = Dispatcher.BeginInvoke(new Action(() =>
+        //    //{ /* Your code here */
+
+        //    //    //if (!SipClientSettings.Current.KeepPopupOpen)
+        //    //    //{
+        //    //    if (Application.Current.MainWindow != null)
+        //    //    {
+        //    //        if (Application.Current.MainWindow == CloseWindowOnHungUp)
+        //    //        {
+        //    //            if (CloseWindowOnHungUp?.IncommingCall?.Αnswered == false)
+        //    //            {
+
+        //    //                Application.Current.MainWindow.Close();
+        //    //                Application.Current.MainWindow = null;
+        //    //                CloseWindowOnHungUp = null;
+        //    //            }
+        //    //        }
+        //    //        if (Application.Current.MainWindow is CallerIDClient.SoftPhone)
+        //    //        {
+
+
+
+        //    //            (Application.Current.MainWindow as CallerIDClient.SoftPhone).CallEnded(arg);
+        //    //            //(App.Current as App).CurrentSoftPhone = null;
+        //    //            //OpenNextQueuedCall();
+        //    //        }
+        //    //    }
+        //    //    //}
+        //    //}));
+        //    //return true;
+
+        //}
 
 
         private readonly TaskCompletionSource<bool> _startupCompletion = new(TaskCreationOptions.RunContinuationsAsynchronously);

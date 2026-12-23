@@ -198,9 +198,50 @@
         </Border>-->
 
         <!-- Footer -->
+        <!-- Footer -->
 
+        <Grid Grid.Row="2"
+      ColumnDefinitions="*,Auto,Auto"
+      ColumnSpacing="10"
+      Padding="0,10,0,0">
 
-        <Grid Grid.Row="2" ColumnDefinitions="*,Auto">
+            <!-- Pending tasks information -->
+            <Label Grid.Column="0"
+           Text="{Binding PendingTasksText}"
+           VerticalOptions="Center"
+           HorizontalOptions="Start"
+           TextColor="#666"
+           FontSize="13"
+           FontAttributes="Bold"
+           Margin="10,0,0,0"
+           LineBreakMode="TailTruncation"/>
+
+            <!-- EXIT BUTTON -->
+            <Button Grid.Column="1"
+            x:Name="ExitButton"
+            Text="Exit"
+            Clicked="ExitButton_Clicked"
+            WidthRequest="100"
+            HeightRequest="42"
+            FontAttributes="Bold"
+            TextColor="White"
+            BackgroundColor="#64748B"
+            CornerRadius="10"/>
+
+            <!-- CALL BUTTON -->
+            <Button Grid.Column="2"
+            WidthRequest="180"
+            HeightRequest="42"
+            Command="{Binding CallNextCommand}"
+            Text="{x:Static resources:Resource.SipPhoneCall}"
+            FontAttributes="Bold"
+            TextColor="White"
+            BackgroundColor="#0D6EFD"
+            CornerRadius="10"/>
+
+        </Grid>
+
+        <!--<Grid Grid.Row="2" ColumnDefinitions="*,Auto">
 
             <Label Grid.Column="0"
            Text="{Binding PendingTasksText}"
@@ -222,7 +263,7 @@
             CornerRadius="10"
             HorizontalOptions="End" />
 
-        </Grid>
+        </Grid>-->
 
 
         <!--<Grid Grid.Row="2">

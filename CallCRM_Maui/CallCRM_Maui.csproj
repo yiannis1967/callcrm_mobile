@@ -65,12 +65,11 @@
 
   <ItemGroup Condition="'$(TargetFramework)' == 'net9.0-android'">
 
-    <AndroidNativeLibrary
-        Include="D:\CallerIDApp\Android_wrapper\app\build\intermediates\stripped_native_libs\release\stripReleaseDebugSymbols\out\lib\arm64-v8a\libpjwrapper.so"
-        Link="lib\arm64-v8a\libpjwrapper.so" />
+    <AndroidNativeLibrary Include="D:\CallerIDApp\Android_wrapper\app\build\intermediates\stripped_native_libs\release\stripReleaseDebugSymbols\out\lib\arm64-v8a\libpjwrapper.so" Link="lib\arm64-v8a\libpjwrapper.so" />
 
   </ItemGroup>
 
+ 
 
 	<ItemGroup>
 		<PackageReference Include="Azure.Identity" Version="1.17.1" />

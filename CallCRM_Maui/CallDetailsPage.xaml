@@ -1,0 +1,69 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="CallCRM_Maui.CallDetailsPage"
+    Title="Call Details"
+    BackgroundColor="#F3F6FB">
+
+    <Grid Padding="20"
+          RowDefinitions="Auto,*,Auto"
+          RowSpacing="15">
+
+        <Label
+            Text="Call Details"
+            FontSize="22"
+            FontAttributes="Bold"
+            TextColor="#183153"/>
+
+        <ScrollView Grid.Row="1">
+
+            <VerticalStackLayout Spacing="15">
+
+                <Label Text="{Binding CallDateText}"
+                       FontSize="16"
+                       FontAttributes="Bold"
+                       TextColor="#243247"/>
+
+                <Label Text="{Binding CallingNumber, StringFormat='Number: {0}'}"
+                       FontSize="14"/>
+
+                <Label Text="{Binding UserName, StringFormat='Agent: {0}'}"
+                       FontSize="14"/>
+
+                <Label Text="Notes"
+                       FontAttributes="Bold"
+                       FontSize="15"/>
+
+                <Label Text="{Binding Notes}"
+                       FontSize="14"
+                       LineBreakMode="WordWrap"/>
+
+                <Label Text="AI Summary"
+                       FontAttributes="Bold"
+                       FontSize="15"/>
+
+                <Label Text="{Binding Summary}"
+                       FontSize="14"
+                       LineBreakMode="WordWrap"/>
+
+                <Label Text="Callback required"
+                       IsVisible="{Binding CallBack}"
+                       TextColor="#D97706"
+                       FontAttributes="Bold"/>
+
+            </VerticalStackLayout>
+
+        </ScrollView>
+
+        <Button Grid.Row="2"
+                Text="Close"
+                Clicked="Close_Clicked"
+                BackgroundColor="#2563EB"
+                TextColor="White"
+                CornerRadius="10"/>
+
+    </Grid>
+
+</ContentPage>

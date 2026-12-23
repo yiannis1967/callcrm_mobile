@@ -33,7 +33,9 @@ namespace CallCRM_Maui
             //};
 
             //Closed += OnCallingTasksWindowClosed;
-            CallerTasks = new List<CallerTask>(); // callerTasks.OrderBy(x => x.ImportDate).ToList();
+            //CallerTasks = new List<CallerTask>(); // callerTasks.OrderBy(x => x.ImportDate).ToList();
+
+
 
             //Loaded += CallingTasksWindow_Loaded;
 
@@ -107,148 +109,367 @@ namespace CallCRM_Maui
 
                 }
             };
-
             CallNextCommand = new DelegateCommand
             {
                 CanExecuteFunc = () => true,
+
                 CommandAction = async (cmdParam) =>
                 {
-
                     try
                     {
-                        var row = DataView.Table.Rows.OfType<DataRow>().FirstOrDefault();
-                        var callingTask = CallerTasks.Where(x => x.tag == row).FirstOrDefault();
+                        var callingTask = CallerTasks.FirstOrDefault();
 
-
-                        //      CallerIDEntities.CallingPerson tt;
-
-                        CallingPerson contact = GetCallingTaskContact(callingTask);
-                        //var softPhoneWindow = new SoftPhone(callingTask, contact);
-
-
-                        //softPhoneWindow.Owner = this;
-                        //softPhoneWindow.WindowStartupLocation = WindowStartupLocation.CenterOwner;
-                        //softPhoneWindow.ShowDialog();
-                        await Navigation.PushModalAsync(new SoftPhone(callingTask, contact));
-
-                        var page = new SoftPhone(callingTask, contact);
-
-                        await Navigation.PushModalAsync(page);
-
-                        //var result = await page.WaitForResultAsync();
-
-
-                        //                        if (softPhoneWindow.DialogResult == true)
-                        //if (result)
-                        {
-                            List<CallerTask> callerTasks = null;
-
-                            callingTask.CallUID = page.IncommingCall?.CallEntity?.CallUID;
-
-                            if (!string.IsNullOrWhiteSpace(page.IncommingCall?.CallEntity.Notes))
-                                callerTasks = await TaskCompleted(callingTask.Id, callingTask.CallUID);
-                            else
-                                callerTasks = await SkipTask(callingTask.Id);
-
-
-                            await ReloadSelectedDateTasks();
+                        if (callingTask == null)
                             return;
 
-                            //CallerTasks.Remove(callingTask);
-
-                            //if (callerTasks != null)
-                            //{
-
-
-                            //    var loadedIds = CallerTasks.Select(y => y.Id).ToList();
-                            //    var newTasks = callerTasks.Where(x => !loadedIds.Contains(x.Id)).ToList();
-
-                            //    CallerTasks.Where(x => !callerTasks.Any(y => x.Id == y.Id)).ToList().ForEach(
-                            //        x => CallerTasks.Remove(x)
-                            //        );
-
-                            //    CallerTasks.AddRange(newTasks);
-
-                            //    DataView = GetCallerTasksDataView();
-                            //    PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(PendingTasksText)));
-                            //    PropertyChanged.Invoke(this, new PropertyChangedEventArgs(nameof(DataView)));
-                            //    PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(SignInUser)));
-                            //}
-
-          
+                        var numbers = new[]
+                        {
+                            callingTask.Phone,
+                            callingTask.MobilePhone,
+                            callingTask.ExtraPhone
                         }
-                        //else
-                        //{
-                        //    List<CallerTask> callerTasks = null;
-                        //    callingTask.CallUID = softPhoneWindow.IncommingCall?.CallEntity?.CallUID;
-                        //    if (!string.IsNullOrWhiteSpace(softPhoneWindow.IncommingCall?.CallEntity.Notes))
-                        //    {
-                        //        callerTasks = await TaskCompleted(callingTask.Id, callingTask.CallUID);
-                        //    }
-                        //    else
-                        //        callerTasks = await SkipTask(callingTask.Id);
+                        .Where(x => !string.IsNullOrWhiteSpace(x))
+                        .Select(x => x.Trim())
+                        .Distinct()
+                        .ToList();
 
-                        //    await ReloadSelectedDateTasks();
-                        //    return;
+                        if (numbers.Count == 0)
+                            return;
 
-                        //    //CallerTasks.Remove(callingTask);
+                        var app = Application.Current as App;
 
+                        if (app == null)
+                            return;
 
-                        //    //if (callerTasks != null)
-                        //    //{
+                        CallingPerson contact = GetCallingTaskContact(callingTask);
 
-                        //    //    CallerTasks.Where(x => !callerTasks.Any(y => x.Id == y.Id)).ToList().ForEach(
-                        //    //     x => CallerTasks.Remove(x)
-                        //    //     );
+                        // Preserve the existing SoftPhone.
+                        var previousPhone = app.CurrentSoftPhone;
 
-                        //    //    var loadedIds = CallerTasks.Select(y => y.Id).ToList();
-                        //    //    var newTasks = callerTasks.Where(x => !loadedIds.Contains(x.Id)).ToList();
-                        //    //    CallerTasks.AddRange(newTasks);
+                        // Create ONE temporary SoftPhone.
+                        var page = new SoftPhone(callingTask, contact);
 
-                        //    //    DataView = GetCallerTasksDataView();
-                        //    //    PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(PendingTasksText)));
-                        //    //    PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(DataView)));
-                        //    //    PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(SignInUser)));
-                        //    //}
+                        page.ConfigureCallingTaskMode(previousPhone);
 
-                        //    //if (CallerTasks.Count > 1)
-                        //    //{
-                        //    //    //DataView.Table.Rows.Remove(row);
-                        //    //    //CallerTasks.Remove(callingTask);
+                        // Give the SoftPhone all available numbers.
+                        page.ConfigureTaskNumbers(numbers);
 
-                        //    //    //callingTask.ImportDate = CallerTasks.Last().ImportDate + TimeSpan.FromSeconds(1);
-                        //    //    //CallerTasks.Add(callingTask);
-                        //    //    //var dataRow = DataView.Table.Rows.Add(
-                        //    //    // callingTask.TaskName,
-                        //    //    // callingTask.TaskDescription,
-                        //    //    // callingTask.ImportDate,
-                        //    //    // callingTask.Phone,
-                        //    //    //callingTask.MobilePhone,
-                        //    //    //callingTask.ExtraPhone,
-                        //    //    //callingTask.IsCompleted );
+                        // Open the temporary SoftPhone once.
+                        //await Navigation.PushModalAsync(page);
+                        app.CurrentSoftPhone = page;
 
+                        try
+                        {
+                            await Navigation.PushModalAsync(page);
+                        }
+                        catch
+                        {
+                            app.CurrentSoftPhone = previousPhone;
+                            throw;
+                        }
 
-                        //    //    //callingTask.tag = dataRow;
-                        //    //}
+                        // Wait until the user finishes the entire task.
+                        await page.WaitForUserCloseAsync();
 
-                        //}
+                        // Obtain the final task result.
+                        var outcome = await page.WaitForTaskResultAsync();
+
+                        // Close only the temporary SoftPhone.
+                        await app.RequestSoftPhoneDismissalAsync(page);
+
+                        // Update task status.
+                        switch (outcome.Result)
+                        {
+                            case SoftPhone.CallingTaskResult.Completed:
+
+                                if (string.IsNullOrWhiteSpace(outcome.CallUID))
+                                    throw new InvalidOperationException("Completed task has no CallUID.");
+
+                                await TaskCompleted(callingTask.Id, outcome.CallUID);
+
+                                break;
+
+                            case SoftPhone.CallingTaskResult.Skipped:
+
+                                await SkipTask(callingTask.Id);
+
+                                break;
+
+                            case SoftPhone.CallingTaskResult.Cancelled:
+                                break;
+                        }
+
+                        // Refresh the task queue.
+                        await ReloadSelectedDateTasks();
                     }
-                    catch (Exception error)
+                    catch (Exception ex)
                     {
-                        App.KeepLogFile($"{DateTime.Now} - Error in CallNextCommand = {error.Message} - InnerException = {error.InnerException} {Environment.NewLine}");
-
+                        App.KeepLogFile("[CALL NEXT ERROR] " + ex);
                     }
-
-
                 }
             };
-            //DataContext = this;
+            //last bit
+            //CallNextCommand = new DelegateCommand
+            //{
+            //    CanExecuteFunc = () => true,
+
+            //    CommandAction = async (cmdParam) =>
+            //    {
+            //        try
+            //        {
+            //            var callingTask = CallerTasks.FirstOrDefault();
+
+            //            if (callingTask == null)
+            //                return;
+
+            //            var numbers = new[]
+            //            {
+            //                callingTask.Phone,
+            //                callingTask.MobilePhone,
+            //                callingTask.ExtraPhone
+            //            }
+            //            .Where(x => !string.IsNullOrWhiteSpace(x))
+            //            .Select(x => x.Trim())
+            //            .Distinct()
+            //            .ToList();
+
+            //            var app = Application.Current as App;
+
+            //            if (app == null)
+            //                return;
+
+            //            bool completed = false;
+
+            //            // Process each available telephone number.
+            //            foreach (string number in numbers)
+            //            {
+            //                CallingPerson contact = GetCallingTaskContact(callingTask);
+
+            //                var previousPhone = app.CurrentSoftPhone;
+
+            //                var page = new SoftPhone(callingTask, contact);
+
+            //                page.ConfigureCallingTaskMode(previousPhone);
+
+            //                // Use only the number selected for this attempt.
+            //                page.SetTaskPhoneNumber(number);
+
+            //                await Navigation.PushModalAsync(page);
+
+            //                // The user controls when to leave the SoftPhone.
+            //                await page.WaitForUserCloseAsync();
+
+            //                // Obtain the result after any required processing.
+            //                var outcome = await page.WaitForTaskResultAsync();
+
+            //                // Close this temporary SoftPhone.
+            //                await app.RequestSoftPhoneDismissalAsync(page);
+
+            //                if (outcome.Result == SoftPhone.CallingTaskResult.Completed)
+            //                {
+            //                    if (string.IsNullOrWhiteSpace(outcome.CallUID))
+            //                    {
+            //                        throw new InvalidOperationException(
+            //                            "Completed call has no CallUID.");
+            //                    }
+
+            //                    await TaskCompleted(
+            //                        callingTask.Id,
+            //                        outcome.CallUID);
+
+            //                    completed = true;
+            //                    break;
+            //                }
+
+            //                // Unsuccessful attempt:
+            //                // Continue with the next available number.
+            //            }
+
+            //            // No successful conversation after all numbers.
+            //            if (!completed)
+            //            {
+            //                await SkipTask(callingTask.Id);
+            //            }
+
+            //            // Refresh the queue once.
+            //            await ReloadSelectedDateTasks();
+            //        }
+            //        catch (Exception ex)
+            //        {
+            //            App.KeepLogFile(
+            //                "[CALL NEXT ERROR] " + ex);
+            //        }
+            //    }
+            //};
+
+
+
+            //CallNextCommand = new DelegateCommand
+            //{
+            //    CanExecuteFunc = () => true,
+
+            //    CommandAction = async (cmdParam) =>
+            //    {
+            //        try
+            //        {
+
+
+            //            var callingTask = CallerTasks.FirstOrDefault();
+
+            //            if (callingTask == null)
+            //                return;
+            //            CallingPerson contact = GetCallingTaskContact(callingTask);
+
+
+
+
+            //            var app = Application.Current as App;
+            //            var previousPhone = app?.CurrentSoftPhone;
+
+            //            var page = new SoftPhone(callingTask, contact);
+
+            //            page.ConfigureCallingTaskMode(previousPhone);
+
+            //            await Navigation.PushModalAsync(page);
+
+
+
+
+
+
+
+
+
+
+
+            //            // Keep the SoftPhone visible until the user presses Close.
+            //            await page.WaitForUserCloseAsync();
+
+            //            // Wait until the call and AI processing have finished.
+            //            var outcome = await page.WaitForTaskResultAsync();
+
+            //            // Process the task after the user closes the review.
+            //            switch (outcome.Result)
+            //            {
+            //                case SoftPhone.CallingTaskResult.Completed:
+            //                    if (string.IsNullOrWhiteSpace(outcome.CallUID))
+            //                    {
+            //                        throw new InvalidOperationException(
+            //                            "Completed call has no CallUID.");
+            //                    }
+
+            //                    await TaskCompleted(callingTask.Id, outcome.CallUID);
+            //                    break;
+
+            //                case SoftPhone.CallingTaskResult.Skipped:
+            //                    await SkipTask(callingTask.Id);
+            //                    break;
+
+            //                case SoftPhone.CallingTaskResult.Cancelled:
+            //                    break;
+            //            }
+
+            //            // Refresh the task list.
+            //            await ReloadSelectedDateTasks();
+
+            //            // Dismiss the temporary SoftPhone.
+            //            await app.RequestSoftPhoneDismissalAsync(page);
+
+            //            // Create only ONE SoftPhone.
+            //            //var page = new SoftPhone(callingTask, contact);
+
+            //            //// Open SoftPhone.
+            //            //await Navigation.PushModalAsync(page);
+
+            //            //// Wait until the user completes or skips the task.
+            //            //var result = await page.WaitForTaskResultAsync();
+
+            //            //switch (result)
+            //            //{
+            //            //    case SoftPhone.CallingTaskResult.Completed:
+            //            //        {
+            //            //            string callUid = page.IncommingCall?.CallEntity?.CallUID;
+
+            //            //            if (string.IsNullOrWhiteSpace(callUid))
+            //            //            {
+            //            //                App.KeepLogFile("[TASK] Cannot complete: CallUID is empty.");
+
+            //            //                break;
+            //            //            }
+
+            //            //            await TaskCompleted(callingTask.Id, callUid);
+
+            //            //            break;
+            //            //        }
+
+            //            //    case SoftPhone.CallingTaskResult.Skipped:
+            //            //        {
+            //            //            await SkipTask(callingTask.Id);
+            //            //            break;
+            //            //        }
+
+            //            //    case SoftPhone.CallingTaskResult.Cancelled:
+            //            //    default:
+            //            //        {
+            //            //            App.KeepLogFile(
+            //            //                "[TASK] Processing cancelled.");
+
+            //            //            break;
+            //            //        }
+            //            //}
+
+            //            //// Refresh after processing.
+            //            //await ReloadSelectedDateTasks();
+            //        }
+            //        catch (Exception ex)
+            //        {
+            //            App.KeepLogFile("[CALL NEXT ERROR] " + ex);
+            //        }
+            //    }
+            //};
+
             BindingContext = this;
 
 
         }
 
+        private async void ExitButton_Clicked(object sender, EventArgs e)
+        {
+            ExitButton.IsEnabled = false;
 
+            try
+            {
+                // Release unfinished tasks assigned to this user.
+                await ReleaseTasksAsync();
+
+                App.KeepLogFile("[CALLING TASKS] Tasks released successfully.");
+
+                // Return to the main SoftPhone.
+                await Navigation.PopModalAsync();
+            }
+            catch (Exception ex)
+            {
+                App.KeepLogFile("[CALLING TASKS EXIT ERROR] " + ex);
+
+                await DisplayAlert("Error", "Unable to release calling tasks. Please try again.", "OK");
+
+                ExitButton.IsEnabled = true;
+            }
+        }
+
+
+        public void SetInitialDate(DateTime date)
+        {
+            _selectedDate = date.Date;
+
+            PropertyChanged?.Invoke(
+                this,
+                new PropertyChangedEventArgs(nameof(SelectedDate)));
+
+            PropertyChanged?.Invoke(
+                this,
+                new PropertyChangedEventArgs(nameof(PendingTasksText)));
+        }
 
         protected override async void OnAppearing()
         {
@@ -268,30 +489,41 @@ namespace CallCRM_Maui
 
             (Application.Current as App).SignedInUserChanged -= CallingTasksWindow_SignedInUserChanged;
 
-            _ = ReleaseTasks();
+            //_ = ReleaseTasks();
         }
 
-
-
-        private async Task ReleaseTasks()
+        private async Task ReleaseTasksAsync()
         {
-            try
-            {
-                var userId = (Application.Current as App)?.SignedInUser?.UserID;
+            var app = Application.Current as App;
 
-                if (!string.IsNullOrWhiteSpace(userId))
-                {
-                    using var client = new HttpClient();
-
-                    await client.GetAsync(
-                        $"{SipClientSettings.Current.IPLocalServerForCalls}ReleaseTasks?userID={userId}");
-                }
-            }
-            catch (Exception ex)
+            if (!int.TryParse(app?.SignedInUser?.UserID, out int userId))
             {
-                App.KeepLogFile(ex.ToString());
+                return;
             }
+
+            await Task.Run(() => TaskManager.Current.ReleaseCallingTasks(userId));
         }
+
+
+        //private async Task ReleaseTasks()
+        //{
+        //    try
+        //    {
+        //        var userId = (Application.Current as App)?.SignedInUser?.UserID;
+
+        //        if (!string.IsNullOrWhiteSpace(userId))
+        //        {
+        //            using var client = new HttpClient();
+
+        //            await client.GetAsync(
+        //                $"{SipClientSettings.Current.IPLocalServerForCalls}ReleaseTasks?userID={userId}");
+        //        }
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        App.KeepLogFile(ex.ToString());
+        //    }
+        //}
 
 
         //public ObservableCollection<CallerTask> CallerTasks { get; } = new();
@@ -451,9 +683,14 @@ namespace CallCRM_Maui
 
             //var loadedIds = CallerTasks.Select(y => y.Id).ToList();
             //var newTasks = callerTasks.Where(x => !loadedIds.Contains(x.Id)).ToList();
-
             CallerTasks.Clear();
-            CallerTasks.AddRange(result.Tasks);
+
+            foreach (var task in result.Tasks)
+            {
+                CallerTasks.Add(task);
+            }
+            //CallerTasks.Clear();
+            //CallerTasks.AddRange(result.Tasks);
             //CallerTasks.AddRange(newTasks);
 
             DataView = GetCallerTasksDataView();
@@ -581,7 +818,8 @@ namespace CallCRM_Maui
 
 
 
-        public List<CallerTask> CallerTasks { get; } = new List<CallerTask>();
+        //public List<CallerTask> CallerTasks { get; } = new List<CallerTask>();
+        public ObservableCollection<CallerTask> CallerTasks { get; } = new ObservableCollection<CallerTask>();
         public int SelectedTaskIndex { get; set; }
         public DelegateCommand SignInCommand { get; }
 
@@ -678,8 +916,14 @@ namespace CallCRM_Maui
             PendingTasksCount = result.TotalPendingTasks;
             FirstPendingTaskDate = result.FirstPendingTaskDate;
 
+            //CallerTasks.Clear();
+            //CallerTasks.AddRange(result.Tasks);
+
             CallerTasks.Clear();
-            CallerTasks.AddRange(result.Tasks);
+            foreach (var task in result.Tasks)
+            {
+                CallerTasks.Add(task);
+            }
 
             DataView = GetCallerTasksDataView();
 
@@ -687,42 +931,67 @@ namespace CallCRM_Maui
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(PendingTasksText)));
         }
 
+
         public async Task<UserTasksResponse> GetCallerTask()
         {
-            try
+            var app = Application.Current as App;
+
+            if (!int.TryParse(
+                app?.SignedInUser?.UserID,
+                out int userId))
             {
-
-                if ((Application.Current as App).SignedInUser.UserID == null)
-                    return null;
-                var client = new HttpClient();
-                var request = new HttpRequestMessage(HttpMethod.Get, $"{SipClientSettings.Current.IPLocalServerForCalls}UserTasks?userID={(Application.Current as App).SignedInUser.UserID}&forDate={SelectedDate.ToString()}");
-                //var request = new HttpRequestMessage(HttpMethod.Get, $"{SipClientSettings.Current.CallerIDServer}UserTasks?userID={(Application.Current as App).SignedInUser.UserID}");
-                var response = await client.SendAsync(request);
-                response.EnsureSuccessStatusCode();
-
-                string content = await response.Content.ReadAsStringAsync();
-                var res = Newtonsoft.Json.JsonConvert.DeserializeObject<UserTasksResponse>(content);
-                if (res == null)
-                    //return new List<CallerTask>();
-                    return new UserTasksResponse
-                    {
-                        Tasks = new List<CallerTask>()
-                    };
-
-                else
-                    return res;
+                throw new InvalidOperationException("User must be signed in.");
             }
-            catch (Exception error)
+
+            DateTime date = SelectedDate?.Date ?? DateTime.Today;
+
+            return await Task.Run(() =>
             {
+                var tasks = TaskManager.Current.GetUserCallingTasks(userId, date);
 
-                //return new List<CallerTask>();
-                return new UserTasksResponse
-                {
-                    Tasks = new List<CallerTask>()
-                };
+                var summary = TaskManager.Current.GetPendingTasksSummary();
 
-            }
+                summary.Tasks = tasks;
+
+                return summary;
+            });
         }
+        //public async Task<UserTasksResponse> GetCallerTask()
+        //{
+        //    try
+        //    {
+
+        //        if ((Application.Current as App).SignedInUser.UserID == null)
+        //            return null;
+        //        var client = new HttpClient();
+        //        var request = new HttpRequestMessage(HttpMethod.Get, $"{SipClientSettings.Current.IPLocalServerForCalls}UserTasks?userID={(Application.Current as App).SignedInUser.UserID}&forDate={SelectedDate.ToString()}");
+        //        //var request = new HttpRequestMessage(HttpMethod.Get, $"{SipClientSettings.Current.CallerIDServer}UserTasks?userID={(Application.Current as App).SignedInUser.UserID}");
+        //        var response = await client.SendAsync(request);
+        //        response.EnsureSuccessStatusCode();
+
+        //        string content = await response.Content.ReadAsStringAsync();
+        //        var res = Newtonsoft.Json.JsonConvert.DeserializeObject<UserTasksResponse>(content);
+        //        if (res == null)
+        //            //return new List<CallerTask>();
+        //            return new UserTasksResponse
+        //            {
+        //                Tasks = new List<CallerTask>()
+        //            };
+
+        //        else
+        //            return res;
+        //    }
+        //    catch (Exception error)
+        //    {
+
+        //        //return new List<CallerTask>();
+        //        return new UserTasksResponse
+        //        {
+        //            Tasks = new List<CallerTask>()
+        //        };
+
+        //    }
+        //}
         public async void SignUp(string userName, string password)
         {
             var client = new HttpClient();
@@ -747,34 +1016,74 @@ namespace CallCRM_Maui
 
         //}
 
-        public async Task<List<CallerIDEntities.CallerTask>> TaskCompleted(int taskID, string callUID)
+        //public async Task<List<CallerIDEntities.CallerTask>> TaskCompleted(int taskID, string callUID)
+        //{
+        //    var client = new HttpClient();
+        //    //var request = new HttpRequestMessage(HttpMethod.Get, $"{SipClientSettings.Current.CallerIDServer}TaskCompleted?taskID={taskID}&callUID={callUID}");
+        //    var request = new HttpRequestMessage(HttpMethod.Get, $"{SipClientSettings.Current.IPLocalServerForCalls}TaskCompleted?taskID={taskID}&callUID={callUID}");
+        //    var response = await client.SendAsync(request);
+        //    response.EnsureSuccessStatusCode();
+
+        //    string content = await response.Content.ReadAsStringAsync();
+
+        //    App.KeepLogFile($"TaskCompleted %%%%%%%%%%%%%%%=  {content}");
+        //    return Newtonsoft.Json.JsonConvert.DeserializeObject<List<CallerTask>>(content);
+        //}
+        public async Task<List<CallerTask>> TaskCompleted(int taskID, string callUID)
         {
-            var client = new HttpClient();
-            //var request = new HttpRequestMessage(HttpMethod.Get, $"{SipClientSettings.Current.CallerIDServer}TaskCompleted?taskID={taskID}&callUID={callUID}");
-            var request = new HttpRequestMessage(HttpMethod.Get, $"{SipClientSettings.Current.IPLocalServerForCalls}TaskCompleted?taskID={taskID}&callUID={callUID}");
-            var response = await client.SendAsync(request);
-            response.EnsureSuccessStatusCode();
+            var app = Application.Current as App;
 
-            string content = await response.Content.ReadAsStringAsync();
+            if (!int.TryParse(app?.SignedInUser?.UserID, out int userId))
+            {
+                throw new InvalidOperationException("User must be signed in.");
+            }
 
-            App.KeepLogFile($"TaskCompleted %%%%%%%%%%%%%%%=  {content}");
-            return Newtonsoft.Json.JsonConvert.DeserializeObject<List<CallerTask>>(content);
+            return await Task.Run(() =>
+            {
+                bool completed = TaskManager.Current.CompleteCallingTask(taskID, callUID, userId);
+                if (!completed)
+                {
+                    throw new InvalidOperationException("Task could not be completed.");
+                }
+
+                return TaskManager.Current.GetUserCallingTasks(userId, SelectedDate?.Date ?? DateTime.Today);
+            });
         }
-
-        public async Task<List<CallerIDEntities.CallerTask>> SkipTask(int taskID)
+        public async Task<List<CallerTask>> SkipTask(int taskID)
         {
-            var client = new HttpClient();
-            var request = new HttpRequestMessage(HttpMethod.Get, $"{SipClientSettings.Current.IPLocalServerForCalls}SkipTask?taskID={taskID}");
-            //var request = new HttpRequestMessage(HttpMethod.Get, $"{SipClientSettings.Current.CallerIDServer}SkipTask?taskID={taskID}");
-            var response = await client.SendAsync(request);
-            response.EnsureSuccessStatusCode();
-            string content = await response.Content.ReadAsStringAsync();
+            var app = Application.Current as App;
 
-            App.KeepLogFile($"SkipTask %%%%%%%%%%%%%%%% {content}");
+            if (!int.TryParse(app?.SignedInUser?.UserID, out int userId))
+            {
+                throw new InvalidOperationException("User must be signed in.");
+            }
 
+            return await Task.Run(() =>
+            {
+                bool skipped = TaskManager.Current.SkipCallingTask(taskID, userId);
 
-            return Newtonsoft.Json.JsonConvert.DeserializeObject<List<CallerTask>>(content);
+                if (!skipped)
+                {
+                    throw new InvalidOperationException("Task could not be skipped.");
+                }
+
+                return TaskManager.Current.GetUserCallingTasks(userId, SelectedDate?.Date ?? DateTime.Today);
+            });
         }
+        //public async Task<List<CallerIDEntities.CallerTask>> SkipTask(int taskID)
+        //{
+        //    var client = new HttpClient();
+        //    var request = new HttpRequestMessage(HttpMethod.Get, $"{SipClientSettings.Current.IPLocalServerForCalls}SkipTask?taskID={taskID}");
+        //    //var request = new HttpRequestMessage(HttpMethod.Get, $"{SipClientSettings.Current.CallerIDServer}SkipTask?taskID={taskID}");
+        //    var response = await client.SendAsync(request);
+        //    response.EnsureSuccessStatusCode();
+        //    string content = await response.Content.ReadAsStringAsync();
+
+        //    App.KeepLogFile($"SkipTask %%%%%%%%%%%%%%%% {content}");
+
+
+        //    return Newtonsoft.Json.JsonConvert.DeserializeObject<List<CallerTask>>(content);
+        //}
 
         private async Task ReloadSelectedDateTasks()
         {
@@ -783,8 +1092,14 @@ namespace CallCRM_Maui
             PendingTasksCount = result.TotalPendingTasks;
             FirstPendingTaskDate = result.FirstPendingTaskDate;
 
+            //CallerTasks.Clear();
+            //CallerTasks.AddRange(result.Tasks);
+
             CallerTasks.Clear();
-            CallerTasks.AddRange(result.Tasks);
+            foreach (var task in result.Tasks)
+            {
+                CallerTasks.Add(task);
+            }
 
             DataView = GetCallerTasksDataView();
 

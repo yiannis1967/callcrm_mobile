@@ -470,6 +470,10 @@ namespace CallCRM_Maui
             return -1;
         }
 
+        private void ExitButton_Clicked(object sender, EventArgs e)
+        {
+            Cancel_Clicked(sender, e);
+        }
         private async void TaskButton_Clicked(object sender, EventArgs e)
         {
             if (WithCall == true || SipClientSettings.Current.NotesOnNonAnsweredCall == true)
