@@ -1,0 +1,18 @@
+﻿<CallCRMConfiguration Version="1.0">
+  <Database>
+    <Server>arion2017.database.windows.net</Server>
+    <DatabaseName>orderserver</DatabaseName>
+    <Schema>db_infokteone</Schema>
+    <SecretName>callcrm-sql-infokteone</SecretName>
+  </Database>
+  <DataImport>
+    <Configuration Type="CallerTask" Name="Default">
+      <Mapping Property="Description" Column="Κατηγορία Οχήματος" />
+      <Mapping Property="Identity" Column="Πινακίδα" />
+      <Mapping Property="Type" Column="Είδος Ελέγχου" />
+      <Mapping Property="TaskDate" Column="Επομ. Έλεγχ." />
+      <Mapping Property="Phone" Column="Κινητό Ιδιοκτήτη" />
+      <Mapping Property="ContactName" Column="Ονοματεπώνυμο Πελάτη" />
+    </Configuration>
+  </DataImport>
+</CallCRMConfiguration>

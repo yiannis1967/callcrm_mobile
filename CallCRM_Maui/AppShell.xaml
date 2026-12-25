@@ -44,6 +44,14 @@
             Title="Import Contacts"
             ContentTemplate="{DataTemplate views:ImportContacts}" />
     </FlyoutItem>
+    
+    <MenuItem Text="Import Tasks" Clicked="ImportTasks_Clicked" />
+
+    <!--<FlyoutItem Title="Import Tasks">
+        <ShellContent
+        Title="Import Tasks"
+        ContentTemplate="{DataTemplate views:DataImport}" />
+    </FlyoutItem>-->
 
     <FlyoutItem Title="Tasks">
         <ShellContent

@@ -1,0 +1,31 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\..\CallerIDEntities\Call.cs" Link="Call.cs" />
+    <Compile Include="..\..\CallerIDEntities\CallerTask.cs" Link="CallerTask.cs" />
+    <Compile Include="..\..\CallerIDEntities\CallingPerson.cs" Link="CallingPerson.cs" />
+    <Compile Include="..\..\CallerIDEntities\IDynamic.cs" Link="IDynamic.cs" />
+    <Compile Include="..\..\CallerIDEntities\ImportData.cs" Link="ImportData.cs" />
+    <Compile Include="..\..\CallerIDEntities\PhoneNumber.cs" Link="PhoneNumber.cs" />
+    <Compile Include="..\..\CallerIDEntities\Tag.cs" Link="Tag.cs" />
+    <Compile Include="..\..\CallerIDEntities\User.cs" Link="User.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Azure.Storage.Blobs" Version="12.30.2" />
+    <PackageReference Include="ClosedXML" Version="0.105.1" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.16">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.16" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+  </ItemGroup>
+
+</Project>

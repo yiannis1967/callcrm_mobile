@@ -1,0 +1,31 @@
+﻿@page "/import-test"
+@rendermode InteractiveServer
+
+@using CallCRM_Data
+@inject CallCRMConfiguration Configuration
+
+<h3>CallCRM Import Configuration</h3>
+
+@foreach (var import in Configuration.DataImport.Configurations)
+{
+    <h4>@import.Type - @import.Name</h4>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>CallCRM Property</th>
+                <th>Excel Column</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var mapping in import.Mappings)
+            {
+                <tr>
+                    <td>@mapping.Property</td>
+                    <td>@mapping.Column</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

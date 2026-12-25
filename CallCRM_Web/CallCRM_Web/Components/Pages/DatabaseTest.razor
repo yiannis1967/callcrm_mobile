@@ -1,0 +1,54 @@
+﻿@page "/database-test"
+@rendermode InteractiveServer
+
+@using CallCRM_Data
+@using Microsoft.EntityFrameworkCore
+
+@inject IDbContextFactory<CallCRMDbContext> DbFactory
+
+<h3>CallCRM Database Connection</h3>
+
+<button type="button"
+        @onclick="TestConnection"
+        disabled="@IsTesting">
+    @(IsTesting ? "Connecting..." : "Test Connection")
+</button>
+
+<p>@Message</p>
+
+@code {
+    private string Message = "Ready to test.";
+    private bool IsTesting;
+
+    private async Task TestConnection()
+    {
+        IsTesting = true;
+        Message = "Reading CallCRM database...";
+
+        try
+        {
+            await using var db = await DbFactory.CreateDbContextAsync();
+
+            int customers = await db.CallingPersons
+                .AsNoTracking()
+                .CountAsync();
+
+            int tasks = await db.CallerTasks
+                .AsNoTracking()
+                .CountAsync();
+
+            Message =
+                $"Database connected successfully!\n" +
+                $"Customers: {customers}\n" +
+                $"Calling Tasks: {tasks}";
+        }
+        catch (Exception ex)
+        {
+            Message = $"Error: {ex}";
+        }
+        finally
+        {
+            IsTesting = false;
+        }
+    }
+}

@@ -1,0 +1,937 @@
+﻿@page "/data-import"
+@rendermode InteractiveServer
+
+@using CallCRM_Data
+@using CallerIDEntities
+@using Microsoft.AspNetCore.Components.Forms
+@using System.Reflection
+@using Microsoft.EntityFrameworkCore
+
+@inject CallCRMConfiguration Configuration
+@inject IDbContextFactory<CallCRMDbContext> DbContextFactory
+@inject CallCRMConfigurationWriter ConfigurationWriter
+
+
+<PageTitle>CallCRM - Data Import</PageTitle>
+
+<div class="container-fluid p-4">
+
+    <h2 class="mb-2">Import Data</h2>
+
+    <p class="text-muted">
+        Upload an Excel file, map its columns and preview the records.
+    </p>
+
+    <!-- 1. IMPORT TYPE -->
+
+    <div class="card mb-4">
+        <div class="card-body">
+
+            <h5 class="card-title">1. Import Type</h5>
+
+            <select class="form-select"
+                    disabled="@IsProcessing"
+                    @bind="SelectedImportType"
+                    @bind:after="OnImportTypeChanged">
+
+                <option value="CallerTask">
+                    Calling Tasks
+                </option>
+
+                <option value="CallingPerson">
+                    Contacts
+                </option>
+
+            </select>
+
+        </div>
+    </div>
+
+    <!-- 2. SELECT EXCEL FILE -->
+
+    <div class="card mb-4">
+        <div class="card-body">
+
+            <h5 class="card-title">2. Select Excel File</h5>
+
+            <InputFile OnChange="OnFileSelected"
+                       accept=".xlsx"
+                       disabled="@IsProcessing"
+                       class="form-control" />
+
+            @if (!string.IsNullOrEmpty(FileName))
+            {
+                <div class="mt-3 text-success">
+                    Selected file: @FileName
+                </div>
+            }
+
+        </div>
+    </div>
+
+    @if (ExcelColumns.Count > 0)
+    {
+        <!-- 3. COLUMN MAPPING -->
+
+        <div class="card mb-4">
+            <div class="card-body">
+
+                <h5 class="card-title">3. Column Mapping</h5>
+
+                <p class="text-muted">
+                    Match Excel columns with CallCRM properties.
+                </p>
+
+                <div class="table-responsive">
+
+                    <table class="table table-striped align-middle">
+
+                        <thead>
+                            <tr>
+                                <th>CallCRM Property</th>
+                                <th>Excel Column</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var mapping in Mappings)
+                            {
+                                <tr @key="mapping">
+
+                                    <td>@mapping.Label</td>
+
+                                    <td>
+
+                                        <select class="form-select"
+                                                disabled="@IsProcessing"
+                                                @bind="mapping.ColumnName"
+                                                @bind:after="ResetPreview">
+
+                                            <option value="">
+                                                Not mapped
+                                            </option>
+
+                                            @foreach (var column in ExcelColumns)
+                                            {
+                                                <option value="@column">
+                                                    @column
+                                                </option>
+                                            }
+
+                                        </select>
+
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+        </div>
+
+        <!-- 4. CUSTOM FIELDS -->
+
+        <div class="card mb-4">
+            <div class="card-body">
+
+                <h5 class="card-title">4. Custom Fields</h5>
+
+                <p class="text-muted">
+                    Add industry-specific fields that are not part
+                    of the standard CallCRM entity.
+                </p>
+
+                <div class="row g-2">
+
+                    <div class="col-md-5">
+
+                        <input class="form-control"
+                               placeholder="Custom field name"
+                               disabled="@IsProcessing"
+                               @bind="NewPropertyName" />
+
+                    </div>
+
+                    <div class="col-md-3">
+
+                        <button type="button"
+                                class="btn btn-outline-primary"
+                                disabled="@IsProcessing"
+                                @onclick="AddCustomProperty">
+
+                            Add Field
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+        <!-- PREVIEW BUTTON -->
+
+        <div class="mb-4">
+
+            <button type="button"
+                    class="btn btn-primary btn-lg"
+                    disabled="@IsProcessing"
+                    @onclick="PreviewImport">
+
+                @(IsProcessing ? "Processing..." : "Preview Import")
+
+            </button>
+
+        </div>
+    }
+
+    <!-- VALIDATION ERRORS -->
+    @if (ImportErrors.Count > 0)
+    {
+        <div class="alert alert-danger">
+
+            <h5>Import Validation Errors</h5>
+
+            <ul>
+
+                @foreach (var error in ImportErrors.Take(50))
+                {
+                    <li>@error</li>
+                }
+
+            </ul>
+
+            @if (ImportErrors.Count > 50)
+            {
+                <p>
+                    Showing the first 50 of
+                    @ImportErrors.Count errors.
+                </p>
+            }
+
+        </div>
+    }
+
+    <!-- 5. IMPORT PREVIEW -->
+    @if (PreviewRows.Count > 0)
+    {
+        <div class="card mb-4">
+            <div class="card-body">
+
+                <h5 class="card-title">5. Import Preview</h5>
+
+                <p>
+                    Valid records:
+                    <strong>@ValidRecordCount</strong>
+                </p>
+
+                <p class="text-muted">
+                    Showing the first @PreviewRows.Count records.
+                    Nothing has been saved to the database.
+                </p>
+
+                <div class="table-responsive">
+
+                    <table class="table table-bordered table-sm">
+
+                        <thead>
+                            <tr>
+
+                                @foreach (var mapping in Mappings.Where(x => !string.IsNullOrWhiteSpace(x.ColumnName)))
+                                {
+                                    <th class="align-middle">
+                                        <div class="fw-bold">
+                                            @mapping.ColumnName
+                                        </div>
+                                        <div class="text-muted small fw-normal">
+                                            @mapping.Label
+                                        </div>
+                                    </th>
+                                }
+
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var row in PreviewRows)
+                            {
+                                <tr>
+
+                                    @foreach (var value in row)
+                                    {
+                                        <td>@value</td>
+                                    }
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                @if (PreviewIsValid && !ImportCompleted)
+                {
+                    <div class="alert alert-success mt-3">
+
+                        @ValidRecordCount records validated successfully.
+                        Ready to import into CallCRM.
+
+                    </div>
+
+                    <button type="button"
+                            class="btn btn-success btn-lg"
+                            disabled="@IsProcessing"
+                            @onclick="ConfirmImport">
+
+                        @(IsProcessing
+                            ? "Importing..."
+                            : $"Import {ValidRecordCount} Records")
+
+                    </button>
+                }
+
+                @if (ImportCompleted)
+                {
+                    <div class="alert alert-success mt-3">
+                        @ValidRecordCount records imported into SQL Server.
+                    </div>
+                }
+
+            </div>
+        </div>
+    }
+
+    <!-- STATUS MESSAGE -->
+    @if (!string.IsNullOrEmpty(StatusMessage))
+    {
+        <div class="alert alert-info">
+            @StatusMessage
+        </div>
+    }
+
+</div>
+
+@code {
+
+    // --------------------------------------------------
+    // SERVICES
+    // --------------------------------------------------
+
+    private readonly ExcelImportService ImportService = new();
+
+
+    // --------------------------------------------------
+    // STATE
+    // --------------------------------------------------
+
+    private string SelectedImportType = "CallerTask";
+
+    private string FileName = "";
+
+    private string NewPropertyName = "";
+
+    private string StatusMessage = "";
+
+    private bool IsProcessing;
+
+    private byte[]? ExcelData;
+
+
+    // --------------------------------------------------
+    // MAPPINGS
+    // --------------------------------------------------
+
+    private List<string> ExcelColumns = new();
+
+    private List<PropertyColumnMappingData> Mappings = new();
+
+
+    // --------------------------------------------------
+    // PREVIEW
+    // --------------------------------------------------
+
+    private List<string> ImportErrors = new();
+
+    private List<string> PreviewHeaders = new();
+
+    private List<List<string>> PreviewRows = new();
+
+    private int ValidRecordCount;
+
+    private List<CallerTask> PreviewTasks = new();
+
+    private List<CallingPerson> PreviewContacts = new();
+
+    private bool PreviewIsValid;
+
+    private bool ImportCompleted;
+
+
+    // --------------------------------------------------
+    // CONSTANTS
+    // --------------------------------------------------
+
+    private const long MaxFileSize = 20 * 1024 * 1024;
+
+
+    // --------------------------------------------------
+    // INITIALIZATION
+    // --------------------------------------------------
+
+    protected override void OnInitialized()
+    {
+        InitializeMappings();
+    }
+
+
+    // --------------------------------------------------
+    // IMPORT TYPE
+    // --------------------------------------------------
+
+    private Type GetImportType()
+    {
+        return SelectedImportType switch
+        {
+            "CallerTask" => typeof(CallerTask),
+
+            "CallingPerson" => typeof(CallingPerson),
+
+            _ => throw new InvalidOperationException(
+                "Unsupported import type.")
+        };
+    }
+
+
+    // --------------------------------------------------
+    // INITIALIZE MAPPINGS
+    // --------------------------------------------------
+
+    private void InitializeMappings()
+    {
+        Mappings = ImportService.GetImportProperties(
+            GetImportType());
+
+        var savedConfiguration =
+            Configuration.DataImport.Configurations
+                .FirstOrDefault(x =>
+                    x.Type == SelectedImportType &&
+                    x.Name == "Default");
+
+        if (savedConfiguration == null)
+            return;
+
+        foreach (var saved in savedConfiguration.Mappings)
+        {
+            var mapping = Mappings.FirstOrDefault(x =>
+                string.Equals(
+                    x.PropertyName,
+                    saved.Property,
+                    StringComparison.OrdinalIgnoreCase));
+
+            if (mapping != null)
+            {
+                mapping.ColumnName = saved.Column;
+            }
+            else if (
+                typeof(IDynamic).IsAssignableFrom(GetImportType()))
+            {
+                Mappings.Add(new PropertyColumnMappingData
+                {
+                    PropertyName = saved.Property,
+                    Label = saved.Property,
+                    ColumnName = saved.Column
+                });
+            }
+        }
+    }
+
+
+    // --------------------------------------------------
+    // RESET PREVIEW
+    // --------------------------------------------------
+
+    private void ResetPreview()
+    {
+        PreviewTasks.Clear();
+
+        PreviewContacts.Clear();
+
+        PreviewRows.Clear();
+
+        PreviewHeaders.Clear();
+
+        ImportErrors.Clear();
+
+        ValidRecordCount = 0;
+
+        PreviewIsValid = false;
+
+        ImportCompleted = false;
+
+        StatusMessage = "";
+    }
+
+
+    // --------------------------------------------------
+    // IMPORT TYPE CHANGED
+    // --------------------------------------------------
+
+    private Task OnImportTypeChanged()
+    {
+        if (IsProcessing)
+            return Task.CompletedTask;
+
+        ExcelData = null;
+
+        FileName = "";
+
+        NewPropertyName = "";
+
+        ExcelColumns.Clear();
+
+        ResetPreview();
+
+        InitializeMappings();
+
+        return Task.CompletedTask;
+    }
+
+
+    // --------------------------------------------------
+    // FILE SELECTED
+    // --------------------------------------------------
+
+    private async Task OnFileSelected(
+        InputFileChangeEventArgs e)
+    {
+        if (IsProcessing)
+            return;
+
+        ResetPreview();
+
+        ExcelData = null;
+
+        FileName = "";
+
+        ExcelColumns.Clear();
+
+        IsProcessing = true;
+
+        try
+        {
+            var file = e.File;
+
+            if (!file.Name.EndsWith(".xlsx", StringComparison.OrdinalIgnoreCase))
+            {
+                StatusMessage =
+                    "Please select an XLSX file.";
+
+                return;
+            }
+
+            using var stream =
+                file.OpenReadStream(MaxFileSize);
+
+            using var memory = new MemoryStream();
+
+            await stream.CopyToAsync(memory);
+
+            ExcelData = memory.ToArray();
+
+            FileName = file.Name;
+
+            using var excelStream =
+                new MemoryStream(ExcelData);
+
+            ExcelColumns =
+                ImportService.GetExcelColumns(excelStream);
+
+            foreach (var mapping in Mappings)
+            {
+                if (!string.IsNullOrWhiteSpace(
+                        mapping.ColumnName) &&
+                    ExcelColumns.Contains(
+                        mapping.ColumnName,
+                        StringComparer.OrdinalIgnoreCase))
+                {
+                    continue;
+                }
+
+                mapping.ColumnName =
+                    ExcelColumns.FirstOrDefault(column =>
+                        string.Equals(
+                            column,
+                            mapping.PropertyName,
+                            StringComparison.OrdinalIgnoreCase))
+                    ?? "";
+            }
+
+            StatusMessage =
+                $"Detected {ExcelColumns.Count} Excel columns.";
+        }
+        catch (Exception ex)
+        {
+            ExcelData = null;
+
+            FileName = "";
+
+            ExcelColumns.Clear();
+
+            StatusMessage =
+                $"File error: {ex.Message}";
+        }
+        finally
+        {
+            IsProcessing = false;
+        }
+    }
+
+
+    // --------------------------------------------------
+    // ADD CUSTOM PROPERTY
+    // --------------------------------------------------
+
+    private void AddCustomProperty()
+    {
+        if (IsProcessing)
+            return;
+
+        string name = NewPropertyName.Trim();
+
+        if (string.IsNullOrWhiteSpace(name))
+            return;
+
+        if (!typeof(IDynamic).IsAssignableFrom(
+                GetImportType()))
+        {
+            StatusMessage =
+                "This entity does not support custom fields.";
+
+            return;
+        }
+
+        if (Mappings.Any(x =>
+            string.Equals(
+                x.PropertyName,
+                name,
+                StringComparison.OrdinalIgnoreCase)))
+        {
+            StatusMessage =
+                "This field already exists.";
+
+            return;
+        }
+
+        ResetPreview();
+
+        Mappings.Add(new PropertyColumnMappingData
+        {
+            PropertyName = name,
+            Label = name,
+            ColumnName = ""
+        });
+
+        NewPropertyName = "";
+
+        StatusMessage = "";
+    }
+
+
+    // --------------------------------------------------
+    // PREVIEW IMPORT
+    // --------------------------------------------------
+
+    private async Task PreviewImport()
+    {
+        if (ExcelData == null || IsProcessing)
+            return;
+
+        ResetPreview();
+
+        IsProcessing = true;
+
+        try
+        {
+            await Task.Yield();
+
+            using var stream = new MemoryStream(ExcelData);
+
+            // Get every mapped property.
+            // This includes custom fields.
+
+            var activeMappings = Mappings
+                .Where(x =>
+                    !string.IsNullOrWhiteSpace(x.ColumnName))
+                .ToList();
+
+            if (activeMappings.Count == 0)
+            {
+                ImportErrors.Add(
+                    "Please map at least one Excel column.");
+
+                StatusMessage = "No columns mapped.";
+                return;
+            }
+
+            // // Display both the property and its Excel source.
+            // PreviewHeaders = activeMappings
+            //     .Select(x =>
+            //         $"{x.Label} ({x.ColumnName})")
+            //     .ToList();
+
+            if (SelectedImportType == "CallerTask")
+            {
+                var result =
+                    ImportService.Import<CallerTask>(
+                        stream,
+                        Mappings);
+
+                PreviewTasks = result.Objects.ToList();
+
+                ImportErrors = result.Errors.ToList();
+
+                ValidRecordCount = PreviewTasks.Count;
+
+                PreviewRows = PreviewTasks
+                    .Take(10)
+                    .Select(task =>
+                        activeMappings
+                            .Select(mapping =>
+                                GetPreviewValue(task, mapping))
+                            .ToList())
+                    .ToList();
+            }
+            else if (SelectedImportType == "CallingPerson")
+            {
+                var result =
+                    ImportService.Import<CallingPerson>(
+                        stream,
+                        Mappings);
+
+                PreviewContacts = result.Objects.ToList();
+
+                ImportErrors = result.Errors.ToList();
+
+                ValidRecordCount = PreviewContacts.Count;
+
+                PreviewRows = PreviewContacts
+                    .Take(10)
+                    .Select(contact =>
+                        activeMappings
+                            .Select(mapping =>
+                                GetPreviewValue(contact, mapping))
+                            .ToList())
+                    .ToList();
+            }
+            else
+            {
+                throw new InvalidOperationException(
+                    "Unsupported import type.");
+            }
+
+            PreviewIsValid =
+                ImportErrors.Count == 0 &&
+                ValidRecordCount > 0;
+
+            StatusMessage = PreviewIsValid
+                ? $"{ValidRecordCount} records validated and ready for import."
+                : "Preview completed with validation errors.";
+        }
+        catch (Exception ex)
+        {
+            PreviewTasks.Clear();
+            PreviewContacts.Clear();
+            PreviewRows.Clear();
+            PreviewHeaders.Clear();
+
+            ValidRecordCount = 0;
+            PreviewIsValid = false;
+
+            ImportErrors.Add(ex.Message);
+
+            StatusMessage = "Import preview failed.";
+        }
+        finally
+        {
+            IsProcessing = false;
+        }
+    }
+
+
+    private string GetPreviewValue(object importObject, PropertyColumnMappingData mapping)
+    {
+        try
+        {
+            object? value;
+
+            if (mapping.PropertyInfo != null)
+            {
+                value = mapping.PropertyInfo.GetValue(importObject);
+            }
+            else if (importObject is IDynamic dynamicObject)
+            {
+                value = dynamicObject.GetPropertyValue(
+                    mapping.PropertyName);
+            }
+            else
+            {
+                return "";
+            }
+
+            if (value == null)
+                return "";
+
+            if (value is DateTime date)
+                return date.ToString("dd/MM/yyyy");
+
+            return value.ToString() ?? "";
+        }
+        catch
+        {
+            return "";
+        }
+    }
+
+    // --------------------------------------------------
+    // CONFIRM IMPORT
+    // --------------------------------------------------
+
+    private async Task ConfirmImport()
+    {
+        if (!PreviewIsValid || ImportCompleted || IsProcessing)
+            return;
+
+        IsProcessing = true;
+        StatusMessage = "";
+        ImportErrors.Clear();
+
+        bool databaseSaved = false;
+
+        try
+        {
+            await using var db =
+                await DbContextFactory.CreateDbContextAsync();
+
+            await using var transaction =
+                await db.Database.BeginTransactionAsync();
+
+            if (SelectedImportType == "CallerTask")
+            {
+                foreach (var task in PreviewTasks)
+                {
+                    task.DueDate = task.TaskDate.Date;
+                    task.IsCompleted = false;
+                }
+
+                await db.CallerTasks.AddRangeAsync(PreviewTasks);
+            }
+            else if (SelectedImportType == "CallingPerson")
+            {
+                await db.CallingPersons.AddRangeAsync(PreviewContacts);
+            }
+            else
+            {
+                throw new InvalidOperationException("Unsupported import type.");
+            }
+
+            await db.SaveChangesAsync();
+
+            await transaction.CommitAsync();
+
+            databaseSaved = true;
+
+            // SQL import has succeeded.
+            // Prevent importing the same preview again.
+            ImportCompleted = true;
+
+            StatusMessage =
+                $"{ValidRecordCount} records imported successfully.";
+
+            // Prepare mappings for XML persistence.
+            var mappings = Mappings
+                .Where(x =>
+                    !string.IsNullOrWhiteSpace(x.PropertyName) &&
+                    !string.IsNullOrWhiteSpace(x.ColumnName))
+                .ToDictionary(
+                    x => x.PropertyName,
+                    x => x.ColumnName,
+                    StringComparer.OrdinalIgnoreCase);
+
+            // Save mappings only if they changed.
+            var savedConfiguration =
+                Configuration.DataImport.Configurations
+                    .FirstOrDefault(x =>
+                        x.Type == SelectedImportType &&
+                        x.Name == "Default");
+
+            var savedMappings = savedConfiguration?.Mappings
+                .Where(x =>
+                    !string.IsNullOrWhiteSpace(x.Property) &&
+                    !string.IsNullOrWhiteSpace(x.Column))
+                .ToDictionary(
+                    x => x.Property,
+                    x => x.Column,
+                    StringComparer.OrdinalIgnoreCase)
+                ?? new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+
+            bool mappingsChanged = mappings.Count != savedMappings.Count || mappings.Any(x => !savedMappings.TryGetValue(x.Key, out var savedColumn) || savedColumn != x.Value);
+
+            if (mappingsChanged)
+            {
+                await ConfigurationWriter.SaveImportMappingsAsync(SelectedImportType, "Default", mappings);
+                // Refresh the in-memory mappings after Azure save succeeds.
+
+                var updatedConfiguration = Configuration.DataImport.Configurations.FirstOrDefault(x => x.Type == SelectedImportType && x.Name == "Default");
+
+                if (updatedConfiguration != null)
+                {
+                    updatedConfiguration.Mappings.Clear();
+
+                    foreach (var mapping in mappings)
+                    {
+                        updatedConfiguration.Mappings.Add(
+                            new()
+                            {
+                                Property = mapping.Key,
+                                Column = mapping.Value
+                            });
+                    }
+                }
+
+                StatusMessage += " Column mappings updated in Azure XML.";
+            }
+        }
+        catch (Exception ex)
+        {
+            if (databaseSaved)
+            {
+                // SQL succeeded, but XML saving failed.
+                // Do not allow the same records to be imported again.
+                ImportCompleted = true;
+
+                StatusMessage = $"{ValidRecordCount} records were imported into SQL, " + $"but the XML configuration could not be updated: {ex.Message}";
+            }
+            else
+            {
+                ImportErrors.Add(ex.Message);
+
+                StatusMessage = $"Database import failed: {ex.Message}";
+            }
+        }
+        finally
+        {
+            IsProcessing = false;
+        }
+    }
+
+}

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="CallCRM_Data/CallCRM_Data.csproj" />
+  <Project Path="CallCRM_Web/CallCRM_Web.csproj" />
+</Solution>

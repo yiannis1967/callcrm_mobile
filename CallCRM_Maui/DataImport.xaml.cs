@@ -24,6 +24,14 @@ namespace CallCRM_Maui
 
             InitializeComponent();
 
+            ToolbarItems.Add(new ToolbarItem
+            {
+                Text = "Close",
+                Command = new Command(async () =>
+                {
+                    await Navigation.PopModalAsync();
+                })
+            });
 
             //System.Windows.Forms. MessageBox.Show("Data Import Window Loaded");
 
@@ -44,12 +52,28 @@ namespace CallCRM_Maui
             //Closed += OnDataImportClosed;
 
         }
+
         protected override async void OnAppearing()
         {
             base.OnAppearing();
 
-            await LoadData();
+            try
+            {
+                await LoadData();
+            }
+            catch (Exception ex)
+            {
+                App.KeepLogFile($"DataImport OnAppearing: {ex}");
+
+                await DisplayAlert("Data Import", ex.Message, "OK");
+            }
         }
+        //protected override async void OnAppearing()
+        //{
+        //    base.OnAppearing();
+
+        //    await LoadData();
+        //}
 
 
         private async Task LoadData()
@@ -91,32 +115,66 @@ namespace CallCRM_Maui
 
         private async Task<DataImportMetadata> GetDataImportMetadata(string name)
         {
-            var client = new HttpClient();
-            //var request = new HttpRequestMessage(HttpMethod.Get, $"{SipClientSettings.Current.CallerIDServer}TypeMetaData?name={name}");
+            try
+            {
+                string filePath = Path.Combine(FileSystem.AppDataDirectory, $"DataImport_{name}.json");
 
-            var request = new HttpRequestMessage(HttpMethod.Get, $"{SipClientSettings.Current.IPLocalServerForCalls}TypeMetaData?name={name}");
-            var response = await client.SendAsync(request);
-            response.EnsureSuccessStatusCode();
+                if (!File.Exists(filePath))
+                    return null;
 
-            string content = await response.Content.ReadAsStringAsync();
-            return Newtonsoft.Json.JsonConvert.DeserializeObject<DataImportMetadata>(content);
+                string json = await File.ReadAllTextAsync(filePath);
 
-
+                return Newtonsoft.Json.JsonConvert.DeserializeObject<DataImportMetadata>(json);
+            }
+            catch (Exception ex)
+            {
+                App.KeepLogFile($"GetDataImportMetadata: {ex}");
+                return null;
+            }
         }
-        async void SetDataImportMetadata(string name, DataImportMetadata dataImportMetadata)
+        private async Task SetDataImportMetadata(string name, DataImportMetadata dataImportMetadata)
         {
-            var client = new HttpClient();
-            var request = new HttpRequestMessage(HttpMethod.Post, $"{SipClientSettings.Current.IPLocalServerForCalls}TypeMetaData?name=CallerTask");
-            //var request = new HttpRequestMessage(HttpMethod.Post, $"{SipClientSettings.Current.CallerIDServer}TypeMetaData?name=CallerTask");
+            try
+            {
+                string filePath = Path.Combine(FileSystem.AppDataDirectory, $"DataImport_{name}.json");
 
-            var content = new StringContent(Newtonsoft.Json.JsonConvert.SerializeObject(dataImportMetadata), null, "application/json");
-            request.Content = content;
-            var response = await client.SendAsync(request);
-            response.EnsureSuccessStatusCode();
+                string json = Newtonsoft.Json.JsonConvert.SerializeObject(dataImportMetadata);
 
-            App.KeepLogFile(await response.Content.ReadAsStringAsync());
-
+                await File.WriteAllTextAsync(filePath, json);
+            }
+            catch (Exception ex)
+            {
+                App.KeepLogFile($"SetDataImportMetadata: {ex}");
+            }
         }
+        //private async Task<DataImportMetadata> GetDataImportMetadata(string name)
+        //{
+        //    var client = new HttpClient();
+        //    //var request = new HttpRequestMessage(HttpMethod.Get, $"{SipClientSettings.Current.CallerIDServer}TypeMetaData?name={name}");
+
+        //    var request = new HttpRequestMessage(HttpMethod.Get, $"{SipClientSettings.Current.IPLocalServerForCalls}TypeMetaData?name={name}");
+        //    var response = await client.SendAsync(request);
+        //    response.EnsureSuccessStatusCode();
+
+        //    string content = await response.Content.ReadAsStringAsync();
+        //    return Newtonsoft.Json.JsonConvert.DeserializeObject<DataImportMetadata>(content);
+
+
+        //}
+        //async void SetDataImportMetadata(string name, DataImportMetadata dataImportMetadata)
+        //{
+        //    var client = new HttpClient();
+        //    var request = new HttpRequestMessage(HttpMethod.Post, $"{SipClientSettings.Current.IPLocalServerForCalls}TypeMetaData?name=CallerTask");
+        //    //var request = new HttpRequestMessage(HttpMethod.Post, $"{SipClientSettings.Current.CallerIDServer}TypeMetaData?name=CallerTask");
+
+        //    var content = new StringContent(Newtonsoft.Json.JsonConvert.SerializeObject(dataImportMetadata), null, "application/json");
+        //    request.Content = content;
+        //    var response = await client.SendAsync(request);
+        //    response.EnsureSuccessStatusCode();
+
+        //    App.KeepLogFile(await response.Content.ReadAsStringAsync());
+
+        //}
 
         public OnImportObjects OnImportObjects { get; set; }
 
@@ -126,12 +184,18 @@ namespace CallCRM_Maui
 
         //}
 
-        protected override void OnDisappearing()
+        protected override async void OnDisappearing()
         {
             base.OnDisappearing();
 
-            SetDataImportMetadata(ImportType.Name, DataImportMetadata);
+            await SetDataImportMetadata(ImportType.Name, DataImportMetadata);
         }
+        //protected override void OnDisappearing()
+        //{
+        //    base.OnDisappearing();
+
+        //    SetDataImportMetadata(ImportType.Name, DataImportMetadata);
+        //}
 
         DataImportMetadata _DataImportMetadata;
         public DataImportMetadata DataImportMetadata
