@@ -214,6 +214,7 @@ namespace CallCRM_Maui
                     .AcquireTokenInteractive(scopes)
                     .WithPrompt(Microsoft.Identity.Client.Prompt.SelectAccount);
 
+              
 #if WINDOWS
                 IntPtr hwnd = await MainThread.InvokeOnMainThreadAsync(() =>
                 {
@@ -238,14 +239,14 @@ namespace CallCRM_Maui
                 builder = builder.WithParentActivityOrWindow(hwnd);
 
 #elif ANDROID
-        var activity = await MainThread.InvokeOnMainThreadAsync(
-            () => Microsoft.Maui.ApplicationModel.Platform.CurrentActivity);
+                var activity = await MainThread.InvokeOnMainThreadAsync(
+                    () => Microsoft.Maui.ApplicationModel.Platform.CurrentActivity);
 
-        if (activity == null)
-            throw new InvalidOperationException(
-                "Android Activity is not available.");
+                if (activity == null)
+                    throw new InvalidOperationException(
+                        "Android Activity is not available.");
 
-        builder = builder.WithParentActivityOrWindow(activity);
+                builder = builder.WithParentActivityOrWindow(activity);
 #endif
 
                 return await builder.ExecuteAsync();
@@ -528,11 +529,115 @@ namespace CallCRM_Maui
             }
         }
 
+        private async Task<bool> EnsureMicrosoftSignInAsync()
+        {
+            while (true)
+            {
+                string errorMessage = null;
+
+                try
+                {
+                    // Force a fresh sign-in attempt when no
+                    // application user is authenticated.
+                    if (SignedInUser?.UserID == null)
+                    {
+                        OfficeAccount = null;
+                        CurrentUser = null;
+                        ReadyToUse = false;
+                    }
+
+                    await SignInUser();
+
+                    if (SignedInUser?.UserID != null && CurrentUser != null)
+                    {
+                        KeepLogFile(
+                            $"[AUTH] Sign-in successful: {SignedInUser.UserName}");
+
+                        return true;
+                    }
+
+                    errorMessage =
+                        "Microsoft sign-in or CallCRM registration " +
+                        "was not completed.";
+                }
+                catch (Exception ex)
+                {
+                    KeepLogFile($"[AUTH] Sign-in failed: {ex}");
+
+                    errorMessage = ex.Message;
+                }
+
+                // Clear incomplete authentication state.
+                SignedInUser = null;
+                CurrentUser = null;
+                OfficeAccount = null;
+                ReadyToUse = false;
+
+                SignedInUserChanged?.Invoke(null);
+
+                bool retry = await MainThread.InvokeOnMainThreadAsync(
+                    () => Shell.Current.DisplayAlert(
+                        "CallCRM Sign In",
+                        $"Unable to sign in.\n\n{errorMessage}\n\n" +
+                        "Would you like to try again?",
+                        "Retry Sign In",
+                        "Exit"));
+
+                if (!retry)
+                {
+                    KeepLogFile("[AUTH] User selected Exit.");
+                    return false;
+                }
+            }
+        }
+
+        private async Task<User> CreateMicrosoftUserAsync()
+        {
+            if (OfficeAccount == null)
+                throw new InvalidOperationException(
+                    "Microsoft authentication is required.");
+
+            string username = OfficeAccount.Username;
+
+            if (string.IsNullOrWhiteSpace(username))
+                throw new InvalidOperationException(
+                    "Microsoft username is missing.");
+
+            if (App.database == null)
+                throw new InvalidOperationException(
+                    "Application database is not initialized.");
+
+            using (var db = App.database.NewDBContext())
+            {
+                // Prevent duplicate registrations.
+                var existingUser = db.Users
+                    .FirstOrDefault(x => x.UserName == username);
+
+                if (existingUser != null)
+                    return existingUser;
+
+                var user = new User
+                {
+                    UserName = username,
+                    Email = username,
+                    Password = null,
+                    PhoneNumber = null
+                };
+
+                db.Users.Add(user);
+                db.SaveChanges();
+
+                KeepLogFile($"[AUTH] Microsoft user created: {username}, ID={user.Id}");
+
+                return user;
+            }
+        }
+
         public async Task SignInUser()
         {
             try
             {
-                // Microsoft authentication.
+                // 1. Authenticate with Microsoft.
                 if (OfficeAccount == null)
                 {
                     if (App.PublicClientApp == null)
@@ -543,7 +648,7 @@ namespace CallCRM_Maui
 
                     var result = await GetTokenAsync(scopes);
 
-                    if (result == null)
+                    if (result?.Account == null)
                     {
                         KeepLogFile("[AUTH] Microsoft authentication cancelled.");
                         return;
@@ -552,46 +657,89 @@ namespace CallCRM_Maui
                     OfficeAccount = result.Account;
                 }
 
-                if (OfficeAccount == null)
-                    return;
-
                 KeepLogFile($"[AUTH] Microsoft user authenticated: {OfficeAccount.Username}");
 
-                // Find the corresponding application user.
+                // 2. Check database availability.
                 if (App.database == null)
                     throw new InvalidOperationException("Application database is not initialized.");
 
                 string username = OfficeAccount.Username;
 
+                // 3. Find the user in the database.
+                User user;
+
                 using (var db = App.database.NewDBContext())
                 {
-                    var user = db.Users
+                    user = db.Users
                         .FirstOrDefault(x => x.UserName == username);
-
-                    if (user == null)
-                    {
-                        CurrentUser = null;
-                        SignedInUser = null;
-
-                        KeepLogFile($"[AUTH] User not found in database: {username}");
-
-                        SignedInUserChanged?.Invoke(null);
-                        return;
-                    }
-
-                    CurrentUser = user;
-
-                    SignedInUser = new SignedInUserData
-                    {
-                        UserID = user.Id.ToString(),
-                        UserName = user.UserName
-                    };
                 }
 
-                // Application authentication completed.
+                // 4. User does not exist: offer registration.
+                if (user == null)
+                {
+                    CurrentUser = null;
+                    SignedInUser = null;
+
+                    KeepLogFile($"[AUTH] User not found in database: {username}");
+
+                    SignedInUserChanged?.Invoke(null);
+
+                    bool createUser = await MainThread.InvokeOnMainThreadAsync(
+                        () => Shell.Current.DisplayAlert(
+                            "Create User",
+                            $"The Microsoft account {username} is not registered in CallCRM.\n\nWould you like to create a new user?",
+                            "Create User",
+                            "Cancel"));
+
+                    if (!createUser)
+                        return;
+
+                    // 5. Authenticate again for registration.
+                    // GetTokenAsync may use the cached Microsoft account.
+
+                    // Authenticate the Microsoft account for registration.
+                    var result = await GetTokenAsync(scopes);
+
+                    if (result?.Account == null)
+                        return;
+
+                    // The registration must use the same Microsoft account.
+                    if (!string.Equals(
+                            result.Account.HomeAccountId?.Identifier,
+                            OfficeAccount?.HomeAccountId?.Identifier,
+                            StringComparison.OrdinalIgnoreCase))
+                    {
+                        throw new InvalidOperationException("The Microsoft account changed during registration. " + "Please restart sign-in.");
+                    }
+
+                    OfficeAccount = result.Account;
+
+                    // Create the application user.
+                    user = await CreateMicrosoftUserAsync();
+
+                    //var result = await GetTokenAsync(scopes);
+
+                    //if (result?.Account == null)
+                    //    return;
+
+                    //OfficeAccount = result.Account;
+
+                    //// 6. Create the user in the database.
+                    //user = await CreateMicrosoftUserAsync();
+                }
+
+                // 7. Initialize the authenticated application user.
+                CurrentUser = user;
+
+                SignedInUser = new SignedInUserData
+                {
+                    UserID = user.Id.ToString(),
+                    UserName = user.UserName
+                };
+
+                // 8. Authentication completed.
                 OnUserAuthenticated();
 
-                // Notify all subscribed windows.
                 SignedInUserChanged?.Invoke(SignedInUser);
 
                 KeepLogFile($"[AUTH] Application user initialized: " + $"{SignedInUser.UserName}, ID={SignedInUser.UserID}");
@@ -602,6 +750,101 @@ namespace CallCRM_Maui
                 throw;
             }
         }
+
+        //public async Task SignInUser()
+        //{
+        //    try
+        //    {
+        //        // Microsoft authentication.
+        //        if (OfficeAccount == null)
+        //        {
+        //            if (App.PublicClientApp == null)
+        //            {
+        //                KeepLogFile("[AUTH] Microsoft authentication is not configured.");
+        //                return;
+        //            }
+
+        //            var result = await GetTokenAsync(scopes);
+
+        //            if (result == null)
+        //            {
+        //                KeepLogFile("[AUTH] Microsoft authentication cancelled.");
+        //                return;
+        //            }
+
+        //            OfficeAccount = result.Account;
+        //        }
+
+        //        if (OfficeAccount == null)
+        //            return;
+
+        //        KeepLogFile($"[AUTH] Microsoft user authenticated: {OfficeAccount.Username}");
+
+        //        // Find the corresponding application user.
+        //        if (App.database == null)
+        //            throw new InvalidOperationException("Application database is not initialized.");
+
+        //        string username = OfficeAccount.Username;
+
+        //        using (var db = App.database.NewDBContext())
+        //        {
+        //            var user = db.Users.FirstOrDefault(x => x.UserName == username);
+        //            if (user == null)
+        //            {
+        //                CurrentUser = null;
+        //                SignedInUser = null;
+
+        //                KeepLogFile($"[AUTH] User not found in database: {username}");
+
+        //                SignedInUserChanged?.Invoke(null);
+
+        //                bool createUser = await MainThread.InvokeOnMainThreadAsync(
+        //                    () => Shell.Current.DisplayAlert(
+        //                        "Create User",
+        //                        $"The Microsoft account {username} is not registered in CallCRM.\n\nWould you like to create a new user?",
+        //                        "Create User",
+        //                        "Cancel"));
+
+        //                if (!createUser)
+        //                    return;
+
+        //                // Registration will be implemented in Step 2.
+        //                return;
+        //            }
+        //            //if (user == null)
+        //            //{
+        //            //    CurrentUser = null;
+        //            //    SignedInUser = null;
+
+        //            //    KeepLogFile($"[AUTH] User not found in database: {username}");
+
+        //            //    SignedInUserChanged?.Invoke(null);
+        //            //    return;
+        //            //}
+
+        //            CurrentUser = user;
+
+        //            SignedInUser = new SignedInUserData
+        //            {
+        //                UserID = user.Id.ToString(),
+        //                UserName = user.UserName
+        //            };
+        //        }
+
+        //        // Application authentication completed.
+        //        OnUserAuthenticated();
+
+        //        // Notify all subscribed windows.
+        //        SignedInUserChanged?.Invoke(SignedInUser);
+
+        //        KeepLogFile($"[AUTH] Application user initialized: " + $"{SignedInUser.UserName}, ID={SignedInUser.UserID}");
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        KeepLogFile($"[AUTH ERROR] {ex}");
+        //        throw;
+        //    }
+        //}
 
         //public async Task SignInUser()
         //{
@@ -1346,8 +1589,18 @@ namespace CallCRM_Maui
 
             }
 
+            bool authenticated = await EnsureMicrosoftSignInAsync();
 
-            await SignInUser();
+            if (!authenticated)
+            {
+                await MainThread.InvokeOnMainThreadAsync(() =>
+                {
+                    Application.Current?.Quit();
+                });
+
+                return;
+            }
+            //await SignInUser();
             //try
             //{
             //    //CallerIDClient.IntiatializePopUp intiatializePopUp = new IntiatializePopUp();

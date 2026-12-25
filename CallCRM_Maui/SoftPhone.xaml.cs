@@ -207,9 +207,7 @@ namespace CallCRM_Maui
                 {
                     await RefreshPendingTasksAsync();
 
-                    await Task.Delay(
-                        TimeSpan.FromSeconds(60),
-                        token);
+                    await Task.Delay(TimeSpan.FromSeconds(60), token);
                 }
             }
             catch (OperationCanceledException)

@@ -39,13 +39,14 @@
             ContentTemplate="{DataTemplate views:SipSettingsWindow}" />
     </FlyoutItem>
 
-    <FlyoutItem Title="Import Contacts">
+    <!--<FlyoutItem Title="Add Contacts">
         <ShellContent
-            Title="Import Contacts"
+            Title="Add Contact"
             ContentTemplate="{DataTemplate views:ImportContacts}" />
-    </FlyoutItem>
-    
-    <MenuItem Text="Import Tasks" Clicked="ImportTasks_Clicked" />
+    </FlyoutItem>-->
+
+    <MenuItem Text="Add Contact" Clicked="AddContact_Clicked" />
+    <MenuItem Text="Add Task" Clicked="ImportTasks_Clicked" />
 
     <!--<FlyoutItem Title="Import Tasks">
         <ShellContent

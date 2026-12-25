@@ -1,0 +1,140 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="CallCRM_Maui.AddCallingTaskPage"
+    Title="Add Calling Task"
+    BackgroundColor="#F5F7FA">
+
+    <Grid Padding="20"
+          RowDefinitions="Auto,*,Auto"
+          RowSpacing="15">
+
+        <!-- HEADER -->
+        <Border Grid.Row="0"
+                BackgroundColor="White"
+                Padding="20"
+                Stroke="#E5E7EB">
+
+            <VerticalStackLayout Spacing="5">
+
+                <Label
+                    Text="Add Calling Task"
+                    FontSize="24"
+                    FontAttributes="Bold"
+                    TextColor="#222222"/>
+
+                <Label
+                    Text="Create a new calling task manually"
+                    FontSize="13"
+                    TextColor="#777777"/>
+
+            </VerticalStackLayout>
+
+        </Border>
+
+        <!-- FORM -->
+        <ScrollView Grid.Row="1">
+
+            <Border BackgroundColor="White"
+                    Padding="20"
+                    Stroke="#E5E7EB">
+
+                <VerticalStackLayout Spacing="15">
+
+                    <!-- CONTACT -->
+                    <Label Text="Contact Name *"
+                           FontAttributes="Bold"/>
+
+                    <Entry x:Name="ContactNameEntry"
+                           Placeholder="Customer name"/>
+
+                    <!-- DESCRIPTION -->
+                    <Label Text="Description"
+                           FontAttributes="Bold"/>
+
+                    <Editor x:Name="DescriptionEditor"
+                            Placeholder="Task description"
+                            AutoSize="TextChanges"
+                            HeightRequest="80"/>
+
+                    <!-- IDENTITY -->
+                    <Label Text="Identity"
+                           FontAttributes="Bold"/>
+
+                    <Entry x:Name="IdentityEntry"
+                           Placeholder="Vehicle plate or reference"/>
+
+                    <!-- TYPE -->
+                    <Label Text="Task Type"
+                           FontAttributes="Bold"/>
+
+                    <Entry x:Name="TypeEntry"
+                           Placeholder="Task type"/>
+
+                    <!-- DATE -->
+                    <Label Text="Task Date"
+                           FontAttributes="Bold"/>
+
+                    <DatePicker x:Name="TaskDatePicker"
+                                Format="dd/MM/yyyy"/>
+
+                    <!-- PHONES -->
+                    <Label Text="Phone Number *"
+                           FontAttributes="Bold"/>
+
+                    <Entry x:Name="PhoneEntry"
+                           Placeholder="Primary phone number"
+                           Keyboard="Telephone"/>
+
+                    <Label Text="Mobile Phone"
+                           FontAttributes="Bold"/>
+
+                    <Entry x:Name="MobilePhoneEntry"
+                           Placeholder="Mobile phone"
+                           Keyboard="Telephone"/>
+
+                    <Label Text="Extra Phone"
+                           FontAttributes="Bold"/>
+
+                    <Entry x:Name="ExtraPhoneEntry"
+                           Placeholder="Additional phone"
+                           Keyboard="Telephone"/>
+
+                </VerticalStackLayout>
+
+            </Border>
+
+        </ScrollView>
+
+        <!-- FOOTER -->
+        <Grid Grid.Row="2"
+              ColumnDefinitions="*,Auto,Auto"
+              ColumnSpacing="10">
+
+            <Button Grid.Column="1"
+                    Text="Cancel"
+                    WidthRequest="110"
+                    HeightRequest="45"
+                    BackgroundColor="#64748B"
+                    TextColor="White"
+                    CornerRadius="10"
+                    Clicked="CancelButton_Clicked"/>
+
+            <Button Grid.Column="2"
+                    x:Name="SaveButton"
+                    Text="Save Task"
+                    WidthRequest="150"
+                    HeightRequest="45"
+                    BackgroundColor="#0D6EFD"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="10"
+                    Clicked="SaveButton_Clicked"/>
+
+        </Grid>
+
+    </Grid>
+
+</ContentPage>

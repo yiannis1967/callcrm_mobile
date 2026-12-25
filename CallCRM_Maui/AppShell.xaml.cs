@@ -13,22 +13,25 @@ namespace CallCRM_Maui
         {
             try
             {
-                var dataImport = new DataImport(typeof(CallerTask));
+                var page = new AddCallingTaskPage();
 
-                dataImport.OnImportObjects = objs =>
-                {
-                    var tasks = objs.OfType<CallerTask>().ToList();
-
-                    App.database.CallerTask.AddRange(tasks);
-                    App.database.SaveChanges();
-                };
-
-                await Navigation.PushModalAsync(
-                    new NavigationPage(dataImport));
+                await Navigation.PushModalAsync(page);
             }
             catch (Exception ex)
             {
-                await DisplayAlert("Import Tasks", ex.ToString(), "OK");
+                await DisplayAlert("Add Calling Task", ex.Message, "OK");
+            }
+        }
+
+        private async void AddContact_Clicked(object sender, EventArgs e)
+        {
+            try
+            {
+                await Navigation.PushModalAsync(new AddContactPage());
+            }
+            catch (Exception ex)
+            {
+                await DisplayAlert("Add Contact", ex.Message, "OK");
             }
         }
     }

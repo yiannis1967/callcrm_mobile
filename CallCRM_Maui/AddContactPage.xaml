@@ -1,0 +1,123 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    x:Class="CallCRM_Maui.AddContactPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Add Contact"
+    BackgroundColor="#F5F7FA">
+
+    <Grid Padding="15"
+          RowDefinitions="Auto,*,Auto"
+          RowSpacing="15">
+
+        <!-- HEADER -->
+        <Border Grid.Row="0"
+                BackgroundColor="White"
+                StrokeThickness="0"
+                Padding="15">
+
+            <VerticalStackLayout Spacing="5">
+
+                <Label
+                    Text="Add Contact"
+                    FontSize="22"
+                    FontAttributes="Bold"
+                    TextColor="#111827"/>
+
+                <Label
+                    Text="Create a new contact manually"
+                    FontSize="13"
+                    TextColor="#6B7280"/>
+
+            </VerticalStackLayout>
+
+        </Border>
+
+        <!-- MAIN CONTENT -->
+        <ScrollView Grid.Row="1">
+
+            <Border BackgroundColor="White"
+                    StrokeThickness="0"
+                    Padding="20">
+
+                <VerticalStackLayout Spacing="15">
+
+                    <!-- NAME -->
+                    <Label Text="Contact Name *"
+                           FontAttributes="Bold"
+                           TextColor="#374151"/>
+
+                    <Entry x:Name="ContactName"
+                           Placeholder="Enter contact name"/>
+
+                    <!-- PHONE -->
+                    <Label Text="Phone Number *"
+                           FontAttributes="Bold"
+                           TextColor="#374151"/>
+
+                    <Entry x:Name="ContactPhone"
+                           Placeholder="Enter phone number"
+                           Keyboard="Telephone"/>
+
+                    <!-- ADDRESS -->
+                    <Label Text="Address"
+                           FontAttributes="Bold"
+                           TextColor="#374151"/>
+
+                    <Entry x:Name="ContactAddress"
+                           Placeholder="Enter address"/>
+
+                    <!-- COMPANY -->
+                    <Label Text="Company"
+                           FontAttributes="Bold"
+                           TextColor="#374151"/>
+
+                    <Entry x:Name="ContactCompany"
+                           Placeholder="Enter company"/>
+
+                    <!-- EMAIL -->
+                    <Label Text="Email"
+                           FontAttributes="Bold"
+                           TextColor="#374151"/>
+
+                    <Entry x:Name="ContactEmail"
+                           Placeholder="Enter email"
+                           Keyboard="Email"/>
+
+                </VerticalStackLayout>
+
+            </Border>
+
+        </ScrollView>
+
+        <!-- FOOTER -->
+        <Grid Grid.Row="2"
+              ColumnDefinitions="*,Auto,Auto"
+              ColumnSpacing="10">
+
+            <Button Grid.Column="1"
+                    Text="Cancel"
+                    WidthRequest="110"
+                    HeightRequest="42"
+                    BackgroundColor="#64748B"
+                    TextColor="White"
+                    CornerRadius="10"
+                    Clicked="Cancel_Click"/>
+
+            <Button Grid.Column="2"
+                    x:Name="SaveButton"
+                    Text="Save Contact"
+                    WidthRequest="180"
+                    HeightRequest="42"
+                    BackgroundColor="#2563EB"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="10"
+                    Clicked="Save_Click"/>
+
+        </Grid>
+
+    </Grid>
+
+</ContentPage>
