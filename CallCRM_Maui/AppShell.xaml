@@ -32,7 +32,11 @@
         Title="SoftPhone"
         ContentTemplate="{DataTemplate views:SoftPhone}" />
     </FlyoutItem>
-
+    <FlyoutItem Title="Calls" Route="Calls">
+        <ShellContent
+            Title="Calls"
+            ContentTemplate="{DataTemplate views:CallsWindow}" />
+    </FlyoutItem>
     <FlyoutItem Title="Settings">
         <ShellContent
             Title="Settings"

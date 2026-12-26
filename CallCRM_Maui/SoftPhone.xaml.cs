@@ -3577,6 +3577,24 @@ namespace CallCRM_Maui
 
             if (_notesDialogOpen)
                 return;
+            // CALL HISTORY MODE
+            if (_openedFromCallHistory)
+            {
+                App.KeepLogFile("[CALL HISTORY] User requested close.");
+
+                // No call was made, so no post-call processing is needed.
+                // Completed calls are handled by ProcessCompletedCallAsync().
+                if (SipCall == null && PostCallProcessingTask.IsCompleted)
+                {
+                    _temporaryProcessingFinished = true;
+                }
+
+                CloseTaskPhoneBtn.IsEnabled = false;
+
+                _userCloseCompletion.TrySetResult(true);
+
+                return;
+            }
 
             string callUID = null;
 
@@ -3889,12 +3907,32 @@ namespace CallCRM_Maui
             return _userCloseCompletion.Task;
         }
 
+
+        private bool _openedFromCallHistory = false;
+
+        public void ConfigureCallHistoryMode(SoftPhone previousPhone, string phoneNumber, string customerName)
+        {
+            if (string.IsNullOrWhiteSpace(phoneNumber))
+                throw new ArgumentException("A telephone number is required.", nameof(phoneNumber));
+
+            PreviousSoftPhone = previousPhone;
+
+            _openedFromCallHistory = true;
+
+            SetDisplayMode(SoftPhoneDisplayMode.CallingTask);
+
+            SetTaskPhoneNumber(phoneNumber);
+            _CallerName = customerName ?? string.Empty;
+
+            RaisePropertyChanged(nameof(CallerName));
+        }
+
         public void ConfigureCallingTaskMode(SoftPhone previousPhone)
         {
             PreviousSoftPhone = previousPhone;
             SetDisplayMode(SoftPhoneDisplayMode.CallingTask);
 
-            SetDisplayMode(SoftPhoneDisplayMode.CallingTask);
+            //SetDisplayMode(SoftPhoneDisplayMode.CallingTask);
         }
 
 
@@ -6098,7 +6136,8 @@ namespace CallCRM_Maui
     public enum SoftPhoneDisplayMode
     {
         Normal,
-        CallingTask
+        CallingTask,
+        CallHistory
     }
 
     public class PropertyVM

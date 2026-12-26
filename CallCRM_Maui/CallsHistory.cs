@@ -76,9 +76,7 @@ namespace CallCRM_Maui
                 if (sec <= 0)
                     return "";
 
-                return TimeSpan
-                    .FromSeconds(sec)
-                    .ToString(@"mm\:ss");
+                return TimeSpan.FromSeconds(sec).ToString(@"mm\:ss");
             }
         }
 
@@ -87,7 +85,22 @@ namespace CallCRM_Maui
 
         bool _Αnswered;
 
+        public string CombinedNotesSummary
+        {
+            get
+            {
+                string notes = NotesFormatted?.Trim();
+                string summary = Summary?.Trim();
 
+                if (string.IsNullOrWhiteSpace(notes))
+                    return summary ?? "";
+
+                if (string.IsNullOrWhiteSpace(summary))
+                    return notes;
+
+                return $"{notes} | {summary}";
+            }
+        }
         public string Notes
         {
             get
@@ -294,6 +307,7 @@ namespace CallCRM_Maui
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(CallerName)));
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Notes)));
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Summary)));
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(CombinedNotesSummary)));
 
         }
 
